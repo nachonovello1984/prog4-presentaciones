@@ -52,3 +52,10 @@ En el editor de Moodle, cambiar a la vista de código HTML y pegar:
 
 Agregando `#N` al final de la URL se abre directamente la diapositiva N.
 Teclas: flechas / espacio para avanzar, F pantalla completa, I índice.
+
+## Licencia
+
+Las presentaciones se distribuyen bajo la licencia
+[Creative Commons Atribución-NoComercial-CompartirIgual 4.0 Internacional (CC BY-NC-SA 4.0)](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es).
+El texto legal completo está en [`LICENSE`](LICENSE).
+Las imágenes y materiales de terceros incluidos mantienen la licencia de sus autores.
