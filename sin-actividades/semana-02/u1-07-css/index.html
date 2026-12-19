@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>U1-07 - CSS</title>
+  <link rel="stylesheet" href="../assets/css/presentacion.css">
+  <script src="../assets/js/presentacion.js" defer></script>
+</head>
+<body data-pie="2026 – Segundo Cuatrimestre" data-curso="Programación IV">
+  <main class="presentacion">
+
+    <!-- ================= Diapositiva 1: CSS - Introducción ================= -->
+    <section class="slide portada" id="d1">
+      <h1 class="titulo">CSS - Introducción</h1>
+      <div class="subtitulo">
+        <p><br></p>
+        <p style="font-weight: bold; font-size: 20pt">Unidad N.º 1 – Fundamentos de la Web</p>
+        <p>Programación IV - Licenciatura en Sistemas</p>
+        <p>Facultad de Ciencias de la Administración - Universidad Nacional de Entre Ríos</p>
+        <p><br></p>
+      </div>
+      <img class="imagen" src="../assets/img/logo-uner.png" alt="" style="left: 0.762cm; top: 0.641cm; width: 12.786cm; height: 4.068cm">
+      <img class="imagen logo-prog4" src="../assets/img/logo-prog4.png" alt="Programación IV" style="left: 20.62cm; top: 0.641cm; width: 6.481cm; height: 3.903cm">
+    </section>
+
+    <!-- ================= Diapositiva 2: Objetivos de la clase ================= -->
+    <section class="slide contenido" id="d2">
+      <h2 class="titulo">Objetivos de la clase</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.514cm; width: 25.016cm; height: 13.145cm">
+        <ul class="n1" style="font-weight: bold; font-size: 24pt">
+          <li>Objetivos
+            <ul class="n2" style="font-size: 20pt">
+              <li>Comprender el modelo de funcionamiento de la Web.</li>
+              <li>Identificar los componentes involucrados y sus responsabilidades.</li>
+              <li>Estructurar y estilizar documentos.</li>
+            </ul>
+          </li>
+          <li>Temas a desarrollar:
+            <ul class="n2" style="font-size: 16pt">
+              <li class="naranja">Internet y World Wide Web.</li>
+              <li class="naranja">Modelo Cliente/Servidor en la Web.</li>
+              <li class="naranja">Componentes de la Web. Protocolo HTTP.</li>
+              <li class="naranja">Patrón de comunicación, concepto de mensajes, métodos.</li>
+              <li class="naranja">Estructuración de documentos HTML. Elementos básicos <span class="naranja-claro">y semánticos</span><span class="negro">.</span></li>
+              <li class="naranja">Estilos con CSS. Disposición de elementos. Frameworks CSS.</li>
+              <li>Técnicas de Diseño Responsivo.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 3: CSS - Introducción ================= -->
+    <section class="slide contenido" id="d3">
+      <h2 class="titulo">CSS - Introducción</h2>
+      <div class="forma" style="left: 1.351cm; top: 1.554cm; width: 25.741cm; height: 3.766cm; background: #eeeeee; border: 1px solid #808080"></div>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.335cm">
+        <ul class="n1" style="font-size: 22pt">
+          <li><strong class="naranja"><em>Cascading Style Sheet</em></strong> u <strong class="naranja"><em>Hojas de Estilo en Cascada (CSS)</em></strong> es un lenguaje utilizado para describir la apariencia de los <strong>elementos HTML</strong>, controlando, por ejemplo: las fuentes, colores, márgenes, bordes, dimensiones, fondos y posicionamientos.</li>
+          <li>Si bien vimos que podemos aplicar estilos usando elementos <span class="naranja-claro">HTML</span> entre las ventajas de usar <strong class="naranja">CSS</strong> podemos citar:
+            <ul class="n2">
+              <li style="font-size: 22pt">Mejor nivel de control sobre el formato.</li>
+              <li style="font-size: 22pt">Simplificación del mantenimiento del sitio.</li>
+              <li style="font-size: 22pt">Incluye características de accesibilidad.</li>
+              <li style="font-size: 22pt">Mayor velocidad de descarga.</li>
+              <li style="font-size: 21pt"><span style="font-size: 22pt">Flexibilidad de salida (</span>monitores, celulares, tablets, televisores, impresoras, etc.)<span style="font-size: 22pt">.</span></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 4: CSS – Introducción (2) ================= -->
+    <section class="slide contenido" id="d4">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">CSS – Introducción (2)</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li style="font-size: 24pt">La función principal de <strong class="naranja">CSS</strong> es permitir separación el <strong style="color: #ce181e"><em>contenido y la estructura</em></strong> que se define en un <strong>documento HTML</strong> de la <strong style="color: #ce181e"><em>representación</em></strong>, que queda a cargo de las hojas de estilos.</li>
+          <li style="font-size: 26pt">Esta separación es importante para un proyecto web ya que:
+            <ul class="n2" style="font-size: 24pt; text-align: left">
+              <li>Permite la definición de criterios que se <br>deben respetar en el sitio web.</li>
+              <li>Centraliza el diseño de varios archivos <br><span style="color: #f58220">HTML</span> en un único archivo <strong class="naranja">CSS</strong>.</li>
+              <li>Ofrece la posibilidad que se definan clases <br>para evitar la necesidad de reescribir código.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d04-imagen1.png" alt="" style="left: 20.308cm; top: 8.508cm; width: 7.706cm; height: 6.458cm">
+    </section>
+
+    <!-- ================= Diapositiva 5: CSS – Un poco de historia ================= -->
+    <section class="slide contenido" id="d5">
+      <h2 class="titulo">CSS – Un poco de historia</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 19.696cm; height: 13.335cm">
+        <ul class="n1" style="font-size: 20pt">
+          <li><strong class="naranja">CSS</strong> fue propuesto por Håkon Wium Lie en 1994. En ese tiempo Lie trabajaba junto a Tim Berners-Lee en el <strong class="naranja">CERN.</strong></li>
+          <li>La primera  versión de <strong class="naranja">CSS</strong> se convierte en recomendación del <strong class="naranja">W3C</strong> en el año 1996.</li>
+          <li>Luego de bastante tiempo de trabajo <strong class="naranja">CSS 2</strong> se convierte en recomendación del <strong class="naranja">W3C</strong> durante el año 1998.</li>
+          <li>La especificación de <strong class="naranja">CSS 3</strong> está dividida en varios documentos separados, llamados "módulos". Cada uno de ellos, añade nuevas funcionalidades a las definidas en <strong class="naranja">CSS 2</strong>, de manera que se preservan las anteriores para mantener la compatibilidad.</li>
+          <li>Cada módulo puede encontrarse en distintos estados de su desarrollo. El estado actual del desarrollo de <strong class="naranja">CSS 3</strong> puede ser consultado en <a href="http://www.w3.org/Style/CSS/current-work" target="_blank" rel="noopener">http://www.w3.org/Style/CSS/current-work</a>
+            <p><br></p>
+          </li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d05-imagen1.png" alt="" style="left: 21.637cm; top: 1.544cm; width: 5.959cm; height: 7.946cm">
+    </section>
+
+    <!-- ================= Diapositiva 6: CSS - Sintaxis básica ================= -->
+    <section class="slide contenido" id="d6">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">CSS - Sintaxis básica</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.145cm">
+        <ul class="n1">
+          <li style="font-size: 24pt"><span class="naranja">Regla</span><strong class="naranja">:</strong> Es una declaración que indica cómo será aplicado un estilo a uno o más elementos HTML.
+            <ul class="n2" style="font-size: 22pt">
+              <li>Está compuesta por tres partes: un <strong class="rojo"><em>selector</em></strong>, una <strong class="rojo"><em>propiedad</em></strong> y un <strong class="rojo"><em>valor</em></strong>.</li>
+              <li><span class="naranja">Selector:</span> En general, es el elemento HTML identificado por su <strong style="color: #00a933">etiqueta</strong>, por una <strong style="color: #00a933">clase</strong> o por un <strong style="color: #00a933">id</strong>. La regla será válida para el elemento indicado (ejemplo: <strong class="azul-puro"><code>&lt;p&gt;</code></strong>, <strong class="azul-puro"><code>&lt;h1&gt;</code></strong> y <strong class="azul-puro"><code>.unaclasecualquiera</code></strong>).</li>
+              <li><span class="naranja">Propiedad:</span>  Es el atributo del elemento HTML al cual se aplicará la regla (ejemplo: <strong class="azul-puro"><code>font</code></strong>, <strong class="azul-puro"><code>color</code></strong> y <strong class="azul-puro"><code>background</code></strong>).</li>
+              <li><span class="naranja">Valor:</span> Es la característica que va a ser asumida por la <strong style="color: #00a933">propiedad</strong> (ejemplo: fuente Arial, fondo negro, color rojo).</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 7: CSS - Sintaxis básica (2) ================= -->
+    <section class="slide contenido" id="d7">
+      <h2 class="titulo">CSS - Sintaxis básica (2)</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.145cm">
+        <ul class="n1" style="font-size: 20pt">
+          <li>En la sintaxis de una regla CSS es necesario escribir el <strong style="color: #00a933">selector</strong> y a continuación, entre llaves, la/s <strong style="color: #00a933">propiedad/es</strong> y su <strong style="color: #00a933">valor</strong> separados por dos puntos.</li>
+          <li>Cuando se define más de una propiedad en la regla, es necesario utilizar <strong>“;”</strong> para separarlas.</li>
+          <li>Ejemplos:</li>
+        </ul>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt; color: #008000"><span class="tab">	</span>body <span class="negro">{</span></p>
+        <p class="azul-puro" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt"><span class="negro"><span class="tab">		</span></span>background-color<span class="negro">: #000000; </span><span style="color: #999999">/*Fondo negro*/</span></p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt; color: #999999"><span class="negro"><span class="tab">		</span></span><span class="azul-puro">font-weight</span><span class="negro">: bold; </span>/*Fuentes en negrita*/</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt"><span class="tab">	</span>}</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt; color: #008000"><span class="negro"><span class="tab">	</span></span>.estiloTexto <span class="negro">{</span></p>
+        <p class="azul-puro" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt"><span class="negro"><span class="tab">		</span></span>font-family<span class="negro">:</span> <span style="color: #f58220">"Roboto"</span></p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt"><span class="tab">	</span>}</p>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 8: CSS - Sintaxis básica (3) – Selector de clase ================= -->
+    <section class="slide contenido" id="d8">
+      <h2 class="titulo">CSS - Sintaxis básica (3) – Selector de clase</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.145cm">
+        <ul class="n1" style="font-size: 22pt">
+          <li>Para aplicar reglas de estilo <span class="naranja">CSS</span> no es necesario limitarse sólo a los <span style="color: #f58220">elementos HTML</span> (etiquetas).</li>
+          <li>Es posible crear un <strong class="rojo"><em>selector de clase</em></strong> con cualquier nombre, definiendo las <span class="naranja">reglas CSS</span>.</li>
+          <li>Las clases pueden aplicarse a cualquier <span style="color: #f58220">elemento HTML</span>.</li>
+          <li>La sintaxis para una <span class="naranja">clase de selectores</span> es:</li>
+        </ul>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 22pt; color: #008000"><span class="negro"><span class="tab">		</span></span>[elementoHTML].nombreClase<span class="negro">{</span></p>
+        <p class="azul-puro" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 22pt"><span class="negro"><span class="tab">		</span></span> <span class="negro"><span class="tab">	</span></span>propiedad<span class="negro">: valor;</span></p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 22pt"><span class="tab">		</span>}</p>
+        <ul class="n1">
+          <li style="font-size: 22pt">El nombre de la clase <strong class="rojo">NO</strong> debe poseer números y caracteres especiales, pues existen restricciones en cuanto al uso de esos elementos.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 9: CSS - Sintaxis básica (4) – Selector ID ================= -->
+    <section class="slide contenido" id="d9">
+      <h2 class="titulo">CSS - Sintaxis básica (4) – Selector ID</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.145cm">
+        <ul class="n1" style="font-size: 26pt">
+          <li>Se distingue del <strong style="color: #00a933">selector de clase</strong> por ser único, y por tanto, aplicarse solamente a un <span style="color: #f58220">elemento HTML</span> dentro del documento.</li>
+          <li>La <span class="naranja">regla CSS</span> se aplicará a aquél <span style="color: #f58220">elemento HTML</span> cuyo valor para el atributo <strong style="color: #008000"><code>id</code></strong> coincida con el del selector.</li>
+          <li>La sintaxis básica para el <strong class="rojo">selector ID</strong> está compuesta por un nombre cualquiera precedido del símbolo <strong style="color: #008000"><code>#</code></strong>.</li>
+          <li>Sintaxis:</li>
+        </ul>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 24pt; color: #008000"><span class="negro" style="font-size: 26pt"><span class="tab">	</span></span> [nombreElemento]#idElemento<span class="negro">{</span></p>
+        <p class="azul-puro" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 24pt">&nbsp;&nbsp;<span class="tab">	</span> <span class="tab">	</span> propiedad<span class="negro">: valor;</span></p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 24pt">&nbsp;&nbsp;<span style="font-weight: normal"><span class="tab">	</span></span> }</p>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 10: Conectando CSS y documentos ================= -->
+    <section class="slide contenido" id="d10">
+      <h2 class="titulo">Conectando CSS y documentos</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.145cm">
+        <ul class="n1" style="font-size: 22pt">
+          <li>Las <span class="naranja">reglas CSS</span> pueden conectarse a un documento de tres maneras diferentes: i<span style="font-size: 21pt">mportadas, incorporadas o en línea (inline).</span></li>
+          <li class="naranja">CSS importado:
+            <ul class="n2" style="font-size: 21pt">
+              <li>La <span class="naranja">hoja de estilo CSS</span> es importada desde un archivo con extensión <strong>.css</strong> separado del <strong>archivo HTML</strong> con extensión <strong>.html</strong>.</li>
+              <li>Este tipo de procedimiento sirve para aplicarles <span class="naranja">reglas CSS</span> a varias páginas de un <span class="naranja">sitio web</span>.</li>
+              <li>El archivo <strong>.css</strong> de la hoja de estilo externa deberá vincularse al <span style="color: #f58220">documento HTML</span>, dentro de la etiqueta <strong class="azul-puro"><code>&lt;head&gt;</code>.</strong></li>
+              <li style="text-align: left">Ejemplos:
+                <ul class="n3" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 16pt; color: #ff950e; text-align: left">
+                  <li><span class="azul-puro">&lt;link </span><span style="color: #008000">rel=</span>"stylesheet" <span style="color: #008000">href=</span>"css/estilo.css" <span style="color: #008000">type=</span>"text/css" <span style="color: #008000">media=</span>"screen"<span class="azul-puro">/&gt;</span></li>
+                  <li><span class="azul-puro">&lt;link </span><span style="color: #008000">rel=</span>"stylesheet" <span style="color: #008000">href=</span>"css/estilo.css" <span style="color: #008000">media=</span>"screen"<span class="azul-puro">/&gt;</span></li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 11: Conectando CSS y documentos (2) ================= -->
+    <section class="slide contenido" id="d11">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">Conectando CSS y documentos (2)</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.145cm">
+        <ul class="n1">
+          <li class="naranja" style="font-size: 24pt">CSS incorporado (interno):
+            <ul class="n2" style="font-size: 22pt">
+              <li>Es posible incorporar <span class="naranja">reglas CSS</span> declarándolas en el propio <span style="color: #f58220">documento HTML</span>.</li>
+              <li>Con una hoja de estilo incorporada o interna, podemos cambiar la apariencia solamente de un documento, aquel en el cual la hoja de estilo está incorporada.</li>
+              <li>Las <span class="naranja">reglas CSS</span> internas deberán declararse en la sección <strong class="azul-puro"><code>&lt;head&gt;</code></strong> del documento con la etiqueta de estilo <strong class="azul-puro"><code>&lt;style&gt;</code></strong>.</li>
+              <li>El navegador interpretará las <span class="naranja">reglas CSS</span> en la propia página y formateará el documento de acuerdo con ellas.</li>
+              <li>Para ocultar el contenido de las etiquetas en navegadores que no soportan estilos, utilizamos comentarios  <strong style="color: #f58220">HTML</strong>: <strong style="color: #999999"><code>&lt;!--</code></strong>  y <strong style="color: #999999"><code>--&gt;</code></strong>.</li>
+            </ul>
+            <p><br></p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 12: Conectando CSS y documentos (3) ================= -->
+    <section class="slide contenido" id="d12">
+      <h2 class="titulo">Conectando CSS y documentos (3)</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.145cm">
+        <ul class="n1">
+          <li class="naranja" style="font-size: 24pt">CSS inline:
+            <ul class="n2" style="font-size: 22pt">
+              <li>Son <span class="naranja">reglas CSS</span> declaradas dentro de la etiqueta del elemento <span style="color: #f58220">HTML</span> (aplica reglas a un solo elemento).</li>
+              <li>Al utilizar ese procedimiento se pierden muchas de las ventajas de <span class="naranja">CSS</span>, pues el contenido se mezcla con la presentación.</li>
+              <li>Este método debería utilizarse sólo <strong class="rojo"><em>excepcionalmente</em></strong> para aplicar un estilo a una única aparición de un elemento en la <strong style="color: #00a933">página web</strong>.</li>
+              <li>No obstante cuando enviamos correos en formato <span style="color: #f58220">HTML</span> esta es la única opción para dar estilo a su contenido.
+                <ul class="n3">
+                  <li style="font-size: 20pt">Los clientes de correo y las diferentes alternativas de webmail por cuestiones de seguridad omiten las declaraciones dentro del elemento <strong class="azul-puro"><code>&lt;head&gt;</code></strong><code> </code>y no permiten importar hojas de estilo o scripts externos</li>
+                </ul>
+              </li>
+            </ul>
+            <p><br></p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 13: Propiedades CSS - Font ================= -->
+    <section class="slide contenido" id="d13">
+      <h2 class="titulo">Propiedades CSS - Font</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.145cm">
+        <ul class="n1" style="font-size: 20pt">
+          <li>Al utilizar las propiedades para fuentes en las <span class="naranja">reglas CSS</span>, definimos las características de los caracteres que van a constituir los textos dentro de los <span style="color: #f58220">elementos HTML</span>.</li>
+          <li>Las propiedades básicas para las fuentes son:
+            <ul class="n2" style="font-size: 20pt">
+              <li style="margin-top: 0.1cm; margin-bottom: 0.399cm"><strong class="azul-puro"><code>color</code></strong><strong><code>:</code></strong><code> </code>color de la fuente.</li>
+              <li style="margin-top: 0.1cm; margin-bottom: 0.399cm"><strong class="azul-puro"><code>font-family</code></strong><strong><code>:</code></strong> tipo de fuente.</li>
+              <li style="margin-top: 0.1cm; margin-bottom: 0.399cm"><strong class="azul-puro"><code>font-size</code></strong><strong><code>:</code></strong> tamaño de la fuente.</li>
+              <li style="margin-top: 0.1cm; margin-bottom: 0.399cm"><strong class="azul-puro"><code>font-style</code></strong><strong><code>:</code></strong> estilo de la fuente.</li>
+              <li style="margin-top: 0.1cm; margin-bottom: 0.399cm"><strong class="azul-puro"><code>font-variant</code></strong><strong><code>:</code></strong> fuentes mayúsculas de menor altura.</li>
+              <li style="margin-top: 0.1cm; margin-bottom: 0.399cm"><strong class="azul-puro"><code>font-weight</code></strong><code>:</code> oscurecimiento de la fuente (negrita).</li>
+              <li style="margin-top: 0.1cm; margin-bottom: 0.399cm"><strong class="azul-puro"><code>font</code></strong><code>: </code>manera abreviada para todas las propiedades.</li>
+              <li style="margin-top: 0.1cm; margin-bottom: 0.399cm"><strong class="azul-puro"><code>@font-face</code></strong>: nos permite descargar fuentes y utilizarlas como si se trataran de safe-fonts.</li>
+              <li style="margin-top: 0.1cm; margin-bottom: 0.399cm"><strong class="azul-puro"><code>overflow-wrap</code></strong>: (previamente <strong class="azul-puro"><code>word-wrap</code></strong>)para definir qué hacer cuando se corte una palabra.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 14: Propiedades CSS - Text ================= -->
+    <section class="slide contenido" id="d14">
+      <h2 class="titulo">Propiedades CSS - Text</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.145cm">
+        <ul class="n1">
+          <li style="font-size: 20pt">A continuación se detallan las propiedades existentes para <span style="color: #f58220">textos HTML</span>:
+            <ul class="n2" style="font-size: 20pt">
+              <li style="margin-top: 0.1cm; margin-bottom: 0.399cm"><strong class="azul-puro"><code>letter-spacing</code></strong><strong>:</strong> espacio entre letras.</li>
+              <li style="margin-top: 0.1cm; margin-bottom: 0.399cm"><strong class="azul-puro"><code>word-spacing</code></strong><strong>:</strong> espacio entre palabras.</li>
+              <li style="margin-top: 0.1cm; margin-bottom: 0.399cm"><strong class="azul-puro"><code>text-align</code></strong><strong>:</strong> alineamiento del texto.</li>
+              <li style="margin-top: 0.1cm; margin-bottom: 0.399cm"><strong class="azul-puro"><code>text-decoration</code></strong><strong>:</strong> decoración del texto.</li>
+              <li style="margin-top: 0.1cm; margin-bottom: 0.399cm"><strong class="azul-puro"><code>text-indent</code></strong><strong>:</strong> margen del texto.</li>
+              <li style="margin-top: 0.1cm; margin-bottom: 0.399cm"><strong class="azul-puro"><code>text-transform</code></strong><strong>:</strong> forma de las letras.</li>
+              <li style="margin-top: 0.1cm; margin-bottom: 0.399cm"><strong class="azul-puro"><code>direction</code></strong><strong>:</strong> dirección del texto.</li>
+              <li style="margin-top: 0.1cm; margin-bottom: 0.399cm"><strong class="azul-puro"><code>white-space</code></strong><strong>:</strong> cómo el navegador trata los espacio es en blanco.</li>
+              <li style="margin-top: 0.1cm; margin-bottom: 0.399cm"><strong class="azul-puro"><code>text-shadow</code></strong><strong>:</strong> aplica una sombra al texto.</li>
+              <li style="margin-top: 0.1cm; margin-bottom: 0.399cm"><strong class="azul-puro"><code>text-overflow</code></strong>: para definir qué hacer cuando el texto no entra en el contenedor.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 15: CSS – Box Model ================= -->
+    <section class="slide contenido" id="d15">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">CSS – Box Model</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 16pt">
+          <li>El <strong class="naranja">Box Model</strong> de <strong class="naranja">CSS</strong> esencialmente es un recuadro que envuelve cada <strong class="naranja-claro">elemento</strong> <strong class="naranja-claro">HTML</strong>.</li>
+          <li>Consiste de márgenes, bordes, paddings (o espaciados interiores) y el contenido propiamente dicho del elemento.
+            <ul class="n2" style="font-size: 16pt">
+              <li><strong class="naranja">Contenido:</strong> donde aparecen texto o imágenes.</li>
+              <li><strong class="naranja">Padding</strong><span class="naranja">:</span> espacio alrededor del contenido.</li>
+              <li><strong class="naranja">Border</strong><span class="naranja">:</span> envuelve al padding y contenido.</li>
+              <li><strong class="naranja">Margin:</strong> espaciado exterior fuera del borde.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d15-imagen1.png" alt="" style="left: 13.683cm; top: 6.201cm; width: 13.167cm; height: 8.259cm">
+    </section>
+
+    <!-- ================= Diapositiva 16: Propiedades CSS - Margin ================= -->
+    <section class="slide contenido" id="d16">
+      <h2 class="titulo">Propiedades CSS - Margin</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.145cm">
+        <ul class="n1" style="font-size: 20pt">
+          <li>La propiedad <strong class="naranja">margin</strong> permite el control del espacio alrededor de los <strong>elementos HTML</strong>. Son válidos los valores negativos para <strong class="naranja">margin</strong>, con el objetivo de sobreponer elementos.</li>
+          <li>A continuación se detallan las propiedades existentes para <strong class="naranja">margin</strong><span class="naranja">:</span>
+            <ul class="n2" style="font-size: 20pt">
+              <li style="margin-top: 0.2cm; margin-bottom: 0.499cm"><strong class="azul-puro"><code>margin-top</code></strong><strong><code>:</code></strong> define el margen superior.</li>
+              <li style="margin-top: 0.2cm; margin-bottom: 0.499cm"><strong class="azul-puro"><code>margin-right</code></strong>: define el margen derecho.</li>
+              <li style="margin-top: 0.2cm; margin-bottom: 0.499cm"><strong class="azul-puro"><code>margin-bottom</code></strong><code>:</code> define el margen inferior.</li>
+              <li style="margin-top: 0.2cm; margin-bottom: 0.499cm"><strong class="azul-puro"><code>margin-left</code></strong>: define el margen izquierdo.</li>
+              <li style="margin-top: 0.2cm; margin-bottom: 0.499cm"><strong class="azul-puro"><code>margin</code></strong>: manera abreviada para todos los márgenes.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 17: Propiedades CSS - Border ================= -->
+    <section class="slide contenido" id="d17">
+      <h2 class="titulo">Propiedades CSS - Border</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.145cm">
+        <ul class="n1">
+          <li style="font-size: 20pt">Las propiedades existentes para modificar los bordes son:
+            <ul class="n2" style="font-size: 20pt">
+              <li style="margin-top: 0.2cm; margin-bottom: 0.499cm"><strong class="azul-puro"><code>border-width</code></strong>: ancho del borde.</li>
+              <li style="margin-top: 0.2cm; margin-bottom: 0.499cm"><strong class="azul-puro"><code>border-style</code></strong>: estilo del borde.</li>
+              <li style="margin-top: 0.2cm; margin-bottom: 0.499cm"><strong class="azul-puro"><code>border-color</code></strong>: color del borde.</li>
+              <li style="margin-top: 0.2cm; margin-bottom: 0.499cm"><strong class="azul-puro"><code>border-top</code></strong>: propiedades del borde superior.</li>
+              <li style="margin-top: 0.2cm; margin-bottom: 0.499cm"><strong class="azul-puro"><code>border-right</code></strong>: propiedades del borde derecho.</li>
+              <li style="margin-top: 0.2cm; margin-bottom: 0.499cm"><strong class="azul-puro"><code>border-bottom</code></strong>: propiedades del borde inferior.</li>
+              <li style="margin-top: 0.2cm; margin-bottom: 0.499cm"><strong class="azul-puro"><code>border-left</code></strong>: propiedades del borde izquierdo.</li>
+              <li style="margin-top: 0.2cm; margin-bottom: 0.499cm"><strong class="azul-puro"><code>border</code></strong>: manera abreviada para los cuatro bordes.</li>
+              <li style="margin-top: 0.2cm; margin-bottom: 0.499cm"><strong class="azul-puro"><code>border-radius:</code></strong>para redondear las esquinas de un elemento.</li>
+              <li style="margin-top: 0.2cm; margin-bottom: 0.499cm"><strong class="azul-puro"><code>border-image:</code></strong>para establecer un patrón de imágenes como borde de un elemento.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 18: Propiedades CSS - Padding ================= -->
+    <section class="slide contenido" id="d18">
+      <h2 class="titulo">Propiedades CSS - Padding</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.145cm">
+        <ul class="n1" style="font-size: 20pt">
+          <li>La propiedad <strong class="naranja">padding</strong> define un valor para los espacios entre el contenido y los bordes de los <span style="color: #f58220">elementos HTML</span>.</li>
+          <li>Propiedades:
+            <ul class="n2" style="font-size: 20pt">
+              <li style="margin-top: 0.2cm; margin-bottom: 0.499cm"><strong class="azul-puro"><code>padding-top</code></strong>: define el espacio superior.</li>
+              <li style="margin-top: 0.2cm; margin-bottom: 0.499cm"><strong class="azul-puro"><code>padding-right</code></strong>: define el espacio derecho.</li>
+              <li style="margin-top: 0.2cm; margin-bottom: 0.499cm"><strong class="azul-puro"><code>padding-bottom</code></strong>: define el espacio inferior.</li>
+              <li style="margin-top: 0.2cm; margin-bottom: 0.499cm"><strong class="azul-puro"><code>padding-left</code></strong><code>:</code> define el espacio izquierdo.</li>
+              <li style="margin-top: 0.2cm; margin-bottom: 0.499cm"><strong class="azul-puro"><code>padding</code></strong>: manera abreviada para todos los espacios.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 19: Propiedades CSS - Fondo ================= -->
+    <section class="slide contenido" id="d19">
+      <h2 class="titulo">Propiedades CSS - Fondo</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.145cm">
+        <ul class="n1">
+          <li style="font-size: 20pt">Las propiedades <strong class="naranja">background</strong> establecen el estilo del fondo de cualquier elemento y son:
+            <ul class="n2" style="font-size: 18pt">
+              <li style="margin-top: 0.2cm; margin-bottom: 0.499cm"><strong class="azul-puro"><code>background</code></strong><code class="azul-puro">-</code><strong class="azul-puro"><code>color</code></strong>: color de fondo.</li>
+              <li style="margin-top: 0.2cm; margin-bottom: 0.499cm"><strong class="azul-puro"><code>background-image</code></strong>: imagen de fondo.</li>
+              <li style="margin-top: 0.2cm; margin-bottom: 0.499cm"><strong class="azul-puro"><code>background-repeat</code></strong>: manera como la imagen de fondo se posiciona.</li>
+              <li style="margin-top: 0.2cm; margin-bottom: 0.499cm"><strong class="azul-puro"><code>background-attachment</code></strong><strong><code>: </code></strong>si la imagen de fondo funciona o no con la pantalla.</li>
+              <li style="margin-top: 0.2cm; margin-bottom: 0.499cm"><strong class="azul-puro"><code>background-position</code></strong>: cómo y dónde la imagen de fondo se posiciona.</li>
+              <li style="margin-top: 0.2cm; margin-bottom: 0.499cm"><strong class="azul-puro"><code>background</code></strong>: manera abreviada para todas las propiedades.</li>
+              <li style="margin-top: 0.2cm; margin-bottom: 0.499cm"><strong class="azul-puro"><code>background-origin</code></strong>: para definir la posición de la imagen de fondo.</li>
+              <li style="margin-top: 0.2cm; margin-bottom: 0.499cm"><strong class="azul-puro"><code>background-size</code></strong>: para definir el tamaño de la imagen de fondo.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 20: Propiedades CSS - Listas ================= -->
+    <section class="slide contenido" id="d20">
+      <h2 class="titulo">Propiedades CSS - Listas</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.145cm">
+        <ul class="n1">
+          <li style="font-size: 20pt">Las propiedades <strong class="naranja">CSS</strong> para modificar el estilo de las <span style="color: #f58220">listas HTML</span> son:
+            <ul class="n2" style="font-size: 20pt">
+              <li style="margin-top: 0.2cm; margin-bottom: 0.499cm"><strong class="azul-puro"><code>list-style-image</code></strong>: imagen como marcador de la lista.</li>
+              <li style="margin-top: 0.2cm; margin-bottom: 0.499cm"><strong class="azul-puro"><code>list-style-position</code></strong>: donde el marcador de la lista se posiciona.</li>
+              <li style="margin-top: 0.2cm; margin-bottom: 0.499cm"><strong class="azul-puro"><code>list-style-type</code></strong>: tipo del marcador de la lista.</li>
+              <li style="margin-top: 0.2cm; margin-bottom: 0.499cm"><strong class="azul-puro"><code>list-style</code></strong>: manera abreviada para todas las propiedades.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 21: Medidas en CSS ================= -->
+    <section class="slide contenido" id="d21">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">Medidas en CSS</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.335cm">
+        <ul class="n1">
+          <li style="font-size: 20pt">Las <strong class="naranja">unidades de medida de CSS</strong> permiten definir las dimensiones de los elementos.
+            <ul class="n2" style="font-size: 18pt">
+              <li>El formato para declarar el <span style="color: #ed1c24">valor</span> de una <span class="naranja">unidad de medida CSS</span> es un número con o sin punto decimal inmediatamente seguido por una unidad identificadora (<strong><code>px, em, deg</code></strong>).</li>
+              <li>Por ejemplo:
+                <ul class="n3 azul-puro" style="font-weight: bold; font-family: var(--fuente-codigo)">
+                  <li>width: <span class="negro">70px;</span></li>
+                  <li>height: <span class="negro">100%;</span></li>
+                  <li>font-size: <span class="negro">1em;</span></li>
+                </ul>
+              </li>
+              <li>La unidad identificadora es opcional cuando el valor es <strong><code>0</code></strong>. Ejemplo: <strong class="azul-puro"><code>border</code></strong><strong><code>: 0px</code></strong><code> </code>es igual a<strong><code> </code></strong><strong class="azul-puro"><code>border</code></strong><strong><code>: 0</code></strong>.</li>
+              <li style="margin-bottom: 0.374cm">Algunas propiedades <span class="naranja" style="font-size: 20pt">CSS</span> permiten que sean declarados valores negativos para unidades de medida.</li>
+              <li style="margin-bottom: 0.374cm">Son dos los tipos de unidad de medida de longitud <span class="naranja" style="font-size: 20pt">CSS</span>: relativa y absoluta.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 22: Medidas en CSS (2) – Unidades Relativas ================= -->
+    <section class="slide contenido" id="d22">
+      <h2 class="titulo">Medidas en CSS (2) – Unidades Relativas</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.335cm">
+        <ul class="n1" style="font-size: 20pt">
+          <li>La <span class="naranja">unidad relativa</span> es aquella que se toma  usando como referencia otra medida.</li>
+          <li>Las <span class="naranja">reglas CSS</span> que usan unidades de longitud relativas son más apropiadas para efectuar ajustes de uso al transitar entre diferentes tipos de soportes como por ejemplo, de una pantalla de una PC de escritorio, de un dispositivo móvil o una impresora.</li>
+          <li>Para cada unidad de medida el valor se toma con relación a:
+            <ul class="n2" style="font-size: 20pt">
+              <li><strong class="naranja"><code>em</code></strong>: el ancho de la letra <code>M</code> de la fuente (<strong class="azul-puro"><code>font-size</code></strong>) heredada. Por defecto <code>16px.</code></li>
+              <li><strong class="naranja"><code>rem</code></strong>: ídem anterior pero no dependiente del elemento padre.</li>
+              <li><strong class="naranja"><code>ex</code></strong>: la altura de la letra <code>x</code> (equis) de la fuente heredada.</li>
+              <li><strong class="naranja"><code>%</code></strong><code>:</code> una medida previamente definida.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 23: Medidas en CSS (3) – Unidades Absolutas ================= -->
+    <section class="slide contenido" id="d23">
+      <h2 class="titulo">Medidas en CSS (3) – Unidades Absolutas</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.335cm">
+        <ul class="n1">
+          <li style="font-size: 20pt">Es aquella que no se refiere a ninguna otra unidad ni es heredada. Son unidades de medida de longitud indicadas para ser usadas cuando los medios de exhibición son perfectamente conocidos.
+            <ul class="n2" style="font-size: 20pt">
+              <li><strong class="naranja"><code>pt</code></strong>: puntos – 1/72 pulgadas.</li>
+              <li><strong class="naranja"><code>pc</code></strong>: pica - 12 points o 1/6 pulgadas.</li>
+              <li><strong class="naranja"><code>mm</code></strong>: milímetro – 1/10 cm.</li>
+              <li><strong class="naranja"><code>cm</code></strong>: centímetro – 1/100 m.</li>
+              <li><strong class="naranja"><code>in</code></strong>: pulgada – 2,54 cm.</li>
+              <li><strong class="naranja"><code>px</code></strong>: (según el estándar moderno) aunque históricamente el <strong class="naranja"><code>px</code></strong> dependía del dispositivo, hoy en día <strong class="naranja"><code>CSS</code></strong> considera al <strong class="naranja"><code>px</code></strong> como una unidad absoluta relativa al sistema de referencia visual (1px ≈ 1/96in).<span class="tab">	</span></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 24: Pseudoelementos y Pseudoclases ================= -->
+    <section class="slide contenido" id="d24">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">Pseudoelementos y Pseudoclases</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.335cm">
+        <ul class="n1" style="font-size: 20pt">
+          <li>Los <span class="naranja">pseudoelementos</span> nos permiten hacer referencia a una parte del elemento y así poder asignarle una característica particular mediante las reglas correspondientes a <span class="naranja">CSS</span><span class="azul">.</span></li>
+          <li>Puede ser utilizado para:
+            <ul class="n2" style="font-size: 20pt">
+              <li>Dar estilo a la primera letra o línea de un elemento de texto.</li>
+              <li>Insertar contenido antes o después de un elemento.</li>
+            </ul>
+          </li>
+          <li>Sintaxis:</li>
+        </ul>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt; color: #008000"><span class="tab">	</span>selector::pseudoelemento<span class="negro">{</span></p>
+        <p class="azul-puro" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt"><span class="negro"><span class="tab">		</span></span>propiedad:<span class="negro"> valor;</span></p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt"><span class="tab">	</span>}</p>
+        <ul class="n1">
+          <li style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt; color: #008000"><span class="negro" style="font-weight: normal; font-family: var(--fuente-texto)">Son pseudoelementos: </span>::after, ::before, ::first-letter, ::first-line, ::selection.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 25: Pseudoelementos y Pseudoclases (2) ================= -->
+    <section class="slide contenido" id="d25">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">Pseudoelementos y Pseudoclases (2)</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.335cm">
+        <ul class="n1" style="font-size: 20pt">
+          <li>Las <span class="naranja">pseudoclases</span> nos brindan la posibilidad de referirnos a un estado particular del elemento.</li>
+          <li>Puede se utilizado para:
+            <ul class="n2" style="font-size: 20pt">
+              <li>Dar estilo a un elemento cuando el usuario pasa el cursor por sobre encima de él.</li>
+              <li>Dar un estilo diferente a los links que aún no han sido accedidos.</li>
+            </ul>
+          </li>
+          <li>Sintaxis:</li>
+        </ul>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt; color: #008000"><span class="tab">	</span>selector:pseudoclase<span class="negro">{</span></p>
+        <p class="azul-puro" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt"><span class="negro"><span class="tab">		</span></span>propiedad:<span class="negro"> valor;</span></p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt"><span class="tab">	</span>}</p>
+        <ul class="n1">
+          <li style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt; color: #008000"><span class="negro" style="font-weight: normal; font-family: var(--fuente-texto)">Algunas pseudoclases son: </span>:active, :hover, :link, :visited, :checked, :first-child, :last-child, :focus<span class="negro" style="font-weight: normal; font-family: var(--fuente-texto)">.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 26: Pseudoelementos y Pseudoclases (3) ================= -->
+    <section class="slide contenido" id="d26">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">Pseudoelementos y Pseudoclases (3)</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.335cm">
+        <ul class="n1" style="font-size: 20pt">
+          <li>Los efectos en los links son posibles a través de declaraciones de reglas de estilo para las pseudoclases del elemento <strong class="azul-puro"><code>&lt;a&gt;</code></strong> de <strong style="color: #f58220">HTML</strong>.</li>
+          <li>Los links poseen cuatro <span class="naranja">pseudoclases</span>:
+            <ul class="n2" style="font-size: 16pt">
+              <li style="margin-top: 0.1cm; margin-bottom: 0.474cm"><strong class="azul-puro" style="font-size: 18pt"><code>a:link</code></strong>: define el estilo del link en el estado inicial.</li>
+              <li style="margin-top: 0.1cm; margin-bottom: 0.474cm"><strong class="azul-puro" style="font-size: 18pt"><code>a:visited</code></strong>: define el estilo del link visitado.</li>
+              <li style="margin-top: 0.1cm; margin-bottom: 0.474cm"><strong class="azul-puro" style="font-size: 18pt"><code>a:hover</code></strong>: define el estilo del link cuando se pasa el ratón sobre él.</li>
+              <li style="margin-top: 0.1cm; margin-bottom: 0.474cm"><strong class="azul-puro" style="font-size: 18pt"><code>a:active</code></strong>: define el estilo del link activo (aquel en el que ya se ha hecho click).</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 27: Efecto cascada ================= -->
+    <section class="slide contenido" id="d27">
+      <h2 class="titulo">Efecto cascada</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 19.767cm; height: 13.145cm">
+        <ul class="n1" style="font-size: 20pt">
+          <li>El uso de <span class="naranja">reglas CSS </span>para controlar la apariencia de un <span style="color: #f58220">documento HTML</span> puede traer como resultado reglas distintas, aplicables a un mismo elemento en el documento.</li>
+          <li>Al tener más de una regla atribuida a un mismo elemento, aumentamos la posibilidad de tener un <strong class="rojo">conflicto entre reglas</strong>.</li>
+          <li>La preocupación en relación al <span class="naranja">efecto cascada</span> es saber cuál regla se aplicará cuando surja un conflicto de estilos especificados.
+            <ul class="n2" style="font-size: 18pt">
+              <li>Por ejemplo, dos reglas de estilo para un mismo encabezado HTML, donde la primera determina que el encabezado tendrá una fuente de color amarillo y la otra que la fuente será de color naranja.</li>
+              <li>Aquí entra en juego el <span class="naranja">efecto cascada</span>, que no es más que el establecimiento de una propiedad para la aplicación de la regla CSS al elemento.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d27-imagen1.jpg" alt="" style="left: 21.67cm; top: 1.67cm; width: 6.043cm; height: 9.278cm">
+    </section>
+
+    <!-- ================= Diapositiva 28: Efecto cascada (2) ================= -->
+    <section class="slide contenido" id="d28">
+      <h2 class="titulo">Efecto cascada (2)</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.145cm">
+        <ul class="n1" style="font-size: 20pt">
+          <li>Para determinar la prioridad son considerados diversos factores, entre ellos el tipo de regla, el posicionamiento de la regla en el todo, el posicionamiento de la regla en el conjunto de reglas y la especificidad de la regla de estilo.</li>
+          <li>El efecto cascada da prioridad a los siguientes elementos  (en orden ascendente):</li>
+        </ul>
+        <ol class="n1" style="--sangria: 0.6cm; --vineta-color: #ea7500; --vineta-tam: 60%">
+          <li class="sin-vineta">
+            <ol class="n2" style="--sangria: 0.6cm; --margen: 0; --vineta-color: #ea7500; --vineta-tam: 60%; font-size: 18pt">
+              <li style="--vineta: &quot;1)&quot;">Declaraciones del usuario con<strong> !important</strong>.</li>
+              <li style="--vineta: &quot;2)&quot;">Declaraciones del diseñador con <strong>!important</strong>.</li>
+              <li style="--vineta: &quot;3)&quot;">Regla CSS del diseñador.
+                <ol class="n3" style="--sangria: 0.6cm; --margen: 0; --vineta-color: #ea7500; --vineta-tam: 60%; font-size: 16pt">
+                  <li style="--vineta: &quot;i.&quot;">Estilo inline (dentro de un elemento HTML).</li>
+                  <li style="--vineta: &quot;ii.&quot;">Estilo incorporado (definido en la sección  head del documento).</li>
+                  <li style="--vineta: &quot;iii.&quot;">Estilo externo (importado).</li>
+                </ol>
+              </li>
+              <li style="--vineta: &quot;4)&quot;">Regla CSS del usuario.</li>
+              <li style="--vineta: &quot;5)&quot;">Regla CSS estándar del navegador del usuario.</li>
+            </ol>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 29: Variables ================= -->
+    <section class="slide contenido" id="d29">
+      <h2 class="titulo">Variables</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li>Con lo visto hasta el momento, si aplicamos estilos con <strong class="naranja">CSS</strong> a más de una página notaremos que nuestro código tiene duplicación de estilos.</li>
+          <li>Esto es necesario porque queremos que el sitio tenga un estilo único pero también implica un problema… <strong class="rojo"><em>¿Cómo mantenemos un diseño consistente sin copiar y pegar?</em></strong>
+            <ul class="n2">
+              <li>Si bien la aplicación de estilos en cascada ayuda, hay muchos valores que no son heredados como por ejemplo fondos, espaciados internos, márgenes, entre otros.</li>
+              <li>Por muchos años la solución a esta problemática era utilizar un <strong class="naranja">pre-procesador CSS</strong><span class="naranja">.</span></li>
+            </ul>
+          </li>
+          <li>Sin embargo, las versiones más actuales de <strong class="naranja">CSS</strong> soportan <strong class="naranja">variables CSS</strong><span class="naranja">.</span></li>
+          <li>Para definir una variable, dentro de un selector de pseudoclase <strong style="color: #008000"><code>:root</code></strong> al principio del <strong class="naranja">documento CSS</strong> incluimos la definición de la variable anteponiendo doble guión medio.</li>
+          <li>Luego usamos el valor en todas las propiedades que queramos usando la función <strong class="naranja">CSS</strong> <strong><code>var()</code></strong>.</li>
+        </ul>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); color: #008000">:root <span class="negro">{</span></p>
+        <p class="azul-puro" style="font-weight: bold; font-family: var(--fuente-codigo)"><span class="negro"><span class="tab">	</span></span>--color-principal:<span class="negro"> #530C9B;</span></p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo)">}</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo)"><span style="color: #008000">.texto</span> { <span class="azul-puro">color:</span> var(--color-principal); }</p>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 30: Bibliografía ================= -->
+    <section class="slide contenido" id="d30">
+      <h2 class="titulo">Bibliografía</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.335cm">
+        <ul class="n1" style="--sangria: 0.6cm; --vineta-color: #ff8000; --vineta-tam: 45%; font-size: 26pt">
+          <li style="font-weight: bold; font-style: italic; margin-top: 0.2cm; margin-bottom: 0.574cm"><span class="naranja" style="font-style: normal">Libro:</span> <span style="font-weight: normal; font-style: normal">Luis Matos. </span>“Entrenamiento Práctico de CSS”<span style="font-weight: normal">. </span><span style="font-weight: normal; font-style: normal"> Digerati. 2007</span></li>
+          <li style="margin-top: 0.2cm; margin-bottom: 0.574cm"><strong class="naranja">Libro:</strong> Philip Crowder, David A. Crowder. <strong><em>“Creating Web Sites Bible 3rd Ed”</em></strong>. Wiley Publishing Inc. 2008.</li>
+          <li style="margin-top: 0.2cm; margin-bottom: 0.574cm"><strong class="naranja">Web: </strong>W3schools. <a href="http://www.w3schools.com/" target="_blank" rel="noopener">http://www.w3schools.com</a>.</li>
+          <li style="margin-top: 0.2cm; margin-bottom: 0.574cm; line-height: 1.1"><strong class="naranja">Libro:</strong> Matt West. <strong><em>“HTML5 Foundations”</em></strong>. Ed. Wiley. 2013</li>
+          <li style="font-weight: bold; font-style: italic; margin-top: 0.2cm; margin-bottom: 0.574cm"><span class="naranja" style="font-style: normal">Libro:</span> <span style="font-weight: normal; font-style: normal">Randy Connolly, Ricardo Hoar. </span><span style="font-style: normal">“</span>Fundamentals of Web Development, Global Edition”<span style="font-weight: normal">. </span><span style="font-weight: normal; font-style: normal">Pearson. 2022.</span></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

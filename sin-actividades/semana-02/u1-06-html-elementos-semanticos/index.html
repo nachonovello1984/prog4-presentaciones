@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>U1-06 - HTML elementos semánticos</title>
+  <link rel="stylesheet" href="../assets/css/presentacion.css">
+  <script src="../assets/js/presentacion.js" defer></script>
+</head>
+<body data-pie="2026 – Primer Cuatrimestre" data-curso="Programación IV">
+  <main class="presentacion">
+
+    <!-- ================= Diapositiva 1: HTML: Elementos semánticos ================= -->
+    <section class="slide portada" id="d1">
+      <h1 class="titulo">HTML: Elementos semánticos</h1>
+      <div class="subtitulo">
+        <p><br></p>
+        <p style="font-weight: bold; font-size: 20pt">Unidad N.º 1 – Fundamentos de la Web</p>
+        <p>Programación IV - Licenciatura en Sistemas</p>
+        <p>Facultad de Ciencias de la Administración - Universidad Nacional de Entre Ríos</p>
+        <p><br></p>
+      </div>
+      <img class="imagen" src="../assets/img/logo-uner.png" alt="" style="left: 0.762cm; top: 0.641cm; width: 12.786cm; height: 4.068cm">
+      <img class="imagen logo-prog4" src="../assets/img/logo-prog4.png" alt="Programación IV" style="left: 20.62cm; top: 0.641cm; width: 6.481cm; height: 3.903cm">
+    </section>
+
+    <!-- ================= Diapositiva 2: Objetivos de la clase ================= -->
+    <section class="slide contenido" id="d2">
+      <h2 class="titulo">Objetivos de la clase</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.514cm; width: 25.016cm; height: 13.145cm">
+        <ul class="n1" style="font-weight: bold; font-size: 24pt">
+          <li>Objetivos
+            <ul class="n2" style="font-size: 20pt">
+              <li>Comprender el modelo de funcionamiento de la Web.</li>
+              <li>Identificar los componentes involucrados y sus responsabilidades.</li>
+              <li>Estructurar y estilizar documentos.</li>
+            </ul>
+          </li>
+          <li>Temas a desarrollar:
+            <ul class="n2" style="font-size: 16pt">
+              <li class="naranja">Internet y World Wide Web.</li>
+              <li class="naranja">Modelo Cliente/Servidor en la Web.</li>
+              <li class="naranja">Componentes de la Web. Protocolo HTTP.</li>
+              <li class="naranja">Patrón de comunicación, concepto de mensajes, métodos.</li>
+              <li class="naranja">Estructuración de documentos HTML. Elementos básicos <span class="naranja-claro">y semánticos</span><span class="negro">.</span></li>
+              <li>Estilos con CSS. Disposición de elementos. Frameworks CSS.</li>
+              <li>Técnicas de Diseño Responsivo.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 3: HTML - Elementos <div> y <span> ================= -->
+    <section class="slide contenido" id="d3">
+      <h2 class="titulo">HTML - Elementos &lt;div&gt; y &lt;span&gt;</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.335cm">
+        <ul class="n1" style="font-size: 22pt">
+          <li><strong class="azul-puro"><code>&lt;div&gt;</code></strong>: Este elemento sirve como <strong>contenedor genérico</strong> de nivel de bloque.
+            <ul class="n2" style="font-size: 22pt">
+              <li>A diferencia de los tags <strong class="azul-puro"><code>&lt;h1&gt;</code></strong>, <strong class="azul-puro"><code>&lt;p&gt;</code></strong> o <strong class="azul-puro"><code>&lt;strong&gt;</code></strong>, no tiene un significado semántico asociado.</li>
+              <li>Un elemento <strong class="azul-puro"><code>&lt;div&gt;</code></strong> por sí sólo no provoca cambios visuales en una página web. Es por ello que los desarrolladores comúnmente utilizan <strong class="azul-puro"><code>&lt;div&gt;</code></strong>  para envolver bloques de contenido de sus <span style="color: #ff8c00">páginas</span> <span style="color: #ff8c00">HTML</span>, controlando con <span style="color: #ff8c00">CSS</span> su ancho, ubicación y otras características de presentación.</li>
+              <li>Una etiqueta <strong class="azul-puro"><code>&lt;div&gt;</code></strong><code> </code>puede contener elementos de nivel de bloque y elementos en línea, incluso otros <strong class="azul-puro"><code>divs</code></strong>.</li>
+            </ul>
+          </li>
+          <li><strong class="azul-puro"><code>&lt;span&gt;: </code></strong>El elemento <strong class="azul-puro"><code>&lt;span&gt;</code></strong> es un <strong>contenedor genérico</strong> en línea sin significado semántico.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 4: HTML5 – Elementos semánticos ================= -->
+    <section class="slide contenido" id="d4">
+      <h2 class="titulo">HTML5 – Elementos semánticos</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.335cm">
+        <ul class="n1" style="font-size: 24pt">
+          <li>Sabemos que en nuestra lengua:
+            <ul class="n2" style="font-size: 22pt">
+              <li>La <span class="naranja">sintaxis</span> se refiere a la <span class="rojo">gramática</span> y</li>
+              <li>La <span class="naranja">semántica</span> al <span class="rojo">significado</span> que tienen las estructuras y elementos lingüísticos que la componen.</li>
+            </ul>
+          </li>
+          <li>Cuando hablamos de un <span class="naranja">lenguaje de marcas</span>, como <span class="naranja">HTML</span> la semántica se refiere al <span class="rojo">significado que tienen los elementos</span>.
+            <ul class="n2">
+              <li style="font-size: 22pt">Por ejemplo: La etiqueta <strong class="azul-puro"><code>&lt;h1&gt;</code></strong> define el título principal del contenido de la página.</li>
+            </ul>
+          </li>
+          <li>Los elementos semánticos:
+            <ul class="n2" style="font-size: 22pt">
+              <li>Indican qué contienen en lugar de cómo se deben formatear.</li>
+              <li>Pueden no tener una representación asociada y la misma deben definirse utilizando reglas <span class="naranja">CSS</span><span class="azul">.</span></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 5: HTML5 – Elementos semánticos (2) ================= -->
+    <section class="slide contenido" id="d5">
+      <h2 class="titulo">HTML5 – Elementos semánticos (2)</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 18.92cm; height: 13.335cm">
+        <ul class="n1" style="font-size: 20pt">
+          <li>Los <span class="naranja">elementos</span> <span class="naranja">semánticos</span> son una de las características más valoradas de <span class="naranja">HTML5</span> ya que nos permiten definir secciones de nuestro documento web agregando metadatos semánticos</li>
+          <li>De esta forma podremos ayudar a los motores de búsqueda como <span class="naranja">Google</span> o cualquier otro mecanismo automático a interpretar e indexar más correctamente los contenidos de nuestro sitio web.</li>
+          <li>Otras ventajas de desarrollar webs utilizando elementos semánticos son:
+            <ul class="n2" style="font-size: 18pt">
+              <li><span class="naranja">Mantenibilidad</span>: más fáciles de actualizar y cambiar.</li>
+              <li><span class="naranja">Accesibilidad</span>: mejora la experiencia de usuario si se utiliza un software de lectura.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d05-imagen1.png" alt="" style="left: 20.914cm; top: 4.489cm; width: 6.772cm; height: 6.772cm">
+    </section>
+
+    <!-- ================= Diapositiva 6: HTML5 – Elementos semánticos (3) ================= -->
+    <section class="slide contenido" id="d6">
+      <h2 class="titulo">HTML5 – Elementos semánticos (3)</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.335cm">
+        <ul class="n1" style="font-size: 22pt">
+          <li>En lo que se refiere a la estructura del documento, en <span class="naranja">HTML4</span> para definir las partes del documento debíamos hacer uso de la etiqueta <strong class="azul-puro"><code>&lt;div&gt;</code></strong>.</li>
+          <li>El problema se planteaba en la imposibilidad de asignarles la semántica correspondiente a las diferentes partes.
+            <ul class="n2">
+              <li style="font-size: 20pt; margin-bottom: 0.374cm">Por ejemplo, si bien podíamos aplicar un <strong style="color: #008000"><code>id</code></strong> con el valor <strong class="azul-puro" style="font-size: 22pt"><code>nav</code></strong> o <strong class="azul-puro" style="font-size: 22pt"><code>footer</code></strong> (barra de navegación y pie), esto no era más que el valor de un atributo y no le daba significado semántico diferente al elemento.</li>
+            </ul>
+          </li>
+          <li>A partir de <span style="color: #ff8c00">HTML5</span> se definen etiquetas que nos permiten estructurar el cuerpo de una página con una semántica específica para cada elemento. Entre estas etiquetas encontramos:</li>
+          <li class="azul-puro" style="font-weight: bold; font-family: var(--fuente-codigo)">&lt;header&gt;, &lt;hgroup&gt;, &lt;nav&gt;, &lt;section&gt;, &lt;article&gt;, &lt;aside&gt;, &lt;footer&gt;.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 7: HTML5 – Elementos semánticos (4) ================= -->
+    <section class="slide contenido" id="d7">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">HTML5 – Elementos semánticos (4)</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.335cm">
+        <ul class="n1" style="font-size: 20pt">
+          <li><strong class="azul-puro"><code>&lt;header&gt;</code></strong>: define la cabecera de la página. <strong>No confundir con la etiqueta</strong> <strong class="azul-puro"><code>&lt;head&gt;</code></strong> ya que <strong class="azul-puro"><code>&lt;header&gt;</code></strong> se emplea para elementos del cuerpo del documento.</li>
+          <li><strong class="azul-puro"><code>&lt;nav&gt;</code></strong>: establece una barra de navegación. Aquí podremos consignar enlaces internos y también hacia otros sitios.</li>
+          <li><strong class="azul-puro"><code>&lt;section&gt;</code></strong>: define una sección de contenido que se representa en la página.</li>
+          <li><strong class="azul-puro"><code>&lt;article&gt;</code></strong>: sirve para definir artículos o contenidos que podrían llegar a ser individualizados.</li>
+          <li><strong class="azul-puro"><code>&lt;aside&gt;</code></strong>: se emplea para el resto de la información que se incluye en el sitio y no está directamente relacionada con el contenido principal de dicha página. Puede utilizarse como sidebar en un sitio web o aparecer dentro de un <strong class="azul-puro"><code>&lt;article&gt;</code></strong> como contenido complementario.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 8: HTML5 – Elementos semánticos (5) ================= -->
+    <section class="slide contenido" id="d8">
+      <h2 class="titulo">HTML5 – Elementos semánticos (5)</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 20pt">
+          <li>El elemento <strong class="azul-puro"><code>&lt;main&gt;</code></strong> en <span class="naranja">HTML</span> representa el contenido principal único de una página. Agrupa la información central directamente relacionada con el propósito del documento. Solo debe haber un <strong class="azul-puro"><code>&lt;main&gt;</code></strong> por página y mejora la accesibilidad al indicar el foco principal del sitio.</li>
+          <li><strong class="azul-puro"><code>&lt;figure&gt;</code></strong>: se utiliza para consignar elementos secundarios al flujo del texto que opcionalmente pueden ser anotados con <strong class="azul-puro"><code>&lt;figcaption&gt;</code></strong>. Pueden contener cualquier tipo de contenido multimedia, no solo imágenes (por ejemplo: gráficos, código, tablas).</li>
+          <li><strong style="color: #696969"><code>&lt;hgroup&gt;</code></strong>: agrupa títulos con subtítulos. Por ejemplo, en el caso que luego de un <strong class="azul-puro"><code>&lt;h1&gt;</code></strong>, ubiquemos un <strong class="azul-puro"><code>&lt;h2&gt;</code></strong> que se relaciona de manera directa con el primero. <strong class="rojo"><em>Actualmente en desuso</em></strong>.</li>
+          <li><strong class="azul-puro"><code>&lt;footer&gt;</code></strong>: se utiliza para el pie de la página.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 9: HTML5 – Elementos semánticos (5) ================= -->
+    <section class="slide contenido" id="d9">
+      <h2 class="titulo">HTML5 – Elementos semánticos (5)</h2>
+      <img class="imagen" src="img/d09-elementos-semanticos.png" alt="Elementos Semánticos" style="left: 6.918cm; top: 1.952cm; width: 14.165cm; height: 11.358cm">
+      <div class="forma con-texto" style="left: 2.447cm; top: 13.899cm; width: 23.107cm; height: 0.882cm; background: #e0c2cd; border: 1px solid #a1467e; font-family: &#x27;Liberation Serif&#x27;, &#x27;Times New Roman&#x27;, serif">
+        <p style="font-family: var(--fuente-texto); font-size: 16pt; text-align: center">Fuente: <a href="https://www.semrush.com/blog/semantic-html5-guide/" target="_blank" rel="noopener">https://www.semrush.com/blog/semantic-html5-guide/</a></p>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 10: Bibliografía ================= -->
+    <section class="slide contenido" id="d10">
+      <h2 class="titulo">Bibliografía</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.335cm">
+        <ul class="n1" style="font-size: 22pt">
+          <li style="font-weight: bold; font-style: italic; margin-top: 0.2cm; margin-bottom: 0.574cm"><span class="naranja" style="font-style: normal">Libro:</span><span style="font-weight: normal; font-style: normal"> Luis Matos. </span>“Entrenamiento Práctico de CSS”<span style="font-weight: normal">. </span><span style="font-weight: normal; font-style: normal"> Digerati. 2007</span></li>
+          <li style="margin-top: 0.2cm; margin-bottom: 0.574cm"><strong class="naranja">Libro:</strong> Philip Crowder, David A. Crowder. <strong><em>“Creating Web Sites Bible 3rd Ed”</em></strong>. Wiley Publishing Inc. 2008.</li>
+          <li style="margin-top: 0.2cm; margin-bottom: 0.574cm"><strong class="naranja">Web:</strong> W3schools. <a href="http://www.w3schools.com/" target="_blank" rel="noopener">http://www.w3schools.com</a>.</li>
+          <li style="margin-top: 0.2cm; margin-bottom: 0.574cm; line-height: 1.1"><strong class="naranja">Libro:</strong> Matt West. <strong><em>“HTML5 Foundations”</em></strong>. Ed. Wiley. 2013</li>
+          <li style="font-weight: bold; font-style: italic; margin-top: 0.2cm; margin-bottom: 0.574cm"><span class="naranja" style="font-style: normal">Libro:</span> <span style="font-weight: normal; font-style: normal">Randy Connolly, Ricardo Hoar. </span><span style="font-style: normal">“</span>Fundamentals of Web Development, Global Edition”<span style="font-weight: normal">. </span><span style="font-weight: normal; font-style: normal">Pearson. 2022.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 11: Bibliografía ================= -->
+    <section class="slide contenido" id="d11">
+      <h2 class="titulo">Bibliografía</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 22pt">
+          <li><strong class="naranja">Libro: </strong>Web Design in a Nutshell (1ra Edición) (Caps: 1, 5, 6, 7, 8, 9, 10).
+            <ul class="n2">
+              <li style="font-size: 22pt">Jennifer Niederst. O’Reilly. 2008</li>
+            </ul>
+          </li>
+          <li><strong class="naranja">Libro:</strong> Creating Web Sites Bible 3rd Ed.
+            <ul class="n2">
+              <li style="font-size: 22pt">Philip Crowder, David A. Crowder. Wiley Publishing Inc. 2008.</li>
+            </ul>
+          </li>
+          <li><strong class="naranja">Web: </strong>W3schools
+            <ul class="n2">
+              <li style="font-size: 22pt"><a href="http://www.w3schools.com/" target="_blank" rel="noopener">http://www.w3schools.com</a>.</li>
+            </ul>
+          </li>
+          <li><strong class="naranja">Libro:</strong> HTML5 Foundations, 2013
+            <ul class="n2">
+              <li style="font-size: 22pt">Matt West. Wiley. 2013</li>
+            </ul>
+          </li>
+          <li><strong class="naranja">Libro:</strong> Randy Connolly, Ricardo Hoar. <em>Fundamentals of Web Development. </em>3rd Ed. Pearson. 2022.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>U4-01 - Programación concurrente</title>
+  <link rel="stylesheet" href="../assets/css/presentacion.css">
+  <script src="../assets/js/presentacion.js" defer></script>
+</head>
+<body data-pie="2026 – Primer Cuatrimestre" data-curso="Programación IV">
+  <main class="presentacion">
+
+    <!-- ================= Diapositiva 1: Parelilización de tareas ================= -->
+    <section class="slide portada" id="d1">
+      <h1 class="titulo">Parelilización de tareas</h1>
+      <div class="subtitulo">
+        <p style="font-weight: bold; font-size: 20pt"><br></p>
+        <p style="font-weight: bold; font-size: 20pt">Unidad 4: Concurrencia y programación paralela</p>
+        <p>Programación IV - Licenciatura en Sistemas</p>
+        <p>Facultad de Ciencias de la Administración - Universidad Nacional de Entre Ríos</p>
+        <p style="font-size: 20pt"><br></p>
+      </div>
+      <img class="imagen" src="../assets/img/logo-uner.png" alt="" style="left: 0.762cm; top: 0.641cm; width: 12.786cm; height: 4.068cm">
+      <img class="imagen logo-prog4" src="../assets/img/logo-prog4.png" alt="Programación IV" style="left: 20.62cm; top: 0.641cm; width: 6.481cm; height: 3.903cm">
+    </section>
+
+    <!-- ================= Diapositiva 2: Objetivos de la clase ================= -->
+    <section class="slide contenido" id="d2">
+      <h2 class="titulo">Objetivos de la clase</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.514cm; width: 25.016cm; height: 13.145cm">
+        <ul class="n1" style="font-weight: bold; font-size: 24pt">
+          <li>Objetivos
+            <ul class="n2" style="font-size: 20pt">
+              <li>Diferenciar concurrencia y paralelismo, y procesos e hilos.</li>
+              <li>Reconocer problemas de concurrencia: condiciones de carrera, interbloqueos e inanición.</li>
+              <li>Aplicar mecanismos de sincronización y comunicación entre procesos.</li>
+              <li>Implementar y evaluar soluciones paralelas en distintos lenguajes.</li>
+            </ul>
+          </li>
+          <li>Temas a desarrollar:
+            <ul class="n2" style="font-size: 16pt">
+              <li class="naranja">Fundamentos de concurrencia.</li>
+              <li class="naranja">Mecanismos de sincronización.</li>
+              <li class="naranja">Comunicación entre procesos.</li>
+              <li>Paralelización de Tareas.</li>
+              <li>Implementaciones en lenguajes de programación.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 3: Evolución del Multitasking ================= -->
+    <section class="slide contenido" id="d3">
+      <h2 class="titulo">Evolución del Multitasking</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 18pt">
+          <li style="margin-top: 0.1cm; margin-bottom: 0.474cm">Históricamente, las computadoras ejecutaban un solo programa a la  vez.</li>
+          <li style="margin-top: 0.1cm; margin-bottom: 0.474cm">Con el tiempo, surgió el <strong class="naranja">multitasking cooperativo </strong>(donde los programas deciden cuándo ceder el control) y luego el <strong class="naranja">multitasking apropiativo</strong> (preemptive), donde el sistema operativo decide qué programa se ejecuta y cuándo, modelo que predomina hoy en día.</li>
+          <li style="margin-top: 0.1cm; margin-bottom: 0.474cm">Antes de la existencia de los hilos, para realizar tareas de forma concurrente, los programadores debían dividir las tareas en trozos pequeños o utilizar procesos separados.
+            <ul class="n2" style="margin-top: 0.474cm; font-size: 18pt">
+              <li style="margin-top: 0.1cm; margin-bottom: 0.399cm"><strong class="naranja">Proceso:</strong> Es una unidad de ejecución que tiene su propio espacio de memoria único. Los procesos no comparten memoria entre sí de forma predeterminada.</li>
+              <li style="margin-top: 0.1cm; margin-bottom: 0.399cm"><strong class="naranja">Hilo:</strong> Es como un proceso pero comparte el espacio de memoria con el proceso al que pertenece.</li>
+            </ul>
+          </li>
+          <li style="margin-top: 0.1cm; margin-bottom: 0.474cm">Un solo proceso puede tener muchos hilos, cada uno con su propio puntero de instrucción, lo que facilita el intercambio de datos pero aumenta la complejidad de la programación.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 4: Concurrencia vs. Paralelismo ================= -->
+    <section class="slide contenido" id="d4">
+      <h2 class="titulo">Concurrencia vs. Paralelismo</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li>Es fundamental distinguir estos dos conceptos:
+            <ul class="n2">
+              <li><strong class="naranja">Concurrencia</strong>: Las tareas se ejecutan en tiempos que se solapan (se intercalan), pero no necesariamente al mismo tiempo exacto.</li>
+              <li><strong class="naranja">Paralelismo</strong>: Las tareas se ejecutan exactamente al mismo tiempo, lo que generalmente requiere múltiples núcleos de CPU.</li>
+            </ul>
+          </li>
+          <li>El uso de hilos no garantiza automáticamente el paralelismo; depende del hardware y del sistema operativo.</li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d04-imagen1.png" alt="" style="left: 5.727cm; top: 7.104cm; width: 16.546cm; height: 7.619cm">
+    </section>
+
+    <!-- ================= Diapositiva 5: Y a todo esto… ¿JavaScript? ================= -->
+    <section class="slide contenido" id="d5">
+      <h2 class="titulo">Y a todo esto…  ¿JavaScript?</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 16pt">
+          <li>Tradicionalmente, <strong class="naranja">JavaScript</strong> ha sido <strong class="naranja">monohilado</strong> (<strong class="naranja">single-threaded</strong>). Carece de funciones integradas en el lenguaje para crear hilos, dependiendo de las APIs del entorno (navegador o <strong class="naranja">Node.js</strong>) para estas capacidades.</li>
+          <li>La programación asíncrona convencional (callbacks, promesas, async/await) permite la concurrencia intercalando tareas, pero solo existe un puntero de instrucción activo a la vez.</li>
+          <li class="naranja" style="font-weight: bold">Hilos “ocultos”:
+            <ul class="n2" style="font-size: 16pt">
+              <li>Aunque el código de <strong class="naranja">JavaScript</strong> del usuario sea monohilo, el proceso subyacente no lo es.</li>
+              <li>Motores como <strong class="naranja">V8</strong> utilizan hilos separados para la recolección de basura (garbage collection).</li>
+              <li><strong class="naranja">Node.js</strong> utiliza <strong class="naranja">libuv</strong>, que mantiene un grupo de hilos de trabajo (<strong class="naranja">worker threads</strong>) para evitar bloquear el código principal al realizar operaciones de E/S (como leer archivos).</li>
+              <li>Los navegadores utilizan hilos para tareas como el renderizado del DOM.</li>
+            </ul>
+          </li>
+          <li style="font-weight: bold"><span style="font-weight: normal">Ejemplo en </span><span class="naranja">JavaScript</span><span style="font-weight: normal">: </span>Calculo Intenso
+            <ul class="n2" style="font-size: 16pt">
+              <li>Se trata de un bucle intensivo de 10 millones de iteraciones que calcula raíces cuadradas, seno y coseno.</li>
+              <li>Bloquea la interfaz cuando se ejecuta.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 6: Web Workers: Hilos en el navegador ================= -->
+    <section class="slide contenido" id="d6">
+      <h2 class="titulo">Web Workers: Hilos en el navegador</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li>Los <strong class="naranja">Web Workers</strong> hacen posible ejecutar la operación de un script en un hilo en segundo plano separado de la ejecución el hilo principal de la aplicación web.</li>
+          <li>Esto nos permite que un proceso laborioso puede actuar en un hilo separado, permitiendo al hilo principal (normalmente la Interfaz de Usuario) ejecutarse sin ser bloqueado o ralentizado.</li>
+          <li>Existen distintos tipos de <strong class="naranja">workers:</strong>
+            <ul class="n2" style="font-weight: bold">
+              <li class="naranja">Workers dedicados (Dedicated workers).</li>
+              <li class="naranja">Workers compartidos (Shared workers).</li>
+              <li class="gris">Workers de servicio (Service workers):
+                <ul class="n3" style="font-size: 15pt">
+                  <li>Es un script que corre en segundo plano en el navegador, separado de la página web, y permite interceptar solicitudes HTTP, gestionar caché, recibir notificaciones push y sincronizar datos.</li>
+                  <li>Revisar todos los que tenés instalados: chrome://serviceworker-internals/</li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d06-imagen1.png" alt="" style="left: 22.86cm; top: 9.924cm; width: 4.936cm; height: 4.818cm">
+    </section>
+
+    <!-- ================= Diapositiva 7: Workers dedicados ================= -->
+    <section class="slide contenido" id="d7">
+      <h2 class="titulo">Workers dedicados</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 12.297cm; height: 13.018cm">
+        <ul class="n1">
+          <li>Se trata de un objeto que se crea a través usando el constructor <strong><code>Worker()</code></strong>.</li>
+          <li style="margin-bottom: 0.299cm">Este ejecuta un archivo que contiene los scripts que se van a ejecutan en el hilo del <strong class="naranja">worker</strong>.</li>
+          <li>Una cuestión importante es que los <strong class="naranja">workers</strong> se ejecutan en un contexto global diferente al actual del navegador <strong><code>window.</code></strong></li>
+          <li>Este contexto está representado por el objeto <strong><code>DedicatedWorkerGlobalScope.</code></strong></li>
+        </ul>
+      </div>
+      <div class="cuerpo" style="left: 14.732cm; top: 1.714cm; width: 11.878cm; height: 13.018cm">
+        <p class="gris" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 14pt">// En index.js</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 14pt"><span class="azul-puro">const</span> worker = <span class="azul-puro">new</span> Worker(<span class="naranja-claro">'worker.js'</span>);</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 14pt">worker.onmessage = (msg) =&gt; {</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 14pt"><span class="tab">	</span>console.log(</p>
+        <p class="naranja-claro" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 14pt"><span class="tab">	</span> <span class="tab">	</span>'Mensaje recibido desde el worker'<span class="negro">,</span></p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 14pt"><span class="tab">	</span> <span class="tab">	</span>msg.data); }</p>
+        <p class="naranja-claro" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 14pt"><span class="negro">worker.postMessage(</span>'Mensaje enviado al worker'<span class="negro">);</span></p>
+        <p class="gris" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 14pt">//En worker.js</p>
+        <p class="naranja-claro" style="font-weight: bold; font-family: var(--fuente-codigo)"><span class="negro">console.log(</span>'Hola desde worker.js'<span class="negro">);</span></p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo)">self.onmessage = (msg) =&gt; {</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo)"><span style="font-size: 14pt"><span class="tab">	</span></span>console.log(</p>
+        <p class="naranja-claro" style="font-weight: bold; font-family: var(--fuente-codigo)"><span style="font-size: 14pt"><span class="tab">		</span></span>'Mensaje desde index'<span class="negro">,</span></p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo)"><span style="font-size: 14pt"><span class="tab">	</span></span> <span style="font-size: 14pt"><span class="tab">	</span></span>msg.data);</p>
+        <p class="naranja-claro" style="font-weight: bold; font-family: var(--fuente-codigo)"><span class="negro" style="font-size: 14pt"><span class="tab">	</span></span><span class="negro">postMessage(</span>'Mensaje enviado desde worker'<span class="negro">);}</span></p>
+      </div>
+      <img class="imagen" src="img/d07-imagen1.png" alt="" style="left: 0.762cm; top: 9.746cm; width: 13.345cm; height: 4.959cm">
+    </section>
+
+    <!-- ================= Diapositiva 8: Workers dedicados (2) ================= -->
+    <section class="slide contenido" id="d8">
+      <h2 class="titulo">Workers dedicados (2)</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 20pt">
+          <li>Podemos ejecutar los scripts que necesitemos dentro del hilo del <strong class="naranja">worker</strong>, pero con algunas excepciones.
+            <ul class="n2" style="font-size: 18pt">
+              <li>🔴 <strong class="rojo">NO se puede</strong> manipular directamente el <strong class="naranja">DOM</strong>, ni usar algunos métodos y propiedades por defecto del objeto <strong class="naranja">window.</strong> Por ejemplo: no se puede hacer <strong><code>alert().</code></strong></li>
+              <li>🟢  <strong class="verde">SÍ se pueden</strong> usar un gran número de elementos que están dentro de <strong class="naranja">window</strong>, incluyendo <strong class="naranja">WebSockets</strong>, y formas de almacenamiento como <strong class="naranja">LocalStorage</strong> e <strong class="naranja">IndexedDB</strong>.</li>
+              <li>Además, los <strong class="naranja">workers</strong> pueden usar <strong><code>XMLHttpRequest</code></strong> para I/O de red.</li>
+            </ul>
+          </li>
+          <li>Los datos se comunican entre los <strong class="naranja">workers</strong> y el hilo principal a través de un sistema de mensajes.
+            <ul class="n2" style="font-size: 18pt">
+              <li style="margin-bottom: 0.374cm">Tanto del hilo principal como el del <strong class="naranja">worker</strong> pueden enviar mensajes invocando el método <strong><code>postMessage()</code></strong>, y atenderlos través del listener del evento <strong><code>onmessage</code></strong>.</li>
+              <li>Los datos se copian en lugar de compartirse.</li>
+            </ul>
+          </li>
+          <li>Siempre que esté en la misma página que el <strong class="naranja">worker</strong> <strong class="naranja">principal</strong>, un <strong class="naranja">worker</strong> puede crear un nuevo <strong class="naranja">worker</strong>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 9: Shared workers ================= -->
+    <section class="slide contenido" id="d9">
+      <h2 class="titulo">Shared workers</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li>A diferencia de los dedicados, los <strong class="naranja">shared workers</strong> pueden ser accedidos por múltiples contextos de navegación del mismo origen, como <strong>diferentes ventanas</strong>, <strong>pestañas</strong> o <strong>iframes.</strong></li>
+          <li>Los <strong class="naranja">shared workers</strong> implementan una interfaz diferente a los <strong>dedicated workers</strong>, tienen un ámbito global diferente: <strong><code>SharedWorkerGlobalScope</code></strong>, y su constructor no está expuesto en <strong><code>DedicatedWorkerGlobalScope</code></strong>, por lo que no se pueden instanciar desde trabajadores dedicados.</li>
+          <li>Son útiles para mantener un estado común entre varias pestañas (por ejemplo, una conexión socket única compartida).
+            <ul class="n2">
+              <li>El estado se mantiene mientras al menos una pestaña conectada permanezca abierta.</li>
+            </ul>
+          </li>
+          <li>Utilizan un objeto <strong><code>port</code></strong> para gestionar las conexiones y mensajes.</li>
+          <li>El navegador Safari los ha tenido deshabilitados durante mucho tiempo, lo que afecta su adopción generalizada.</li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d09-imagen1.png" alt="" style="left: 5.619cm; top: 11.43cm; width: 16.763cm; height: 2.142cm">
+    </section>
+
+    <!-- ================= Diapositiva 10: Concurrencia en Node.js ================= -->
+    <section class="slide contenido" id="d10">
+      <h2 class="titulo">Concurrencia en Node.js</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li>Aunque <strong class="naranja">Node.js</strong> comenzó como una plataforma que enfatizaba la concurrencia <strong class="rojo">monohilo</strong> en servidores con <strong class="rojo">callbacks de estilo de paso de continuación</strong> (continuation-passing style), se dedicó mucho esfuerzo a convertirla en una plataforma de programación de propósito general.</li>
+          <li>Muchas tareas que realizan los programas <strong class="naranja">Node.js</strong> no se ajustan a su uso tradicional de servir solicitudes web o gestionar conexiones de red.</li>
+          <li>Programas <strong class="naranja">Node.js</strong> más recientes son herramientas de línea de comandos que actúan como sistemas de compilación, o partes de ellos, para <strong class="naranja">JavaScript</strong> que si bien realizan muchas operaciones de entrada/salida, al igual que los servidores, pero también suelen procesar muchos datos.</li>
+          <li>Este es el tipo de situaciones donde el paralelismo resulta útil y puede acelerar el proceso.</li>
+          <li>El paralelismo también puede ser útil en el caso de uso original de <strong class="naranja">Node.js</strong>, que son los servidores.</li>
+          <li>El procesamiento de datos puede ser muy frecuente, dependiendo de la aplicación. Por ejemplo, el renderizado del lado del servidor (SSR) implica mucha manipulación de cadenas donde los datos de origen ya se conocen.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 11: Módulo cluster ================= -->
+    <section class="slide contenido" id="d11">
+      <h2 class="titulo">Módulo cluster</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 12.297cm; height: 13.018cm">
+        <ul class="n1">
+          <li>Antes que los <strong class="naranja">threads</strong> estén disponibles en <strong class="naranja">Node.js</strong>, para usar múltiples cores de CPU había que crear muchos procesos.</li>
+          <li>Si usamos procesos perdemos algo importante de los <strong class="naranja">threads</strong> que es <em>memoria compartida</em>. Sin embargo, en muchos casos esto no es un requerimiento.</li>
+          <li>Supongamos que necesitamos necesitemos crear un servidor web que tiene múltiples instancias de sí mismo para soportar carga de trabajo intensa.</li>
+          <li>Históricamente podemos usar la API <strong><code>child_process</code></strong> de <strong class="naranja">Node</strong> o usar el paquete <strong><code>cluster</code></strong> que está pensado justamente para estas situaciones.</li>
+          <li>El <strong class="rojo"><em>módulo cluster</em></strong> tiene como finalidad propagar el tráfico de red entre múltiples procesos worker.</li>
+        </ul>
+      </div>
+      <div class="cuerpo" style="left: 14.313cm; top: 1.714cm; width: 12.297cm; height: 13.018cm">
+        <p class="naranja-claro" style="font-weight: bold; font-family: var(--fuente-codigo)"><span class="azul-puro">import</span><span class="negro"> http </span><span class="azul-puro">from</span> 'node:http'<span class="negro">;</span></p>
+        <p class="naranja-claro" style="font-weight: bold; font-family: var(--fuente-codigo)"><span class="azul-puro">import</span><span class="negro"> cluster </span><span class="azul-puro">from</span> 'node:cluster'<span class="negro">;</span></p>
+        <p class="gris" style="font-weight: bold; font-family: var(--fuente-codigo)">// Si se trata del proceso principal</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo)"><span class="azul-puro">if</span> (cluster.isPrimary) {</p>
+        <p class="gris" style="font-weight: bold; font-family: var(--fuente-codigo)">&nbsp;&nbsp;<span class="negro">cluster.fork(); </span>// Crea 4 procesos workers</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo)">&nbsp;&nbsp;cluster.fork();</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo)">&nbsp;&nbsp;cluster.fork();</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo)">&nbsp;&nbsp;cluster.fork();</p>
+        <p class="azul-puro" style="font-weight: bold; font-family: var(--fuente-codigo)"><span class="negro">} </span>else<span class="negro"> {</span></p>
+        <p class="gris" style="font-weight: bold; font-family: var(--fuente-codigo)">&nbsp;&nbsp;// Los procesos hijos levantan el servidor</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo)">&nbsp;&nbsp;http.createServer((req, res) =&gt; {</p>
+        <p class="naranja-claro" style="font-weight: bold; font-family: var(--fuente-codigo)">&nbsp;&nbsp;&nbsp;&nbsp;<span class="negro">res.end(</span>'Hola Mundo!'<span class="negro">);</span></p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo)">&nbsp;&nbsp;}).listen(3000); //(4)</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo)">}</p>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 12: Módulo cluster (2) ================= -->
+    <section class="slide contenido" id="d12">
+      <h2 class="titulo">Módulo cluster (2)</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 18pt">
+          <li>Parece un error que estamos creando servidores web en cuatro procesos diferentes que escuchan en el mismo puerto. Normalmente obtenemos un error si intentamos vincular un servidor a un puerto que ya está en uso.</li>
+          <li>En realidad, no estamos escuchando en el mismo puerto cuatro veces. Resulta que <strong class="naranja-claro">Node.js</strong> hace magia por nosotros con <strong class="naranja">cluster</strong>.</li>
+          <li>Cuando se configuran procesos workers en un clúster, cualquier llamada a <strong><code>listen()</code></strong> hará que <strong class="naranja-claro">Node.js</strong> escuche en el proceso principal en lugar de en el worker.</li>
+          <li>Luego, una vez que se recibe una conexión en el proceso principal, se transfiere a un proceso de trabajo mediante comunicación entre procesos (IPC).</li>
+          <li>Esto sucede utilizando un algoritmo del tipo <strong class="naranja">Round Robin</strong>. Esto es lo que permite que cada worker parezca estar escuchando en el mismo puerto, cuando en realidad es solo el proceso principal el que escucha en ese puerto y pasa las conexiones a todos los trabajadores.</li>
+          <li>En producción herramientas como PM2 (<strong><code>pm2 start app.js -i max</code></strong>) hacen esto automáticamente sin escribir el código de <strong class="naranja">cluster</strong> a mano.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 13: El módulo worker_threads ================= -->
+    <section class="slide contenido" id="d13">
+      <h2 class="titulo">El módulo worker_threads</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li><strong class="naranja">Node.js</strong> ofrece soporte para hilos mediante un módulo integrado llamado <strong class="rojo">worker_threads</strong>.</li>
+          <li><strong class="rojo">worker_threads </strong>proporciona una interfaz que imita gran parte la funcionalidad de los <strong class="naranja">web workers</strong>. No obstante, las APIs no son iguales, y el entorno dentro de estos <strong class="rojo">worker threads</strong> no es el mismo que el de los <strong class="naranja">web workers</strong>. A continuación, algunas diferencias:
+            <ul class="n2">
+              <li>No se puede salir del programa con <strong><code>process.exit()</code></strong>. En su lugar, solo se finaliza el hilo.</li>
+              <li>No se pueden cambiar los directorios de trabajo con <strong><code>process.chdir()</code></strong>. De hecho, esta función ni siquiera está disponible.</li>
+              <li>No se pueden gestionar señales con <strong><code>process.on()</code></strong>.</li>
+            </ul>
+          </li>
+          <li>Otro aspecto importante a tener en cuenta es que el <strong class="rojo">pool de workers</strong> de <strong class="naranja">libuv</strong> se comparte entre los hilos de trabajo. Este grupo de hilos está formado por defecto por cuatro hilos para crear interfaces no bloqueantes para las API bloqueantes de bajo nivel.</li>
+          <li>Si el tamaño de este grupo de hilos resulta limitado (por ejemplo, debido a un alto volumen de E/S del sistema de archivos), añadir más hilos mediante <strong class="rojo">worker_threads</strong> no aliviará la carga.</li>
+          <li>En su lugar, además de considerar diversas soluciones de almacenamiento en caché y otras optimizaciones.</li>
+          <li>Para crear un nuevo hilo de trabajo utilizamos <strong class="azul-puro"><code>new</code></strong><strong><code> Worker</code></strong>, como en el ejemplo de web workers.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 14: Pool de Threads con Piscina ================= -->
+    <section class="slide contenido" id="d14">
+      <h2 class="titulo">Pool de Threads con Piscina</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 18pt">
+          <li><strong class="rojo">Piscina (Piscina.js)</strong> es una librería muy popular para implementar <strong class="naranja">thread pools</strong> en <strong class="naranja">Node.js</strong> utilizando los <strong class="naranja">Worker Threads</strong> de forma sencilla y eficiente.</li>
+          <li>La idea es evitar crear un nuevo <strong class="naranja">Worker</strong> cada vez que necesitamos ejecutar una tarea pesada. En lugar de eso, se mantiene un conjunto de <strong class="naranja">workers reutilizables</strong> (un pool), reduciendo el costo de creación y destrucción de hilos.</li>
+          <li>No suele ser necesario para tareas I/O-bound (consultas a bases de datos, llamadas HTTP, lectura de archivos, etc.), porque <strong class="naranja">Node.js</strong> ya maneja eso eficientemente mediante el event loop.</li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d14-imagen1.png" alt="" style="left: 22.098cm; top: 10.668cm; width: 4.113cm; height: 4.113cm">
+    </section>
+
+    <!-- ================= Diapositiva 15: Bibliografía ================= -->
+    <section class="slide contenido" id="d15">
+      <h2 class="titulo">Bibliografía</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li style="font-weight: bold; font-style: italic"><span class="naranja" style="font-style: normal">Libro</span><span class="naranja" style="font-weight: normal; font-style: normal">:</span><span style="font-weight: normal; font-style: normal"> Hunter, T., II, &amp; English, B. </span>“Multithreaded JavaScript: Concurrency beyond the event loop”<span style="font-weight: normal; font-style: normal">. O’Reilly Media. 2022.</span></li>
+          <li><strong class="naranja">Web</strong><span class="naranja">: </span>MDN - Web Workers API. URL: <a href="https://developer.mozilla.org/es/docs/Web/API/Web_Workers_API" target="_blank" rel="noopener">https://developer.mozilla.org/es/docs/Web/API/Web_Workers_API</a></li>
+          <li><br></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

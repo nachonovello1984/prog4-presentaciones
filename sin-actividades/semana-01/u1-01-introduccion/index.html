@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>U1-01 - Introducción</title>
+  <link rel="stylesheet" href="../assets/css/presentacion.css">
+  <script src="../assets/js/presentacion.js" defer></script>
+</head>
+<body data-pie="2026 – Segundo Cuatrimestre" data-curso="Programación IV">
+  <main class="presentacion">
+
+    <!-- ================= Diapositiva 1: Introducción ================= -->
+    <section class="slide portada" id="d1">
+      <h1 class="titulo">Introducción</h1>
+      <div class="subtitulo">
+        <p><br></p>
+        <p style="font-weight: bold; font-size: 20pt">Unidad N.º 1 – Fundamentos de la Web</p>
+        <p>Programación IV - Licenciatura en Sistemas</p>
+        <p>Facultad de Ciencias de la Administración - Universidad Nacional de Entre Ríos</p>
+        <p><br></p>
+      </div>
+      <img class="imagen" src="../assets/img/logo-uner.png" alt="" style="left: 0.762cm; top: 0.641cm; width: 12.786cm; height: 4.068cm">
+      <img class="imagen logo-prog4" src="../assets/img/logo-prog4.png" alt="Programación IV" style="left: 20.62cm; top: 0.641cm; width: 6.481cm; height: 3.903cm">
+    </section>
+
+    <!-- ================= Diapositiva 2: Objetivos de la clase ================= -->
+    <section class="slide contenido" id="d2">
+      <h2 class="titulo">Objetivos de la clase</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.514cm; width: 25.016cm; height: 13.145cm">
+        <ul class="n1" style="font-weight: bold; font-size: 24pt">
+          <li>Objetivos
+            <ul class="n2" style="font-size: 20pt">
+              <li>Comprender el modelo de funcionamiento de la Web.</li>
+              <li>Identificar los componentes involucrados y sus responsabilidades.</li>
+              <li>Estructurar y estilizar documentos.</li>
+            </ul>
+          </li>
+          <li>Temas a desarrollar:
+            <ul class="n2" style="font-size: 16pt">
+              <li class="naranja">Internet y World Wide Web.</li>
+              <li class="naranja">Modelo Cliente/Servidor en la Web.</li>
+              <li class="naranja">Componentes de la Web. Protocolo HTTP.</li>
+              <li>Patrón de comunicación, concepto de mensajes, métodos.</li>
+              <li>Estructuración de documentos HTML. Elementos básicos y semánticos.</li>
+              <li>Estilos con CSS. Disposición de elementos. Frameworks CSS.</li>
+              <li>Técnicas de Diseño Responsivo.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 3: El ecosistema del desarrollo web ================= -->
+    <section class="slide contenido" id="d3">
+      <h2 class="titulo">El ecosistema del desarrollo web</h2>
+      <img class="imagen" src="img/d03-imagen1.png" alt="" style="left: 7.377cm; top: 1.402cm; width: 13.246cm; height: 13.559cm">
+    </section>
+
+    <!-- ================= Diapositiva 4: Internet y World Wide Web ================= -->
+    <section class="slide contenido" id="d4">
+      <h2 class="titulo">Internet y World Wide Web</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 22pt">
+          <li style="font-weight: bold; margin-bottom: 0.5cm"><span style="font-weight: normal">Según la </span>Real Academia Española <span class="naranja">Internet</span> <span style="font-weight: normal">es:</span>
+            <ul class="n2" style="margin-top: 0.5cm">
+              <li class="sin-vineta">
+                <ul class="n3">
+                  <li>red informática mundial</li>
+                  <li>descentralizada,</li>
+                  <li>formada por la conexión directa entre computadoras</li>
+                  <li>mediante un protocolo especial de comunicación.</li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+          <li style="margin-bottom: 0.5cm">Si analizamos estos puntos:
+            <ul class="n2" style="margin-top: 0.5cm; font-size: 18pt">
+              <li>Red informática mundial: prácticamente desde cualquier lugar del mundo puede conectarse a <strong class="naranja">Internet</strong>.</li>
+              <li>Descentralizada: es un conglomerado de tecnologías que se solapan y refuerzan mutuamente.</li>
+              <li>Conexión directa entre computadoras (o dispositivos): a través de diferentes medios. Por ejemplo: cables de fibra óptica, UTP, líneas telefónicas convencionales, redes inalámbricas de computadoras, red celular, comunicaciones satelitales, etc.</li>
+              <li>Protocolo especial de comunicación: el protocolo <strong class="naranja">TCP/IP</strong>.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d04-imagen1.png" alt="" style="left: 20.574cm; top: 1.288cm; width: 7.427cm; height: 6.576cm">
+    </section>
+
+    <!-- ================= Diapositiva 5: Internet y la World Wide Web ================= -->
+    <section class="slide contenido" id="d5">
+      <h2 class="titulo">Internet y la World Wide Web</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li class="naranja" style="font-weight: bold; margin-bottom: 0.5cm">Internet<span class="negro" style="font-weight: normal"> no es sinónimo de </span>World Wide Web<span class="negro" style="font-weight: normal">:</span>
+            <ul class="n2" style="margin-top: 0.5cm">
+              <li>La <strong class="naranja">WWW</strong> es un servicio de <strong class="naranja">Internet</strong>.</li>
+              <li>La <span class="naranja">Web</span> es un sistema de distribución de documentos de hipertexto interconectados y accesibles vía <span class="naranja">Internet</span>.</li>
+            </ul>
+          </li>
+          <li style="margin-bottom: 0.5cm"><strong class="naranja">Internet</strong> ofrece múltiples servicios:
+            <ul class="n2" style="margin-top: 0.5cm">
+              <li><strong class="naranja">WWW</strong> (Sitios Web, Buscadores, Blogs, .com).</li>
+              <li>Acceso Remoto (SSH y telnet).</li>
+              <li>Transferencia de Archivos (FTP, SFTP y P2P).</li>
+              <li>Correo electrónico (SMTP).</li>
+              <li>Boletines electrónicos o grupos de noticias (NNTP).</li>
+              <li>Conversaciones en línea (IRC y chats).</li>
+              <li>Telefonía IP (VoIP), Televisión IP (IPTV).</li>
+              <li>Mensajería Instantánea (Google Meet, Skype, Whatsapp, Telegram).</li>
+              <li>Procedimientos remotos (RPC) y Servicios Web (SOAP y RESTful).</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d05-imagen1.png" alt="" style="left: 19.646cm; top: 5.018cm; width: 6.682cm; height: 6.682cm">
+    </section>
+
+    <!-- ================= Diapositiva 6: World Wide Web ================= -->
+    <section class="slide contenido" id="d6">
+      <h2 class="titulo">World Wide Web</h2>
+      <div class="cuerpo" style="left: 6.444cm; top: 1.714cm; width: 20.155cm; height: 13.018cm">
+        <ul class="n1" style="font-size: 16pt">
+          <li style="margin-bottom: 0.5cm">La <strong class="naranja">Web</strong> fue desarrollada por <strong class="naranja">Sir Tim Berners-Lee</strong> con la ayuda de <strong class="naranja">Robert Cailliau</strong> a finales de los 80's mientras trabajaban en el <strong class="naranja">CERN</strong> (Consejo Europeo para la Investigación Nuclear).</li>
+          <li style="font-weight: bold; font-style: italic; margin-bottom: 0.5cm"><span style="font-weight: normal; font-style: normal">Fue concebida con la idea de </span>“vincular y acceder a información de diversos tipos como una red de nodos en los que el usuario puede navegar a voluntad”<span style="font-style: normal">.</span></li>
+          <li style="margin-bottom: 0.5cm"><strong class="naranja">Berners-Lee</strong> no solo ideó la <strong class="naranja">Web</strong>:
+            <ul class="n2" style="margin-top: 0.5cm">
+              <li>Desarrolló un esquema de acceso para que las páginas web puedan ser localizadas, recuperadas y renderizadas <strong class="naranja">(URL)</strong>.</li>
+              <li>Programó el primer <strong class="naranja">navegador web con GUI</strong> (bajo el nombre de <strong class="naranja">WorldWideWeb</strong><strong>)</strong>.</li>
+              <li>Es el creador del protocolo <strong class="naranja">HTTP (HyperText Transfer Protocol)</strong> por el cual el contenido de una página web es enviado desde el servidor web hasta el navegador.</li>
+              <li class="naranja" style="font-weight: bold"><span class="negro" style="font-weight: normal">Es el creador del primer </span>servidor web (HyperText Transfer Protocol daemon)<span class="negro" style="font-weight: normal">.</span></li>
+              <li>Desarrolló la primer versión de <strong class="naranja">HTML (HyperText Markup Language)</strong>.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d06-imagen1.jpg" alt="" style="left: 1.441cm; top: 2.102cm; width: 3.207cm; height: 4.521cm">
+      <img class="imagen" src="img/d06-imagen2.jpg" alt="" style="left: 1.441cm; top: 6.844cm; width: 3.253cm; height: 4.43cm">
+      <img class="imagen" src="img/d06-imagen3.png" alt="" style="left: 1.441cm; top: 12.271cm; width: 3.168cm; height: 2.399cm">
+    </section>
+
+    <!-- ================= Diapositiva 7: ¿Qué es la WWW? ================= -->
+    <section class="slide contenido" id="d7">
+      <div class="forma destacado" style="left: 1.242cm; top: 1.618cm; width: 25.825cm; height: 1.948cm"></div>
+      <h2 class="titulo">¿Qué es la WWW?</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 20pt">
+          <li style="font-style: italic; margin-bottom: 0.5cm">La <strong class="naranja">World Wide Web</strong> (literalmente “Red de Alcance Mundial”) es una colección de documentos electrónicos que están vinculados entre sí, como una telaraña.</li>
+          <li style="margin-bottom: 0.5cm">La <strong class="naranja">Web</strong>, es una enorme colección de documentos, imágenes, sonidos y programas que se almacenan en los <strong class="naranja">servidores web</strong> y se puede acceder desde los <span class="naranja">navegadores web</span> a través de <strong class="naranja">Internet</strong>.</li>
+          <li class="naranja" style="font-weight: bold; margin-bottom: 0.5cm">Filosofía de la Web<span class="violeta">:</span>
+            <ul class="n2" style="margin-top: 0.5cm; font-size: 20pt">
+              <li>Es una parte de <strong class="naranja">Internet</strong>, ubicada en su capa superior.</li>
+              <li>Es un <strong class="naranja">servicio de Internet</strong> que a su vez constituye un soporte para otros servicios.</li>
+              <li>La <strong class="naranja">Web</strong> esta basada en estándares, de código abierto.</li>
+              <li>Los mayores desarrolladores/vendedores de software apoyan su desarrollo.</li>
+              <li>Regulada por la <strong class="naranja">W3C</strong> y otras organizaciones internacionales.</li>
+              <li>Es un medio de comunicación, de computación y plataforma de negocios.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 8: Componentes de la Web ================= -->
+    <section class="slide contenido" id="d8">
+      <img class="imagen" src="img/d08-imagen1.png" alt="" style="left: 16.076cm; top: 1.65cm; width: 12.171cm; height: 8.113cm">
+      <h2 class="titulo">Componentes de la Web</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 15.604cm; height: 13.018cm">
+        <ul class="n1" style="font-size: 20pt">
+          <li style="margin-bottom: 0.5cm">Computadoras y redes.</li>
+          <li style="margin-bottom: 0.5cm">Routers (Enrutadores o conmutadores) para interconectar.</li>
+          <li style="margin-bottom: 0.5cm">Proveedores de Internet (ISP).</li>
+          <li style="margin-bottom: 0.5cm">Servidores de Nombres de Dominio (DNS)</li>
+          <li style="margin-bottom: 0.5cm">Protocolos (TCP/IP, HTTP, URI/URL).</li>
+          <li style="margin-bottom: 0.5cm">Programas Clientes: navegadores web o web browsers.</li>
+          <li style="margin-bottom: 0.5cm">Sitios web.</li>
+          <li style="margin-bottom: 0.5cm">Servidores web (servidores de Hosting): para alojar sitios web.</li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d08-imagen2.png" alt="" style="left: 19.363cm; top: 9.982cm; width: 5.597cm; height: 4.82cm">
+    </section>
+
+    <!-- ================= Diapositiva 9: Páginas web ================= -->
+    <section class="slide contenido" id="d9">
+      <div class="forma destacado" style="left: 1.242cm; top: 1.618cm; width: 20.243cm; height: 1.69cm"></div>
+      <h2 class="titulo">Páginas web</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 19.741cm; height: 13.018cm">
+        <ul class="n1" style="font-size: 18pt">
+          <li style="font-style: italic; margin-bottom: 0.5cm">Una <strong class="naranja">página web</strong> es un documento electrónico escrito en <strong class="naranja">HTML:</strong> <strong class="naranja">HyperText Markup Language.</strong></li>
+          <li style="margin-bottom: 0.5cm"><strong class="naranja">HTML</strong> es un lenguaje para construir documentos de <span class="naranja">hipertexto</span> que se basa en el demarcado de elementos o entidades dentro del documento.
+            <ul class="n2" style="margin-top: 0.5cm">
+              <li style="font-size: 18pt"><strong class="naranja">Hipertexto</strong>: se trata de texto con referencias (hiperenlaces) a través de los cuales el lector puede acceder inmediatamente a otros textos.</li>
+            </ul>
+          </li>
+          <li style="margin-bottom: 0.5cm">Las <strong class="naranja">páginas web</strong> pueden contener texto, gráficos, video, animaciones, y sonido, así como elementos interactivos, como formularios de entrada de datos.</li>
+          <li style="margin-bottom: 0.5cm">Cada página tiene una dirección única o localizador único de recurso o <strong class="naranja">URL (Uniform Resource Locator)</strong><strong class="violeta">.</strong></li>
+          <li style="margin-bottom: 0.5cm">Las <span class="naranja">páginas web</span> contienen <strong class="naranja">hipervínculos</strong> que son textos e imágenes que  hacen referencia a <strong class="naranja">URLs</strong> de otras <strong class="naranja">páginas web</strong><span class="violeta-oscuro">.</span></li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d09-imagen1.png" alt="" style="left: 21.61cm; top: 1.552cm; width: 5.687cm; height: 6.54cm">
+      <div class="texto" style="left: 21.784cm; top: 8.664cm; width: 5.314cm; font-family: &#x27;Liberation Serif&#x27;, &#x27;Times New Roman&#x27;, serif; min-height: 6.111cm">
+        <p class="naranja" style="font-style: italic; font-family: var(--fuente-texto); font-size: 16pt; text-align: justify">Se estima que solo el 20% de las páginas web son de acceso libre vía Internet.</p>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 10: Sitios web ================= -->
+    <section class="slide contenido" id="d10">
+      <img class="imagen" src="img/d10-imagen1.png" alt="" style="left: 20.829cm; top: 1.386cm; width: 6.905cm; height: 7.989cm">
+      <div class="forma destacado" style="left: 1.242cm; top: 1.618cm; width: 20.243cm; height: 2.298cm"></div>
+      <h2 class="titulo">Sitios web</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 19.164cm; height: 13.018cm">
+        <ul class="n1" style="font-size: 20pt">
+          <li style="font-style: italic; margin-bottom: 0.5cm">Un <strong class="naranja">sitio web</strong> se compone de una o más <strong class="naranja">páginas web</strong> referidas a un tema determinado, como a una persona, un negocio, una organización o a una temática, tal como el deporte.
+            <ul class="n2" style="margin-top: 0.5cm; font-size: 18pt">
+              <li>Un sitio web no puede existir sin una manera de vincular las <span class="naranja">páginas web</span> que lo componen.  </li>
+              <li>Estas páginas deben ser vinculadas con algún tipo de lógica que permita el acceso rápido e intuitivo a cualquiera de las demás desde cualquier locación dentro del sitio.</li>
+            </ul>
+          </li>
+          <li style="margin-bottom: 0.5cm">La primera página de un <strong class="naranja">sitio web</strong> se llama la <strong class="naranja">página de inicio (homepage)</strong> <span class="naranja">o</span> <strong class="naranja">portada</strong>, y hace las funciones de presentación del sitio (generalmente <strong><code>index.html</code></strong>).</li>
+          <li style="margin-bottom: 0.5cm">Un <strong class="naranja">sitio web</strong> puede tener contenido estático o dinámico.</li>
+          <li style="margin-bottom: 0.5cm">En la actualidad, la mayoría de los sitios generan sus documentos dinámicamente según la petición del usuario.</li>
+          <li style="margin-bottom: 0.5cm">Un <strong class="naranja">sitio web</strong> conectado a otros sistemas para acceder a datos en tiempo real es una <strong class="naranja">Aplicación web</strong><span class="naranja">.</span></li>
+        </ul>
+      </div>
+      <div class="texto" style="left: 20.829cm; top: 9.724cm; width: 6.604cm; font-family: &#x27;Liberation Serif&#x27;, &#x27;Times New Roman&#x27;, serif; min-height: 4.136cm">
+        <p class="naranja" style="font-style: italic; font-family: var(--fuente-texto); font-size: 14pt">Existen 5 tipos básicos de sitios en la Web:</p>
+        <ul class="n1 naranja" style="--sangria: 0.6cm; --vineta-color: currentColor; --vineta-tam: 45%; font-style: italic; font-family: var(--fuente-texto); font-size: 14pt">
+          <li>Personal.</li>
+          <li>Informativo.</li>
+          <li>Organizacional.</li>
+          <li>Político.</li>
+          <li>Comercial.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 11: Modelo Cliente - Servidor ================= -->
+    <section class="slide contenido" id="d11">
+      <h2 class="titulo">Modelo Cliente - Servidor</h2>
+      <div class="texto" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; font-family: &#x27;Liberation Serif&#x27;, &#x27;Times New Roman&#x27;, serif; min-height: 12.768cm">
+        <ul class="n1" style="font-family: var(--fuente-texto); font-size: 20pt; text-align: justify">
+          <li style="margin-bottom: 0.5cm">El escenario de trabajo durante todo el curso será el <strong class="naranja">modelo cliente-servidor</strong>.</li>
+          <li style="margin-bottom: 0.5cm">El <strong class="naranja">modelo cliente-servidor</strong> describe la relación entre:
+            <ul class="n2" style="margin-top: 0.5cm; font-size: 18pt">
+              <li>Un <strong class="naranja">cliente</strong>: proceso corriendo en un sistema que <span class="rojo-claro">requiere</span> un servicio y</li>
+              <li>Un <strong class="naranja">servidor</strong>: proceso corriendo en un sistema, que <span class="rojo-claro">provee</span>  un servicio.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <div class="texto" style="left: 11.364cm; top: 13.655cm; width: 17.272cm; font-family: &#x27;Liberation Serif&#x27;, &#x27;Times New Roman&#x27;, serif; min-height: 1.513cm">
+        <p style="font-family: var(--fuente-texto); font-size: 15pt; text-align: center">Las computadoras son ilustrativas.</p>
+        <p style="font-family: var(--fuente-texto); font-size: 15pt; text-align: center">Un sistema puede alojar más de un servidor o cliente.</p>
+      </div>
+      <img class="imagen" src="img/d11-imagen1.png" alt="" style="left: 17.101cm; top: 6.927cm; width: 9.799cm; height: 6.963cm">
+      <div class="texto" style="left: 0.917cm; top: 7.097cm; width: 14.67cm; font-family: &#x27;Liberation Serif&#x27;, &#x27;Times New Roman&#x27;, serif; min-height: 8.127cm">
+        <ul class="n1" style="--vineta-color: #1778bd; font-family: var(--fuente-texto); font-size: 20pt; text-align: justify">
+          <li style="margin-bottom: 0.5cm">La interacción (comunicación) ocurre usualmente por medio de una red.
+            <ul class="n2" style="margin-top: 0.5cm; --vineta-color: #1778bd">
+              <li style="font-size: 18pt; text-align: justify; margin-bottom: 0.5cm">Sin embargo, puede encontrarse esta relación en un escenario más acotado.</li>
+            </ul>
+          </li>
+          <li style="margin-bottom: 0.5cm">En este curso nos centraremos principalmente en el escenario web, por lo que la comunicación será sobre <strong class="naranja">Internet (TCP/IP)</strong>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 12: Modelo Cliente – Servidor: Servidores y Clientes ================= -->
+    <section class="slide contenido" id="d12">
+      <h2 class="titulo">Modelo Cliente – Servidor: Servidores y Clientes</h2>
+      <div class="texto" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; font-family: &#x27;Liberation Serif&#x27;, &#x27;Times New Roman&#x27;, serif; min-height: 13.102cm">
+        <ul class="n1" style="font-family: var(--fuente-texto); text-align: justify">
+          <li style="margin-bottom: 0.5cm">El <strong class="naranja">servidor</strong> normalmente está activo las 24 horas del día, todos los días.</li>
+          <li style="margin-bottom: 0.5cm"><strong class="naranja">Espera pasivamente</strong> por los pedidos de los clientes. Al recibir un pedido, realiza las <strong class="naranja">computaciones necesarias </strong>y <strong class="naranja">retorna el resultado</strong>.</li>
+          <li style="margin-bottom: 0.5cm">En muchas aplicaciones el <strong class="naranja">servidor</strong> puede atender a varios clientes simultáneamente. Tal es el caso de los <strong class="naranja">servidores web</strong>.</li>
+          <li style="margin-bottom: 0.5cm">El cliente envía un <strong class="naranja">pedido</strong> y <strong class="naranja">recibe</strong> respuestas del <strong class="naranja">servidor</strong> en forma de códigos, texto, imagen y otros formatos. Para que esto suceda debe conocer al servidor, comprender su servicio y forma de comunicación (protocolo).</li>
+          <li style="margin-bottom: 0.5cm">La comunicación entre el cliente y el servidor puede presentarse de varias formas:
+            <ul class="n2" style="margin-top: 0.5cm; font-size: 16pt">
+              <li>Una aplicación interactúa con un sólo servidor.</li>
+              <li>Una aplicación es cliente de un servicio y luego se vuelve cliente de otro servicio.</li>
+              <li>Un servidor que provee un servicio puede volverse cliente de otro.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 13: Modelo Cliente – Servidor (2) ================= -->
+    <section class="slide contenido" id="d13">
+      <h2 class="titulo">Modelo Cliente – Servidor (2)</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-weight: bold; font-size: 16pt">
+          <li>El cliente
+            <ul class="n2" style="font-size: 16pt">
+              <li>Son PCs escritorio, notebooks, teléfonos inteligentes y tablets que usamos a diario.</li>
+              <li>Presentan una amplia gama de especificaciones en cuanto a sistema operativo, velocidad de procesamiento, tamaño de pantalla, memoria disponible y almacenamiento.</li>
+              <li>La característica esencial de un cliente es que puede<strong> </strong><strong class="naranja">realizar solicitudes</strong><strong> </strong>a servidores específicos para obtener recursos concretos mediante URL y esperar la respuesta.</li>
+              <li>Ejemplos: solicitudes de páginas web se realizan a través de un navegador web. Un procesador de textos que accede a recursos en línea. Un juego que se comunica con un servidor de juegos. Un servidor web puede incluso funcionar como cliente de otro servicio.</li>
+            </ul>
+          </li>
+          <li>El servidor
+            <ul class="n2" style="font-size: 16pt">
+              <li>En este modelo, el servidor es el repositorio central y el núcleo del modelo cliente-servidor. Aloja aplicaciones web, almacena datos de usuarios y programas, y realiza tareas de autorización de seguridad. Dado que un servidor puede atender miles o millones de solicitudes de clientes, la carga de trabajo de los servidores puede ser elevada.</li>
+              <li>La característica esencial de un servidor es que <strong class="naranja">escucha las solicitudes</strong><strong> </strong>y, al recibir una, <strong class="naranja">responde con un mensaje</strong>. El intercambio de información entre el cliente y el servidor se resume en el ciclo de solicitud-respuesta.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 14: Tipos de Servidores ================= -->
+    <section class="slide contenido" id="d14">
+      <h2 class="titulo">Tipos de Servidores</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 12.597cm; height: 13.018cm">
+        <ul class="n1" style="font-size: 14pt">
+          <li><strong>Servidores web:</strong> gestiona las solicitudes HTTP. Normalmente se refiere a una computadora que ejecuta software de servidor web, como Nginx, Apache o Microsoft IIS.</li>
+          <li><strong>Servidores de aplicaciones: </strong>aloja y ejecuta aplicaciones web, que pueden estar creadas en PHP, NodeJS, ASP.NET u otra tecnología de desarrollo web.</li>
+          <li><strong>Servidores de bases de datos:</strong> ejecutan un Sistema de Gestión de Bases de Datos (DBMS), como MySQL, Oracle o MongoDB, que utilizan las aplicaciones web.</li>
+          <li><strong>Servidores de correo: </strong>crean y procesan las solicitudes de correo, generalmente mediante SMTP.</li>
+          <li><strong>Servidores multimedia o de streaming:</strong> se dedican a gestionar las solicitudes de imágenes y vídeos. Puede ejecutar software específico que permite la transmisión de contenido de vídeo a los clientes.</li>
+          <li><strong>Servidores de autenticación:</strong> gestiona las necesidades de seguridad más comunes de las aplicaciones web. Esto puede implicar la interacción con recursos de red locales, como LDAP o Active Directory.</li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d14-imagen1.png" alt="" style="left: 14.661cm; top: 1.673cm; width: 13.283cm; height: 13.004cm">
+    </section>
+
+    <!-- ================= Diapositiva 15: Roles / Habilidades en Desarrollo web ================= -->
+    <section class="slide contenido" id="d15">
+      <h2 class="titulo">Roles / Habilidades en Desarrollo web</h2>
+      <img class="imagen" src="img/d15-imagen1.png" alt="" style="left: 3.965cm; top: 1.431cm; width: 20.07cm; height: 13.372cm">
+    </section>
+
+    <!-- ================= Diapositiva 16: Roles / Habilidades en Desarrollo web ================= -->
+    <section class="slide contenido" id="d16">
+      <h2 class="titulo">Roles / Habilidades en Desarrollo web</h2>
+      <div class="marco tabla ajustar" style="left: 3.733cm; top: 1.366cm; width: 20.535cm; height: 13.583cm">
+        <table>
+          <thead>
+            <tr>
+              <th>Rol (inglés)</th>
+              <th>Nombres en español</th>
+              <th>Categoría</th>
+              <th>Notas</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Hardware / Network / Systems Architect</td>
+              <td>Arquitecto de infraestructura / Arquitecto de redes / Arquitecto de sistemas</td>
+              <td>Infraestructura</td>
+              <td>Define la arquitectura física y lógica del sistema</td>
+            </tr>
+            <tr>
+              <td>System Administrator</td>
+              <td>Administrador de sistemas / SysAdmin</td>
+              <td>Infraestructura</td>
+              <td>Gestiona servidores, redes y sistemas operativos</td>
+            </tr>
+            <tr>
+              <td>Database Administrator / Data Architect</td>
+              <td>Administrador de base de datos (DBA) / Arquitecto de datos</td>
+              <td>Datos</td>
+              <td>Diseña, mantiene y optimiza bases de datos</td>
+            </tr>
+            <tr>
+              <td>Security Specialist / Consultant / Expert</td>
+              <td>Especialista en seguridad / Analista de ciberseguridad / Consultor de seguridad</td>
+              <td>Seguridad</td>
+              <td>Protege sistemas e infraestructura de amenazas</td>
+            </tr>
+            <tr>
+              <td>Developer / Programmer</td>
+              <td>Desarrollador / Programador</td>
+              <td>Desarrollo</td>
+              <td>Escribe y mantiene código de aplicaciones</td>
+            </tr>
+            <tr>
+              <td>Front-End Developer / UX Developer</td>
+              <td>Desarrollador front-end / Maquetador</td>
+              <td>Desarrollo</td>
+              <td>Implementa la interfaz de usuario</td>
+            </tr>
+            <tr>
+              <td>Software Engineer</td>
+              <td>Ingeniero de software</td>
+              <td>Desarrollo</td>
+              <td>Diseña y construye sistemas de software complejos</td>
+            </tr>
+            <tr>
+              <td>UX Designer / UI Designer / Information Architect</td>
+              <td>Diseñador UX / Diseñador UI / Arquitecto de información</td>
+              <td>Diseño</td>
+              <td>Define la experiencia e interfaz de usuario</td>
+            </tr>
+            <tr>
+              <td>Tester / Quality Assurance</td>
+              <td>Analista QA / Tester / Analista de calidad</td>
+              <td>Calidad</td>
+              <td>Verifica y garantiza la calidad del software</td>
+            </tr>
+            <tr>
+              <td>SEO Specialist</td>
+              <td>Especialista en SEO / Posicionamiento web</td>
+              <td>Marketing / Contenido</td>
+              <td>Optimiza el posicionamiento en buscadores</td>
+            </tr>
+            <tr>
+              <td>Content Strategist / Marketing Technologist</td>
+              <td>Estratega de contenidos / Especialista en marketing digital</td>
+              <td>Marketing / Contenido</td>
+              <td>Define estrategia de contenido y canales digitales</td>
+            </tr>
+            <tr>
+              <td>Project Manager / Product Manager</td>
+              <td>Gerente de proyecto / Líder de proyecto / Product Manager</td>
+              <td>Gestión</td>
+              <td>Coordina equipos, plazos y entregables</td>
+            </tr>
+            <tr>
+              <td>Business Analyst</td>
+              <td>Analista de negocio / Analista funcional</td>
+              <td>Negocio</td>
+              <td>Traduce necesidades del negocio en requerimientos técnicos</td>
+            </tr>
+            <tr>
+              <td>DevOps Engineer / SRE</td>
+              <td>Ingeniero DevOps / Ingeniero de confiabilidad del sitio</td>
+              <td>DevOps / Cloud</td>
+              <td>Gestiona CI/CD, infraestructura como código y disponibilidad</td>
+            </tr>
+            <tr>
+              <td>Cloud Architect</td>
+              <td>Arquitecto cloud / Arquitecto de nube</td>
+              <td>DevOps / Cloud</td>
+              <td>Diseña la arquitectura en plataformas cloud (AWS, GCP, Azure)</td>
+            </tr>
+            <tr>
+              <td>Data Scientist / ML Engineer</td>
+              <td>Científico de datos / Ingeniero de machine learning</td>
+              <td>Datos / IA</td>
+              <td>Desarrolla modelos predictivos e integra IA en productos</td>
+            </tr>
+            <tr>
+              <td>Accessibility Specialist</td>
+              <td>Especialista en accesibilidad web</td>
+              <td>Accesibilidad</td>
+              <td>Asegura el cumplimiento de estándares WCAG</td>
+            </tr>
+            <tr>
+              <td>Technical Writer</td>
+              <td>Documentalista técnico</td>
+              <td>Documentación</td>
+              <td>Produce documentación técnica, guías y referencias de API</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 17: WWW – Las distintas eras ================= -->
+    <section class="slide contenido" id="d17">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">WWW – Las distintas eras</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li style="margin-bottom: 0.5cm">La <strong class="naranja">Web 1.0</strong> es considerada la primera etapa de la Web, abarca la década de los 90s. Es una Web de una sola vía donde el usuario es espectador del contenido publicado por los administradores del sitio.</li>
+          <li style="margin-bottom: 0.5cm">El <strong class="naranja">webmaster</strong> era el encargado de crear, actualizar y mantener el sitio web.</li>
+          <li style="margin-bottom: 0.5cm">Se trataban de <strong class="naranja">sitios estáticos:</strong> siempre iguales para todos los usuarios. La experiencia era básicamente como leer un diario digital.</li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d17-imagen1.png" alt="" style="left: 7.817cm; top: 5.78cm; width: 12.367cm; height: 9.149cm">
+    </section>
+
+    <!-- ================= Diapositiva 18: WWW – Las distintas eras (cont.) ================= -->
+    <section class="slide contenido" id="d18">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">WWW – Las distintas eras (cont.)</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 14.108cm; height: 13.018cm">
+        <ul class="n1">
+          <li style="margin-bottom: 0.5cm">Pasados algunos años, los sitios comenzaron a volverse más complicados y se empezaron a usar programas que corrían en los servidores web para generar el contenido dinámicamente.</li>
+          <li style="margin-bottom: 0.5cm">Los <strong class="naranja">programas del lado del servidor</strong> se encargaban de leer datos desde la bases de datos o de algún sistema y producir una <strong class="naranja">salida HTML</strong> que era enviada al navegador del usuario.</li>
+          <li style="margin-bottom: 0.5cm">Los llamaremos <strong class="naranja">sitios dinámicos</strong> porque el contenido de la página es creado en tiempo de ejecución por un programa y el contenido varía de usuario a usuario.</li>
+          <li style="margin-bottom: 0.5cm">A mediados de los 2000s se puso de moda el término <strong class="naranja">Web 2.0</strong>, con significados diferentes para <span class="naranja">usuarios</span> y <span class="naranja">desarrolladores</span>:
+            <ul class="n2" style="margin-top: 0.5cm">
+              <li>Para <strong class="naranja">usuarios</strong>: se refería a una experiencia interactiva donde podían contribuir y consumir contenido</li>
+              <li>Para <strong class="naranja">desarrolladores</strong>: implicaba un cambio de paradigma. La lógica de programa que solo existía en el servidor, ahora migraba al navegador. Esto exigió aprender <strong class="naranja">JavaScript</strong>, y <strong class="naranja">comunicación asíncrona</strong>.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d18-imagen1.png" alt="" style="left: 15.982cm; top: 1.713cm; width: 11.704cm; height: 8.324cm">
+      <div class="forma con-texto" style="left: 16.37cm; top: 10.583cm; width: 10.476cm; height: 2.495cm; background: #ffffff; font-family: &#x27;Liberation Serif&#x27;, &#x27;Times New Roman&#x27;, serif">
+        <ul class="n1" style="--sangria: 0.6cm; --vineta-color: currentColor; --vineta-tam: 45%">
+          <li style="font-family: var(--fuente-texto); font-size: 14.1pt">Ejemplos: redes sociales, blogs, wikis,</li>
+        </ul>
+        <p style="font-family: var(--fuente-texto); font-size: 14.1pt">plataformas como YouTube, Facebook, Twitter</p>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 19: WWW – Las distintas eras (cont. 2) ================= -->
+    <section class="slide contenido" id="d19">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">WWW – Las distintas eras (cont.  2)</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 20pt">
+          <li style="margin-bottom: 0.5cm">Mientras que en la Web 2.0 se utilizan plataformas de terceros (Google, Meta, AWS) que controlan los datos del usuario, identidad y contenido. En la <strong class="naranja">Web 3.0 </strong>se propone que eso viva en una red distribuida donde nadie tiene el control unilateral. En lugar de confiar en una empresa, se confía en el código abierto y auditable de un contrato inteligente.</li>
+          <li style="margin-bottom: 0.5cm">Los pilares técnicos de <strong class="naranja">Web 3.0</strong> son:
+            <ul class="n2" style="margin-top: 0.5cm; font-size: 18pt">
+              <li><strong>Blockchain:</strong> base de datos distribuida, inmutable y pública. Ej.: Ethereum, Bitcoin.</li>
+              <li><strong>Smart Contracts:</strong> programas autoejecutables que viven en la blockchain. Lenguaje: Solidity.</li>
+              <li><strong>Wallets como identidad:</strong> par de claves criptográficas que reemplazan usuario/contraseña.  Ejemplos: MetaMask, Phantom.</li>
+              <li><strong>Almacenamiento distribuido:</strong> archivos en redes como IPFS o Arweave en vez de servidores centralizados.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 20: WWW – Las distintas eras (cont. 3) ================= -->
+    <section class="slide contenido" id="d20">
+      <h2 class="titulo">WWW – Las distintas eras (cont.  3)</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 20pt">
+          <li>Si Web 3.0 es sobre propiedad y descentralización, <strong class="naranja">Web 4.0</strong> es sobre inteligencia, integración y ubicuidad. La web deja de ser algo a lo que se accede desde un dispositivo. Se convierte en una capa que está en todas partes, que entiende el contexto y actúa por el usuario.</li>
+          <li>Los pilares técnicos de <strong class="naranja">Web 4.0</strong> son:
+            <ul class="n2" style="font-size: 20pt">
+              <li><strong>IA como interfaz:</strong> en lugar de buscar y clickear el usuario ahora describe a un LLM lo que quiere. Ej. ChatGPT, Claude, Copilot.</li>
+              <li><strong>Internet of Things (IoT):</strong> autos, electrodomésticos, sensores industriales, infraestructura urbana conectados.</li>
+              <li><strong>Interfaces inmersivas (XR):</strong> Realidad aumentada, virtual y mixta como capas de interacción. La web se superpone al mundo físico en lugar de estar contenida en una pantalla.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 21: Bibliografía ================= -->
+    <section class="slide contenido" id="d21">
+      <h2 class="titulo">Bibliografía</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li class="azul-puro" style="margin-bottom: 0.5cm"><strong class="naranja-oscuro" style="font-size: 14.4pt">Web:</strong> <span class="negro">Real Academia Española.  </span><strong class="negro"><em>“Definición de Internet”</em></strong><em class="negro">. </em><u><a href="http://lema.rae.es/drae/?val=internet" target="_blank" rel="noopener">http://lema.rae.es/drae/?val=internet</a></u></li>
+          <li class="azul-puro" style="margin-bottom: 0.5cm"><strong class="naranja-oscuro" style="font-size: 14.4pt">Web:</strong> <span class="negro">Learn the Net. </span><span class="naranja-oscuro">www.learnthenet.com</span><span class="azul">.</span> <strong class="negro"><br></strong><u><a href="http://www.learnthenet.com/spanish/web/010www.htm" target="_blank" rel="noopener">http://www.learnthenet.com/spanish/web/010www.htm</a></u></li>
+          <li style="margin-bottom: 0.5cm"><strong class="naranja-oscuro" style="font-size: 14.4pt">Libro:</strong> Philip Crowder, David A. Crowder. “<strong><em>Creating Web Sites Bible”</em></strong><em>. 3rd Ed. </em>Wiley Publishing Inc. 2008.</li>
+          <li class="azul-puro" style="margin-bottom: 0.5cm"><strong class="naranja-oscuro" style="font-size: 14.4pt">Web:</strong> <span class="negro">Web Directions.  </span><strong class="negro"><em>“World Wide Web Timeline”</em></strong><span class="negro">.</span> <br><u>http://www.webdirections.org/history/</u></li>
+          <li style="margin-bottom: 0.5cm"><strong class="naranja-oscuro" style="font-size: 14.4pt">Web:</strong> <strong>“<em>Architecture of the World Wide Web”</em></strong>, Volume One. Ian Jacobs, Norman Walsh <span class="azul-puro"><br></span><u class="azul-puro"><a href="http://www.w3.org/TR/webarch/" target="_blank" rel="noopener">http://www.w3.org/TR/webarch/</a></u></li>
+          <li style="margin-bottom: 0.5cm"><strong class="naranja-oscuro" style="font-size: 14.4pt">Libro:</strong> Randy Connolly, Ricardo Hoar: <strong><em>“Fundamentals of Web Development”</em></strong>. 3ra Edición. Ed. Pearson. 2022.</li>
+          <li style="margin-bottom: 0.5cm"><strong class="naranja-oscuro" style="font-size: 14.4pt">Web:</strong> NIC.AR. URL: <a href="https://nic.ar/" target="_blank" rel="noopener">https://nic.ar/</a></li>
+          <li style="margin-bottom: 0.5cm"><strong class="naranja-oscuro" style="font-size: 14.4pt">Web:</strong> <strong><em>“The Evolution of the Internet Web 3.0 explained”</em></strong>. Binance Academy. URL: <a href="https://academy.binance.com/es/articles/the-evolution-of-the-internet-web-3-0-explained" target="_blank" rel="noopener">https://academy.binance.com/es/articles/the-evolution-of-the-internet-web-3-0-explained</a></li>
+          <li style="margin-bottom: 0.5cm"><strong class="naranja-oscuro" style="font-size: 14.4pt">Web:</strong> Plain Concepts. <strong><em>“What is Web 3.0”</em></strong>. URL: <a href="https://www.plainconcepts.com/es/que-es-web-3/" target="_blank" rel="noopener">https://www.plainconcepts.com/es/que-es-web-3/</a></li>
+          <li style="margin-bottom: 0.5cm"><strong class="naranja-oscuro" style="font-size: 14.4pt">Web:</strong> GitHub. <strong><em>“How the Web Works”</em></strong>. URL: https://github.com/vasanthk/how-web-works</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

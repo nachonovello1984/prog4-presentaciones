@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>U1-02 - Orígenes de Internet y WWW</title>
+  <link rel="stylesheet" href="../assets/css/presentacion.css">
+  <script src="../assets/js/presentacion.js" defer></script>
+</head>
+<body data-pie="2026 – Primer Cuatrimestre" data-curso="Programación IV">
+  <main class="presentacion">
+
+    <!-- ================= Diapositiva 1: Orígenes de Internet y la Web ================= -->
+    <section class="slide portada" id="d1">
+      <h1 class="titulo">Orígenes de Internet y la Web</h1>
+      <div class="subtitulo">
+        <p><br></p>
+        <p style="font-weight: bold; font-size: 20pt">Unidad 1: Fundamentos de la Web</p>
+        <p>Programación IV - Licenciatura en Sistemas</p>
+        <p>Facultad de Ciencias de la Administración - Universidad Nacional de Entre Ríos</p>
+        <p><br></p>
+      </div>
+      <img class="imagen" src="../assets/img/logo-uner.png" alt="" style="left: 0.762cm; top: 0.641cm; width: 12.786cm; height: 4.068cm">
+      <img class="imagen logo-prog4" src="../assets/img/logo-prog4.png" alt="Programación IV" style="left: 20.62cm; top: 0.641cm; width: 6.481cm; height: 3.903cm">
+    </section>
+
+    <!-- ================= Diapositiva 2: Objetivos de la clase ================= -->
+    <section class="slide contenido" id="d2">
+      <h2 class="titulo">Objetivos de la clase</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.514cm; width: 25.016cm; height: 13.145cm">
+        <ul class="n1" style="font-weight: bold; font-size: 24pt">
+          <li>Objetivos
+            <ul class="n2" style="font-size: 20pt">
+              <li>Comprender el modelo de funcionamiento de la Web.</li>
+              <li>Identificar los componentes involucrados y sus responsabilidades.</li>
+              <li>Estructurar y estilizar documentos.</li>
+            </ul>
+          </li>
+          <li>Temas a desarrollar:
+            <ul class="n2" style="font-size: 16pt">
+              <li class="naranja">Internet y World Wide Web.</li>
+              <li class="naranja">Modelo Cliente/Servidor en la Web.</li>
+              <li class="naranja">Componentes de la Web. Protocolo HTTP.</li>
+              <li>Patrón de comunicación, concepto de mensajes, métodos.</li>
+              <li>Estructuración de documentos HTML. Elementos básicos y semánticos.</li>
+              <li>Estilos con CSS. Disposición de elementos. Frameworks CSS.</li>
+              <li>Técnicas de Diseño Responsivo.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 3: Internet - Orígenes ================= -->
+    <section class="slide contenido" id="d3">
+      <h2 class="titulo">Internet - Orígenes</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 18.159cm; height: 13.018cm">
+        <ul class="n1" style="font-size: 20pt">
+          <li style="margin-bottom: 0.5cm">No es una creación monolítica que surgió en un único lugar en tiempo y locación.</li>
+          <li style="margin-bottom: 0.5cm">Es un conglomerado de tecnologías provenientes de las ciencias de la computación, ciencias de almacenamiento y recuperación de datos y comunicaciones que han sido desarrollados (y continúan siendo) a partir de los últimos 60 años.</li>
+          <li class="naranja" style="font-weight: bold; margin-bottom: 0.5cm">Intercambio de Paquetes y ARPANET
+            <ul class="n2" style="margin-top: 0.5cm; font-size: 18pt">
+              <li>Antes las comunicaciones telefónicas se realizaban por intercambio de circuitos.</li>
+              <li>Surge el <strong class="rojo"><em>intercambio de paquetes</em></strong>, de esta forma una única línea de comunicación puede ser utilizada para soportar múltiples conversaciones al mismo tiempo.</li>
+              <li>A mediados de 1960, las redes de intercambio de paquetes permitieron acceder a computadoras remotas en múltiples redes pero solo se podían conectar computadoras con igual arquitectura y sistema operativo.</li>
+              <li>En 1964, se crea ARPANET a partir de los trabajos realizados por DARPA (Defense Advanced Research Project Agency) parte del Departamento de Defensa de EE.UU.  con el objetivo de investigar formas de conectar en red diferentes sistemas.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d03-imagen1.jpg" alt="" style="left: 20.066cm; top: 1.443cm; width: 7.849cm; height: 6.431cm">
+    </section>
+
+    <!-- ================= Diapositiva 4: Internet – Orígenes (2) ================= -->
+    <section class="slide contenido" id="d4">
+      <h2 class="titulo">Internet – Orígenes (2)</h2>
+      <div class="cuerpo" style="left: 5.842cm; top: 1.714cm; width: 20.757cm; height: 13.018cm">
+        <ul class="n1">
+          <li style="margin-bottom: 0.5cm">En 1969 <strong class="naranja">ARPANET</strong> consistía en 4 nodos interconectados a través de líneas telefónicas cableadas.</li>
+          <li style="margin-bottom: 0.5cm">Los nodos ubicados en el Standford Research Institute (SRI) y las universidades de Los Angeles, Santa Barbara y Utah se conectaban a través de <strong class="naranja">IMPs (Interface Message Processors)</strong> que fueron los primeros <strong class="naranja">routers</strong>.</li>
+          <li style="margin-bottom: 0.5cm"><strong class="naranja">IMP</strong> permitió, a través de una interfaz común, comunicaciones entre diferentes máquinas con diferentes sistemas operativos a través de un canal común.</li>
+          <li style="margin-bottom: 0.5cm">El protocolo de comunicación era <strong class="naranja">NCP (Network Control Protocol)</strong>.</li>
+          <li style="margin-bottom: 0.5cm">Con el paso del tiempo <strong class="naranja">NCP</strong> se volvió obsoleto y fue reemplazado en 1983 por <strong class="naranja">TCP/IP (Transmission Control Protocol/Internet Protocol)</strong>.</li>
+          <li style="margin-bottom: 0.5cm">A principios de los 70s <strong class="naranja">ARPANET</strong> ya estaba formado por 30 instituciones y sobre él se desarrollaron los protocolos <strong class="naranja">FTP</strong><strong class="naranja-oscuro">, </strong><strong class="naranja">Telnet</strong><strong class="naranja-oscuro">, </strong><strong class="naranja">SMTP</strong>.</li>
+          <li style="margin-bottom: 0.5cm">Estos desarrollos junto con el crecimiento de las redes y su interconectividad permitieron que <strong class="naranja">ARPANET</strong> sea utilizado por instituciones gubernamentales, académicas, militares y privadas.</li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d04-imagen1.jpg" alt="" style="left: 0.848cm; top: 7.478cm; width: 3.934cm; height: 7.254cm">
+      <img class="imagen" src="img/d04-imagen2.jpg" alt="" style="left: 0.85cm; top: 1.748cm; width: 3.976cm; height: 5.57cm">
+    </section>
+
+    <!-- ================= Diapositiva 5: Internet – Orígenes (3) ================= -->
+    <section class="slide contenido" id="d5">
+      <img class="imagen" src="img/d05-imagen1.jpg" alt="" style="left: 27.9cm; top: 5.844cm; width: 10.882cm; height: 4.438cm; transform-origin: 0 0; transform: rotate(180.00deg)">
+      <h2 class="titulo">Internet – Orígenes (3)</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 22pt">
+          <li style="margin-bottom: 0.5cm">El explosivo crecimiento del número de redes llevó a que se repita el mismo problema de la década anterior. Fue necesario entonces contar con un protocolo que permita conectar a todos los nodos en una única red.</li>
+          <li style="margin-bottom: 0.5cm">En 1973, Both Robert Kahn y Vint Cerf desarrollaron <strong class="naranja">TCP/IP</strong>, protocolo que permitió conectar redes diferentes.</li>
+          <li style="margin-bottom: 0.5cm">Al mismo tiempo <strong class="naranja">Ethernet</strong> fue inventado por Robert Metcalfe y David Boggs.</li>
+          <li style="margin-bottom: 0.5cm"><strong class="naranja">Ethernet</strong> es un estándar para redes LAN que define las características de cableado y señalización de nivel físico y los formatos de tramas de datos del nivel de enlace de datos del <strong class="naranja">modelo OSI</strong>.</li>
+          <li style="margin-bottom: 0.5cm"><strong class="naranja">Ethernet</strong> es un protocolo flexible que ha sufrido modificaciones sutiles a lo largo del tiempo, incluso habiendo evolucionado de manera significativa los medios físicos que lo usan (cable coaxil, UTP, fibra óptica, routers, switches, etc.).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 6: Internet – Orígenes (4) ================= -->
+    <section class="slide contenido" id="d6">
+      <h2 class="titulo">Internet – Orígenes (4)</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li style="margin-bottom: 0.5cm">La década de los 80's fue testigo de un inmenso crecimiento y aceptación de las nuevas tecnologías tanto para empresas como para particulares.</li>
+          <li style="margin-bottom: 0.5cm">Las tecnologías subyacentes continuaron evolucionando y mientras se desarrollaba la infraestructura principal de lo que hoy es <strong class="naranja">Internet</strong>.</li>
+          <li style="margin-bottom: 0.5cm">En EE.UU. se funda el <strong class="naranja">National Science Foundation</strong> para construir <strong class="naranja">CSNET</strong>, una red que interconectaría universidades y entes gubernamentales.</li>
+          <li style="margin-bottom: 0.5cm">En 1981 IBM introducen en el mercado las primeras PC con DOS
+            <ul class="n2" style="margin-top: 0.5cm">
+              <li>Se funda Sun Microsystems, se presenta la primer Notebook, el mouse con trackball.</li>
+            </ul>
+          </li>
+          <li style="margin-bottom: 0.5cm">Debido al crecimiento exponencial de Internet se crea el <strong class="naranja">Sistema de Nombres de Dominio (DNS)</strong>. Surgen las clasificaciones (.com, .net, .org, .gov y .edu)</li>
+          <li style="margin-bottom: 0.5cm">En 1984, para asegurar el acceso de todas las universidades a <strong class="naranja">Internet</strong> se establecen centros de supercómputo a lo largo de todo EE. UU.</li>
+          <li style="margin-bottom: 0.5cm">Para fines de los 80's existían 30.000 redes de las cuales 10.000 estaban conectadas a <strong class="naranja">Internet</strong> y más de 50 naciones naciones ya se encontraban vinculadas convirtiendo <strong class="naranja">Internet</strong> en una revolución internacional.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 7: Historia de la WWW ================= -->
+    <section class="slide contenido" id="d7">
+      <h2 class="titulo">Historia de la WWW</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li style="margin-bottom: 0.5cm">En 1941 se publica el libro <em>“El jardín de senderos que se bifurcan”</em> de Jorge Luis Borges. Se trata de un cuento corto que muchos entienden como el <strong class="naranja">pre-concepto del hipertexto</strong>.</li>
+          <li style="margin-bottom: 0.5cm">El Dr. Vannevar Bush propone en 1945 la idea de una máquina denominada <strong class="naranja">Memex</strong>, en el artículo <em>“As we may think"</em>.
+            <ul class="n2" style="margin-top: 0.5cm">
+              <li style="margin-bottom: 0.4cm">Esta máquina tendría la capacidad de almacenar información gráfica y de texto, de una forma tal que cualquier pieza de información puede ser vinculada con otra(s) pieza(s).</li>
+            </ul>
+          </li>
+          <li style="margin-bottom: 0.5cm">En 1965 Ted Nelson introdujo el término  <strong class="naranja">hipertexto</strong> e <strong class="naranja">hipermedia</strong> en un paper para la ACM (Asociación de los Sistemas Informáticos).</li>
+          <li style="margin-bottom: 0.5cm">El primer sistema de hipertexto se implementó en 1967 en la Universidad Brown, corriendo en una IBM/360.</li>
+          <li style="margin-bottom: 0.5cm">En 1970, Charles Goldfarb, co-inventor del primer lenguaje de marcado <strong class="naranja">GML</strong> y diseñador de <strong class="naranja">SGML</strong>, acuña el término "markup language" o "lenguaje de marcas".</li>
+          <li style="margin-bottom: 0.5cm">En 1973, es desarrollado <strong class="naranja">GML (Generalized Markup Language)</strong>  es considerado el primer lenguaje de marcas moderno y precursor de SGML, XML y HTML.</li>
+          <li style="margin-bottom: 0.5cm">En 1974, Charles Goldfarb comienza a trabajar en <strong class="naranja">SGML</strong>. El estándar se publica en 1986.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 8: Historia de la WWW (2) ================= -->
+    <section class="slide contenido" id="d8">
+      <h2 class="titulo">Historia de la WWW (2)</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 20pt">
+          <li style="margin-bottom: 0.5cm">En 1990, Berners-Lee desarrolla el primer <strong class="naranja">navegador web</strong> bajo el nombre de <strong class="naranja">WorldWideWeb</strong> (posteriormente renombrado como <strong class="naranja">Nexus</strong><span class="azul-marino">).</span>
+            <ul class="n2" style="margin-top: 0.5cm; font-size: 18pt">
+              <li>El contenido era mostrado en escala de grises</li>
+              <li>Textos e imágenes debían ser mostradas en ventanas diferentes.</li>
+            </ul>
+          </li>
+          <li style="margin-bottom: 0.5cm">Casi al mismo tiempo <strong class="naranja">Pei Wei</strong>, (estudiante de la Universidad de Berkley, California) desarrolló <strong class="naranja">violaWWW</strong> un navegador Web que en muchos aspectos era idéntico al de Berners-Lee agregando características más avanzadas como gráficos en línea, hojas de estilo embebidas, tablas y scripts.</li>
+          <li style="margin-bottom: 0.5cm">El primer navegador Web comercial exitoso fue <strong class="naranja">Mosaic</strong>. Marc Andreessen y Eric Bina del <strong class="naranja">NCSA</strong> fueron sus creadores. Superaba los demás en muchos sentidos:
+            <ul class="n2" style="margin-top: 0.5cm; font-size: 18pt">
+              <li>Estaba centrado en el usuario, por lo que era relativamente sencillo de instalar y usar.</li>
+              <li>Multiplataforma.</li>
+              <li>Soportaba numerosos formatos de imagen y permitía su disposición en línea.</li>
+              <li>Podía renderizar algunos formatos de video y audio.</li>
+              <li>Introdujo algunas características como add-ons: Marcadores e Historial.</li>
+            </ul>
+          </li>
+          <li style="margin-bottom: 0.5cm">La versión mejorada por Bina de <strong class="naranja">Mosaic</strong> se conoció como <strong class="naranja">Netscape</strong> (lanzado en 1994).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 9: Historia de la WWW (3) ================= -->
+    <section class="slide contenido" id="d9">
+      <h2 class="titulo">Historia de la WWW (3)</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 22pt">
+          <li style="margin-bottom: 0.5cm"><strong class="naranja">NCSA</strong> cedió los derechos sobre <strong class="naranja">Mosaic</strong> a <strong class="naranja">Microsoft</strong> y otras compañías. Los primeros desarrollos de <strong class="naranja">Internet Explorer</strong> fueron sobre el núcleo de <strong class="naranja">Mosaic</strong>. El desarrollo sobre <strong class="naranja">Mosaic</strong> oficialmente terminó en 1997.</li>
+          <li style="margin-bottom: 0.5cm">En 1994, Berners-Lee funda el <strong class="naranja">World Wide Web Consortium (W3C)</strong> en el <strong class="naranja">MIT</strong>, con apoyo de <strong class="naranja">DARPA</strong>.</li>
+          <li style="margin-bottom: 0.5cm">La idea central era asegurar la compatibilidad por medio de la definición de estándares denominados <strong class="naranja">W3C Recommendations</strong>.</li>
+          <li class="naranja" style="font-weight: bold; margin-bottom: 0.5cm"><span class="negro" style="font-weight: normal">Algunos estándares </span>W3C<span class="negro" style="font-weight: normal">: </span>CSS, CGI, DOM, HTML, RDF, SVG, SOAP, VRML, XHTML, XML<span style="font-weight: normal">.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 10: Bibliografía ================= -->
+    <section class="slide contenido" id="d10">
+      <h2 class="titulo">Bibliografía</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="text-align: left">
+          <li class="azul-puro" style="margin-bottom: 0.5cm"><strong class="naranja">Web</strong><strong class="naranja-oscuro">: </strong><span class="negro">Real Academia Española.  </span><strong class="negro"><em>“Definición de Internet”</em></strong><em class="negro">. </em><u><a href="http://lema.rae.es/drae/?val=internet" target="_blank" rel="noopener">http://lema.rae.es/drae/?val=internet</a></u></li>
+          <li class="naranja" style="margin-bottom: 0.5cm"><strong>Web</strong><strong class="naranja-oscuro">: </strong><span class="negro">Learn the Net. </span>www.learnthenet.com. <strong><br></strong><u><a href="http://www.learnthenet.com/spanish/web/010www.htm" target="_blank" rel="noopener">http://www.learnthenet.com/spanish/web/010www.htm</a></u></li>
+          <li style="margin-bottom: 0.5cm"><strong class="naranja">Libro</strong><strong class="naranja-oscuro">: </strong>Philip Crowder, David A. Crowder. “<strong><em>Creating Web Sites Bible”</em></strong><em>. 3rd Ed. </em>Wiley Publishing Inc. 2008.</li>
+          <li class="azul-puro" style="margin-bottom: 0.5cm"><strong class="naranja">Web</strong><strong class="naranja-oscuro">: </strong><span class="negro">Web Directions.  </span><strong class="negro"><em>“World Wide Web Timeline”</em></strong><span class="negro">.</span> <br><u>http://www.webdirections.org/history/</u></li>
+          <li style="margin-bottom: 0.5cm"><strong class="naranja">Web</strong><strong class="naranja-oscuro">: </strong><strong>“<em>Architecture of the World Wide Web”</em></strong>, Volume One. Ian Jacobs, Norman Walsh <span class="azul-puro"><br></span><u class="azul-puro"><a href="http://www.w3.org/TR/webarch/" target="_blank" rel="noopener">http://www.w3.org/TR/webarch/</a></u></li>
+          <li style="margin-bottom: 0.5cm"><strong class="naranja">Libro</strong><span class="naranja-oscuro">: </span>Randy Connolly, Ricardo Hoar. <strong>“<em>Fundamentals of Web Development”</em></strong><em>, Global Edition. </em>Pearson. 2015.</li>
+          <li style="margin-bottom: 0.5cm"><strong class="naranja">Web</strong><strong class="naranja-oscuro">: </strong>NIC.AR. URL: <a href="https://nic.ar/" target="_blank" rel="noopener">https://nic.ar/</a></li>
+          <li style="margin-bottom: 0.5cm"><strong class="naranja">Web</strong><strong class="naranja-oscuro"><em>: </em></strong><strong><em>“The Evolution of the Internet Web 3.0 explained”</em></strong>. Binance Academy. URL: <a href="https://academy.binance.com/es/articles/the-evolution-of-the-internet-web-3-0-explained" target="_blank" rel="noopener">https://academy.binance.com/es/articles/the-evolution-of-the-internet-web-3-0-explained</a></li>
+          <li style="margin-bottom: 0.5cm"><strong class="naranja">Web</strong><strong class="naranja-oscuro">: </strong>Plain Concepts. <strong><em>“What is Web 3.0”</em></strong>. URL: <a href="https://www.plainconcepts.com/es/que-es-web-3/" target="_blank" rel="noopener">https://www.plainconcepts.com/es/que-es-web-3/</a></li>
+          <li style="margin-bottom: 0.5cm"><strong class="naranja">Web</strong><strong class="naranja-oscuro">: </strong>GitHub. <strong><em>“How the Web Works”</em></strong>. URL: https://github.com/vasanthk/how-web-works</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>U3-02 - Node y npm</title>
+  <link rel="stylesheet" href="../assets/css/presentacion.css">
+  <script src="../assets/js/presentacion.js" defer></script>
+</head>
+<body data-pie="2026 – Segundo Cuatrimestre" data-curso="Programación IV">
+  <main class="presentacion">
+
+    <!-- ================= Diapositiva 1: Node.js y npm ================= -->
+    <section class="slide portada" id="d1">
+      <h1 class="titulo">Node.js y npm</h1>
+      <div class="subtitulo">
+        <p style="font-weight: bold; font-size: 20pt"><br></p>
+        <p style="font-weight: bold; font-size: 20pt">Unidad N.º 3 – Programación del lado del servidor</p>
+        <p>Programación IV - Licenciatura en Sistemas</p>
+        <p>Facultad de Ciencias de la Administración - Universidad Nacional de Entre Ríos</p>
+        <p style="font-size: 20pt"><br></p>
+      </div>
+      <img class="imagen" src="../assets/img/logo-uner.png" alt="" style="left: 0.762cm; top: 0.641cm; width: 12.786cm; height: 4.068cm">
+      <img class="imagen logo-prog4" src="../assets/img/logo-prog4.png" alt="Programación IV" style="left: 20.62cm; top: 0.641cm; width: 6.481cm; height: 3.903cm">
+    </section>
+
+    <!-- ================= Diapositiva 2: Objetivos de la clase ================= -->
+    <section class="slide contenido" id="d2">
+      <h2 class="titulo">Objetivos de la clase</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.514cm; width: 25.016cm; height: 13.145cm">
+        <ul class="n1" style="font-weight: bold; font-size: 24pt">
+          <li>Objetivos
+            <ul class="n2" style="font-size: 20pt">
+              <li>Conocer las responsabilidades y características de la programación del lado del servidor.</li>
+              <li>Utilizar los métodos del protocolo HTTP para comunicar clientes y servidores web.</li>
+              <li>Comprendan la noción de solicitud/respuesta y cómo se gestionan las rutas.</li>
+            </ul>
+          </li>
+          <li>Temas a desarrollar:
+            <ul class="n2" style="font-size: 16pt">
+              <li class="naranja">Características de la programación del lado del servidor web.</li>
+              <li class="naranja">Procesamiento de solicitudes HTTP.</li>
+              <li class="naranja">Entrega de recursos estáticos. <span class="negro">Construcción de APIs REST.</span></li>
+              <li>Buenas prácticas en el diseño de APIs</li>
+              <li>REST. Seguridad y manejo de errores. Autenticación y Autorización</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 3: Node.js ================= -->
+    <section class="slide contenido" id="d3">
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 20.957cm; height: 13.018cm">
+        <ul class="n1" style="font-size: 18pt">
+          <li><strong class="naranja">Node.js</strong> (o simplemente <strong class="naranja">Node</strong>) es un entorno de ejecución asíncrono y controlado por eventos que utiliza <strong class="naranja">JavaScript</strong>.</li>
+          <li>Fue desarrollado por Ryan Dahl en 2009 como una mejor manera de manejar los problemas de concurrencia entre clientes y servidores.</li>
+          <li>Es equivalente a otras tecnologías del lado del servidor como <strong class="naranja-claro">PHP</strong><strong class="verde">.</strong> Una aplicación de <strong class="naranja">Node</strong> puede generar <strong class="naranja">HTML</strong> en respuesta a solicitudes <strong class="naranja">HTTP</strong>, excepto que usa <strong class="naranja">JavaScript</strong> como lenguaje de programación.</li>
+          <li><strong class="naranja">Node</strong> es un <strong class="rojo"><em>entorno de ejecución</em></strong> extremadamente eficiente y eficaz. <strong>No es un lenguaje de programación</strong>.
+            <ul class="n2" style="font-size: 18pt">
+              <li>Un <strong class="rojo"><em>entorno de ejecución</em></strong> es todo lo que se ejecuta para que podamos correr nuestros programas.</li>
+              <li>Otros lenguajes de programación tienen su propio entorno de ejecución:
+                <ul class="n3">
+                  <li>Java → Java Runtime Environment (JRE).</li>
+                  <li>.NET → Common Language Runtime (CLR).</li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">Node.js</h2>
+      <img class="imagen" src="img/d03-imagen1.png" alt="" style="left: 23.324cm; top: 5.486cm; width: 4.105cm; height: 4.105cm">
+      <img class="imagen" src="img/d03-imagen2.png" alt="" style="left: 22.936cm; top: 1.441cm; width: 4.881cm; height: 3.035cm">
+    </section>
+
+    <!-- ================= Diapositiva 4: V8 ================= -->
+    <section class="slide contenido" id="d4">
+      <img class="imagen" src="img/d04-imagen1.png" alt="" style="left: 24.016cm; top: 5.94cm; width: 3.87cm; height: 3.87cm">
+      <div class="texto" style="left: 1.4cm; top: 1.714cm; width: 22.73cm; font-family: &#x27;Liberation Serif&#x27;, &#x27;Times New Roman&#x27;, serif; min-height: 12.768cm">
+        <ul class="n1" style="font-family: var(--fuente-texto); text-align: justify">
+          <li style="margin-bottom: 0.374cm"><span class="naranja">Node</span> hace uso de <strong class="naranja">V8</strong>, el motor <span class="naranja">JavaScript</span> de código abierto de Google (escrito en C++) que compila código fuente de <span class="naranja">JavaScript</span> a código máquina nativo en tiempo de ejecución. Fue creado para optimizar la ejecución de <span class="naranja">JavaScript</span> dentro de los navegadores.</li>
+          <li style="margin-bottom: 0.374cm"><span class="naranja">JavaScript</span> es un lenguaje "interpretado", pero <strong class="naranja">V8</strong> compila el código y optimiza la ejecución, permitiendo que esta se realice sobre el código compilado.</li>
+          <li style="margin-bottom: 0.374cm"><strong class="naranja">V8</strong> aplica el paradigma de compilación <strong class="rojo"><em>JIT</em></strong> (Justo a Tiempo).
+            <ul class="n2" style="margin-top: 0.374cm; text-align: justify">
+              <li>Combina compilación e interpretación haciendo las traducciones y ejecuciones más rápidas.</li>
+              <li>El código es ejecutado a través del intérprete y durante la ejecución se marcan los segmentos que pueden ser reutilizados (para evitar re-traducciones) así como también otras optimizaciones.</li>
+            </ul>
+          </li>
+          <li style="margin-bottom: 0.299cm">Además <strong class="naranja">V8</strong> proporciona <strong class="rojo"><em>recolección de basura de objetos</em></strong> en tiempo de ejecución.</li>
+        </ul>
+      </div>
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">V8</h2>
+    </section>
+
+    <!-- ================= Diapositiva 5: npm ================= -->
+    <section class="slide contenido" id="d5">
+      <img class="imagen" src="img/d05-imagen1.png" alt="" style="left: 22.796cm; top: 12.868cm; width: 5.188cm; height: 2.176cm">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">npm</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.414cm; width: 25.016cm; height: 13.145cm">
+        <ul class="n1" style="font-size: 24pt">
+          <li><strong class="naranja">npm</strong> es un gestor de paquetes para <span class="naranja">JavaScript</span> y por defecto, el gestor de paquetes de <strong class="naranja">Node.js</strong>.</li>
+          <li>En términos generales, las principales responsabilidades de un gestor de paquetes son la <strong>instalación de paquetes</strong> y la <strong>administración de dependencias</strong>.</li>
+          <li>La sigla <strong class="naranja">npm</strong> proviene del acrónimo recursivo <strong><em>"npm no es un acrónimo"</em></strong>. Sin embargo, el primer commit del proyecto dice que <strong class="naranja">npm</strong> son las siglas de <em class="rojo">node package manager</em>.</li>
+          <li><strong class="naranja">npm</strong> es un administrador de paquetes rápido y confiable que es en gran parte responsable del rápido crecimiento y la diversidad del ecosistema de <strong class="naranja">Node.js</strong>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 6: npm (2) ================= -->
+    <section class="slide contenido" id="d6">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">npm (2)</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 18pt">
+          <li><strong class="naranja">npm</strong> consiste en un cliente de línea de comandos (CLI), que también se llama <strong><code>npm</code></strong>, y una base de datos en línea de paquetes públicos y privados, llamada <strong class="rojo"><em>registro npm</em></strong>.</li>
+          <li>Se accede al <strong>registro</strong> a través del cliente, y los paquetes disponibles se pueden explorar y buscar a través del sitio Web de <strong>npm</strong>: <u><a href="https://www.npmjs.com/" target="_blank" rel="noopener">https://www.npmjs.com/</a></u></li>
+          <li>Otro gestor de paquetes popular para <strong class="naranja">JavaScript</strong> es <strong class="rojo">Yarn</strong>.</li>
+          <li>El principal comando para utilizar <strong class="naranja">npm</strong> es <strong><code>npm install</code></strong>.
+            <ul class="n2">
+              <li class="gris" style="font-size: 18pt">El comando: <strong><code>npm install -g &lt;nombre paquete&gt; </code></strong>le dice a <strong>npm</strong> que instale el paquete globalmente, lo que significa que está disponible en todo el sistema.</li>
+            </ul>
+          </li>
+          <li>Anteriormente, la regla general era que las utilidades como <strong class="naranja">eslint</strong> se instalarán globalmente, mientras que los paquetes específicos de cada aplicación web sean locales al proyecto según lo indique <strong class="naranja">package.json</strong>.</li>
+          <li>La práctica moderna es instalar herramientas como <strong class="naranja">devDependencies</strong> locales y ejecutarlas con <strong class="naranja">npx</strong> o desde scripts de <strong class="naranja">package.json</strong>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 7: Definición de paquetes en package.json ================= -->
+    <section class="slide contenido" id="d7">
+      <h2 class="titulo">Definición de paquetes en package.json</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.666cm; height: 13.018cm">
+        <ul class="n1" style="font-size: 18pt">
+          <li>En toda aplicación <strong class="naranja">Node</strong> del mundo real, el directorio raíz de la aplicación contendrá un archivo llamado <strong class="rojo"><em>package.json</em></strong>.</li>
+          <li>Este archivo contiene metadatos sobre el proyecto incluyendo los paquetes de los que depende para ser ejecutado.</li>
+          <li>Para crear una aplicación <strong class="naranja">Node</strong> que use <strong class="rojo"><em>package.json</em></strong> ejecutamos: <strong><code>npm init</code></strong> o <strong>npm init -y</strong></li>
+          <li>Si queremos agregar nuevos paquetes a nuestra aplicación usamos <strong><code>npm install [paquete]</code></strong>
+            <ul class="n2">
+              <li class="gris" style="font-size: 18pt">En versiones anteriores a <strong><code>npm 5</code></strong><span style="font-size: 16pt"> era  necesario escribir </span><strong style="font-size: 16pt"><code>npm install --save</code></strong><span style="font-size: 16pt">.</span></li>
+            </ul>
+          </li>
+          <li>Si el proyecto ya está iniciado (programado) y queremos descargar sus dependencias para ejecutarlo utilizamos el comando: <strong><code>npm install.</code></strong></li>
+          <li>Para usar <strong class="rojo"><em>ES Modules (ESM)</em></strong> en vez de <strong class="rojo"><em>CommonJS</em></strong> debemos especificar la configuración  <strong><code>{</code></strong><strong class="azul-puro"><code>“type”</code></strong><strong><code>: </code></strong><strong class="naranja-claro"><code>“module”</code></strong><strong><code>}.</code></strong></li>
+        </ul>
+      </div>
+      <div class="texto" style="left: 12.253cm; top: 13.057cm; width: 7.645cm; font-family: &#x27;Liberation Serif&#x27;, &#x27;Times New Roman&#x27;, serif; min-height: 1.17cm">
+        <p class="gris" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 12pt">// Importar usando Módulos</p>
+        <p class="naranja-claro" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 12pt"><span class="azul-puro">import</span><span class="negro"> { add } </span><span class="azul-puro">from</span> './math.js'<span class="negro">;</span></p>
+      </div>
+      <div class="texto" style="left: 19.898cm; top: 13.057cm; width: 7.819cm; font-family: &#x27;Liberation Serif&#x27;, &#x27;Times New Roman&#x27;, serif; min-height: 1.279cm">
+        <p class="gris" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 12pt">// Importar usando CommonJS</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 12pt"><span class="azul-puro">const </span>add = require(<span class="naranja-claro">'./math'</span>);</p>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 8: Primer servidor Web en Node ================= -->
+    <section class="slide contenido" id="d8">
+      <h2 class="titulo">Primer servidor Web en Node</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li>Para que nuestras páginas web estén disponibles para ser visitadas <strong class="naranja">Node</strong> nos establece un esquema de trabajo muy diferente al de otros lenguajes y servidores web como <strong class="naranja">Java, PHP</strong> o <strong class="naranja">ASP.net</strong>.</li>
+          <li>En <strong class="naranja">Node</strong>, es nuestra responsabilidad programar el servidor web. Sin embargo, a través del módulo integrado <strong class="rojo"><em>http</em></strong>, <strong class="naranja">Node</strong> se encarga que esto se solucione en un par de líneas.</li>
+          <li>Vamos a construir el clásico <strong class="rojo"><em>Hola Mundo</em></strong> en el archivo <strong><code>01-holaMundo.js</code></strong>:</li>
+        </ul>
+        <p class="azul-puro" style="font-weight: bold; font-family: var(--fuente-codigo)"><span class="negro"><span class="tab">	</span></span>import<span class="negro"> http </span>from <span class="naranja-claro">'http'</span><span class="negro">;</span></p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo)"><span class="tab">	</span><span class="azul-puro">const</span> port = <span class="rojo">3000</span>;</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo)"><span class="tab">	</span><span class="azul-puro">const</span> server = http.createServer((req, res) =&gt; {</p>
+        <p class="naranja-claro" style="font-weight: bold; font-family: var(--fuente-codigo)"><span class="negro"><span class="tab">	</span></span> <span class="negro"><span class="tab">	</span>res.writeHead(</span><span class="rojo">200</span><span class="negro">, { </span>'Content-Type'<span class="negro">: </span>'text/plain'<span class="negro"> });</span></p>
+        <p class="naranja-claro" style="font-weight: bold; font-family: var(--fuente-codigo)"><span class="negro"><span class="tab">	</span></span> <span class="negro"><span class="tab">	</span>res.end(</span>'Hola Mundo!'<span class="negro">);</span></p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo)"><span class="tab">	</span>});</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo)"><span class="tab">	</span>server.listen(port, () =&gt; console.log(<span class="naranja-claro">`Servidor iniciado en el puerto: </span>${port}<span class="naranja-claro">`</span>));</p>
+        <ul class="n1">
+          <li>Para ponerlo a correr, en la consola de comandos ejecutamos: <strong><code>node 01-holaMundo.js,</code></strong> <strong><code>npm run start</code></strong> o simplemente <strong><code>npm start</code></strong>.</li>
+          <li>Para cortar la ejecución del programa hacemos <strong>“Control + C”</strong> (como cuando copiamos un texto).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 9: Rutas y recursos estáticos ================= -->
+    <section class="slide contenido" id="d9">
+      <h2 class="titulo">Rutas y recursos estáticos</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li>Para comprender mejor que estamos programando el servidor web, vamos a agregar algunas funcionalidades a nuestro <strong>Hola Mundo</strong>.</li>
+          <li>En primer lugar a fin dar la opción al usuario de navegar a través de distintas páginas vamos a determinar cuál es la ruta deseada utilizando el objeto <strong><code>req</code></strong> (<strong><code>Request</code></strong> o <strong>Solicitud</strong>).</li>
+        </ul>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo)"><span class="tab">	</span>…</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 14pt"><span class="tab">	</span><span class="azul-puro">const</span> server = http.createServer((req, res) =&gt; {</p>
+        <p class="gris" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 14pt"><span class="negro"><span class="tab">	</span></span> &nbsp;&nbsp;&nbsp;//Quito los query params. Si era /institucional?nombre=Juan =&gt; queda /institucional</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 14pt"><span class="tab">	</span> &nbsp;&nbsp;&nbsp;<span class="azul-puro">let</span> processedPath  = req.url.indexOf(<span class="naranja-claro">'?'</span>) &gt; <span class="rojo">0</span>? req.url.substring(<span class="rojo">0</span>, req.url.indexOf(<span class="naranja-claro">'?'</span>)) : req.url;</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 14pt"><span class="tab">	</span> &nbsp;&nbsp;&nbsp;<span class="azul-puro">switch</span> (processedPath) {</p>
+        <p class="azul-puro" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 14pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="tab">	</span> case<span class="naranja-claro"> '/'</span><span class="negro">:  …</span></p>
+        <p class="naranja-claro" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 14pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="azul-puro"><span class="tab">	</span></span> <span class="azul-puro">case</span> '/institucional'<span class="negro">: …</span></p>
+        <p class="naranja-claro" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 14pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="azul-puro"><span class="tab">	</span></span> <span class="azul-puro">case</span> '/contacto'<span class="negro">: …</span></p>
+        <ul class="n1">
+          <li>Para que resulte más fácil trabajar con <strong class="naranja">HTML</strong> cambiamos el programa. De esta forma resultará más fácil de modificar así como también acceder a recursos adicionales como archivos <strong class="naranja">CSS</strong>, imágenes, etc. estos son llamados <strong class="rojo"><em>recursos estáticos</em></strong>.</li>
+          <li>Para cumplir con este cometido creamos un directorio con nombre <strong class="rojo"><em>public</em></strong> y en él programaremos todas las páginas web con las que queremos responder.
+            <ul class="n2">
+              <li style="margin-bottom: 0.374cm">También creamos una carpeta <strong class="rojo"><em>img</em></strong> para las imágenes y <strong class="rojo"><em>css</em></strong> para los archivos <strong class="naranja">CSS</strong>. Ver <strong style="font-size: 14pt"><code>03-holaMundo</code></strong>.
+                <p><br></p>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 10: Express ================= -->
+    <section class="slide contenido" id="d10">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">Express</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li><strong class="naranja">Express.js</strong> (o <strong class="naranja">Express</strong>), es un framework web del lado del servidor que permite crear aplicaciones web y APIs con <strong class="naranja">Node</strong>.  Es software gratuito y de código abierto bajo la licencia MIT.</li>
+          <li>Su autor original, TJ Holowaychuk lo describe como un proyecto inspirado en <strong class="rojo">Sinatra</strong> (framework web Ruby) ya que se trata de un framework relativamente pequeño con muchas funciones disponibles como complementos.</li>
+          <li>Algunas características destacadas de <strong class="naranja">Express</strong> son:
+            <ul class="n2">
+              <li><strong class="gris">Manejo de solicitudes y respuestas</strong><span class="gris">:</span> nos permite acceder de manera simple a parámetros de ruta y de consulta así como también al cuerpo de la solicitud.</li>
+              <li><strong class="gris">Enrutamiento</strong>: permite definir cómo responderá la aplicación a diferentes rutas y métodos HTTP.</li>
+              <li><strong class="gris">Middleware</strong>: permite ejecutar funciones antes que se maneje la solicitud enrutada.</li>
+              <li><strong class="gris">Templates</strong>: si bien no incluye un sistema de plantillas nos permite seleccionar entre EJS, Pug o Handlebars</li>
+              <li><strong class="gris">Gestión de sesiones</strong>: nos permite almacenar información de sesión en el servidor así como también gestionar cookies.</li>
+              <li><strong class="gris">Manejo de errores</strong>: Nos permite capturar y gestionar errores en nuestras aplicaciones.</li>
+              <li><strong class="gris">MVC y arquitectura modular</strong>: facilita el patrón Modelo-Vista-Controlador.</li>
+              <li class="gris" style="font-weight: bold">Facilidad de integración con otros módulos.</li>
+              <li><strong class="gris">APIs REST: </strong> es ideal para construir APIs debido a su enfoque de enrutamiento y facilidad para manejar métodos HTTP.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 11: Primer servidor con Express ================= -->
+    <section class="slide contenido" id="d11">
+      <h2 class="titulo">Primer servidor con Express</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li style="font-size: 14pt">Para construir un servidor web con <strong class="naranja">Express</strong> seguimos los siguientes pasos:
+            <ul class="n2" style="font-size: 13pt">
+              <li>Creamos una nueva carpeta o directorio. Entramos en él y abrimos VS Code.</li>
+              <li>Ejecutamos: <strong><code>npm init</code></strong> <strong><code>-y</code></strong> (versión interactiva <strong><code>npm init</code></strong>).</li>
+              <li style="font-weight: bold; font-family: var(--fuente-codigo)"><span style="font-weight: normal; font-family: var(--fuente-texto)">Instalamos </span><span class="naranja" style="font-family: var(--fuente-texto)">Express</span><span style="font-weight: normal; font-family: var(--fuente-texto)">: </span>npm install express</li>
+              <li>Verificamos cuál es el <strong><code>main</code></strong> de nuestra aplicación en <strong><code>package.json</code></strong>. Por defecto es <strong><code>index.js</code></strong>.</li>
+              <li>Editamos nuestro archivo<strong><code> index.js</code></strong> para usar <strong class="naranja">Express</strong>:</li>
+            </ul>
+          </li>
+        </ul>
+        <p class="azul-puro" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 13pt"><span class="negro"><span class="tab">	</span></span>import<span class="negro"> express </span>from <span class="naranja-claro">'express'</span><span class="negro">;</span></p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 13pt"><span class="tab">	</span><span class="azul-puro">const</span> app = express();</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 13pt"><span class="tab">	</span><span class="azul-puro">const</span> port = <span class="rojo">3000</span>;</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 13pt"><span class="tab">	</span>app.get(<span class="naranja-claro">'/'</span>, (req, res) =&gt; {</p>
+        <p class="naranja-claro" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 13pt"><span class="negro"><span class="tab">	</span></span> &nbsp;&nbsp;&nbsp;<span class="negro">res.type(</span>'text/plain'<span class="negro">);</span></p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 13pt"><span class="tab">	</span> &nbsp;&nbsp;&nbsp;res.status(200);</p>
+        <p class="naranja-claro" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 13pt"><span class="negro"><span class="tab">	</span></span> &nbsp;&nbsp;&nbsp;<span class="negro">res.send(</span>'Hola soy una app Express!'<span class="negro">);</span></p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 13pt"><span class="tab">	</span>});</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 13pt"><span class="tab">	</span>app.listen(port, () =&gt; console.log(<span class="naranja-claro">`Express started on http://localhost:</span>${port}<span class="naranja-claro">`</span>));</p>
+        <ul class="n1">
+          <li class="sin-vineta">
+            <ul class="n2">
+              <li style="font-size: 13pt">Para ejecutar usamos <strong><code>node index.js</code></strong> y para detener la ejecución <strong><code>Control + C</code></strong>.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 12: Primer servidor con Express - Rutas ================= -->
+    <section class="slide contenido" id="d12">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">Primer servidor con Express - Rutas</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li><strong><code>app.get </code></strong>es un método por el cual podemos agregar nuevas rutas a nuestra aplicación.</li>
+          <li>Si bien los más comunes son <strong><code>get</code></strong> y <strong><code>post</code></strong>, con esta sintaxis podemos usar el resto de los métodos <strong class="naranja">HTTP</strong>. Por ejemplo: <strong><code>app.post</code></strong>, <strong><code>app.put</code></strong>, <strong><code>app.delete.</code></strong></li>
+          <li>Los métodos reciben dos parámetros: <strong class="rojo"><em>ruta </em></strong>y <strong class="rojo"><em>función</em></strong>.</li>
+          <li class="naranja" style="font-weight: bold">Ruta<span class="negro" style="font-weight: normal">:</span>
+            <ul class="n2">
+              <li>Si hay diferencias de mayúsculas/minúsculas, barras al final o query params la coincidencia tendrá lugar de todas maneras. Es decir, se determinan como rutas iguales:<strong><code> /jugadores, /Jugadores, /jugadores/, /jugadores?orden=dorsal, /jugadores/?orden=dorsal</code></strong></li>
+            </ul>
+          </li>
+          <li class="naranja" style="font-weight: bold">Función:
+            <ul class="n2">
+              <li>Recibe como parámetro dos objetos: <strong><code>request</code></strong> (solicitud) y <strong><code>response</code></strong> ( respuesta).</li>
+              <li>Nótese que en vez de usar los métodos de <strong class="naranja">Node</strong> estamos utilizando los de <strong class="naranja">Express</strong>:
+                <ul class="n3" style="font-size: 15pt">
+                  <li style="font-weight: bold; font-family: var(--fuente-codigo); margin-bottom: 0.299cm"><span class="naranja" style="font-weight: normal; font-family: var(--fuente-texto); font-size: 14pt">Express</span><span style="font-weight: normal; font-family: var(--fuente-texto); font-size: 14pt">: </span>res.send<span style="font-weight: normal; font-family: var(--fuente-texto); font-size: 14pt"> en vez de </span><span class="naranja" style="font-weight: normal; font-family: var(--fuente-texto); font-size: 14pt">Node</span><span style="font-weight: normal; font-family: var(--fuente-texto); font-size: 14pt">: </span>res.end</li>
+                  <li style="margin-bottom: 0.299cm"><span class="naranja" style="font-size: 14pt">Express</span><span style="font-size: 14pt">: </span><strong><code>res.set </code></strong><span style="font-size: 14pt">en vez de </span><span class="naranja" style="font-size: 14pt">Node</span><span style="font-size: 14pt">: </span><strong><code>res.writeHead </code></strong>(no exactamente equivalentes).</li>
+                  <li style="margin-bottom: 0.299cm"><span class="naranja" style="font-size: 14pt">Express</span><span style="font-size: 14pt">: </span><strong><code>res.type </code></strong>para establecer el tipo de contenido de la respuesta<strong><code>.</code></strong></li>
+                </ul>
+              </li>
+              <li>No es necesario ni recomendable utilizar <strong><code>res.writeHead</code></strong> ni <strong><code>res.end </code></strong></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 13: Servidor Express para entregar recursos estáticos ================= -->
+    <section class="slide contenido" id="d13">
+      <h2 class="titulo">Servidor Express para entregar recursos estáticos</h2>
+      <div class="cuerpo">
+        <p class="azul-puro" style="font-weight: bold; font-family: var(--fuente-codigo)">import<span class="negro"> express </span>from <span class="naranja-claro">'express'</span><span class="negro">;</span></p>
+        <p class="azul-puro" style="font-weight: bold; font-family: var(--fuente-codigo)">import<span class="negro"> path </span>from <span class="naranja-claro">'path'</span><span class="negro">;</span></p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo)"><span class="azul-puro">import</span> { fileURLToPath } <span class="azul-puro">from</span> <span class="naranja-claro">'url'</span>;</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo)"><span class="azul-puro">const</span> <span class="azul-marino">__filename </span>= fileURLToPath(import.meta.url);</p>
+        <p class="azul-marino" style="font-weight: bold; font-family: var(--fuente-codigo)"><span class="azul-puro">const</span> __dirname<span class="negro"> = path.dirname(</span>__filename<span class="negro">);</span></p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo)"><span class="azul-puro">const</span> <span class="azul-marino">app</span> = express();</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo)"><span class="azul-marino">app</span>.use(express.static(path.join(<span class="azul-marino">__dirname</span>, <span class="naranja-claro">'public'</span>)));</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo)"><span class="azul-marino">app</span>.listen(3000, () =&gt; console.log(<span class="naranja-claro">'Servidor en http://localhost:3000'</span>));</p>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 14: Bibliografía ================= -->
+    <section class="slide contenido" id="d14">
+      <h2 class="titulo">Bibliografía</h2>
+      <div class="texto" style="left: 1.4cm; top: 1.814cm; width: 25.199cm; font-family: &#x27;Liberation Serif&#x27;, &#x27;Times New Roman&#x27;, serif; min-height: 11.93cm">
+        <ul class="n1" style="font-family: var(--fuente-texto)">
+          <li style="font-size: 22pt"><strong class="naranja">Libro:</strong> Randy Connolly, Ricardo Hoar. <strong><em>“Fundamentals of Web Development, Global Edition”</em></strong><em>. </em>3era Edition. Ed. Pearson. 2022.</li>
+          <li style="font-size: 22pt; text-align: justify; margin-bottom: 0.374cm"><strong class="naranja">Libro:</strong> Mario Casciaro, Luciano Mammino<strong><em>. ”Node.js Design Patterns”</em></strong><em>. </em>3era Edition. Ed. Packt Pub. 2020.</li>
+          <li style="font-size: 16pt"><strong class="naranja" style="font-size: 22pt">Web:</strong><span style="font-size: 22pt"> Mozilla Developers Network. </span><strong style="font-size: 22pt"><em>“Introduction to the server side”</em></strong><span style="font-size: 22pt">. URL: </span><a href="https://developer.mozilla.org/en-US/docs/Learn/Server-side/First_steps/Introduction" target="_blank" rel="noopener">https://developer.mozilla.org/en-US/docs/Learn/Server-side/First_steps/Introduction</a></li>
+          <li style="font-size: 22pt; text-align: justify; margin-bottom: 0.374cm"><strong class="naranja">Web:</strong> Builder.io. <strong><em>“A Complete Visual Guide to Understanding the Node.js Event Loop”</em></strong>. URL: <a href="https://www.builder.io/blog/visual-guide-to-nodejs-event-loop" target="_blank" rel="noopener">https://www.builder.io/blog/visual-guide-to-nodejs-event-loop</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>U5-01 - Sistemas distribuidos</title>
+  <link rel="stylesheet" href="../assets/css/presentacion.css">
+  <script src="../assets/js/presentacion.js" defer></script>
+</head>
+<body data-pie="2026 – Primer Cuatrimestre" data-curso="Programación IV">
+  <main class="presentacion">
+
+    <!-- ================= Diapositiva 1: Autenticación y Autorización ================= -->
+    <section class="slide portada" id="d1">
+      <h1 class="titulo">Autenticación y Autorización</h1>
+      <div class="subtitulo">
+        <p style="font-weight: bold; font-size: 20pt"><br></p>
+        <p style="font-weight: bold; font-size: 20pt">Unidad N.º 5 – Sistemas y programación distribuida</p>
+        <p>Programación IV - Licenciatura en Sistemas</p>
+        <p>Facultad de Ciencias de la Administración - Universidad Nacional de Entre Ríos</p>
+        <p style="font-size: 20pt"><br></p>
+      </div>
+      <img class="imagen" src="../assets/img/logo-uner.png" alt="" style="left: 0.762cm; top: 0.641cm; width: 12.786cm; height: 4.068cm">
+      <img class="imagen logo-prog4" src="../assets/img/logo-prog4.png" alt="Programación IV" style="left: 20.62cm; top: 0.641cm; width: 6.481cm; height: 3.903cm">
+    </section>
+
+    <!-- ================= Diapositiva 2: Objetivos de la clase ================= -->
+    <section class="slide contenido" id="d2">
+      <h2 class="titulo">Objetivos de la clase</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.514cm; width: 25.016cm; height: 13.145cm">
+        <ul class="n1" style="font-weight: bold; font-size: 24pt">
+          <li>Objetivos
+            <ul class="n2" style="font-size: 20pt">
+              <li>Comprender los fundamentos, diferencias y desafíos de los sistemas distribuidos frente a los centralizados.</li>
+              <li>Analizar problemas de comunicación, concurrencia, latencia y fallos parciales.</li>
+              <li>Aplicar y evaluar mecanismos de coordinación, replicación y tolerancia a fallos.</li>
+              <li>Comparar modelos de consistencia y disponibilidad, evaluando ventajas y desventajas de diseño.</li>
+              <li>Relacionar la teoría con tecnologías y arquitecturas de sistemas reales.</li>
+            </ul>
+          </li>
+          <li>Temas a desarrollar:
+            <ul class="n2" style="font-size: 16pt">
+              <li style="margin-bottom: 0.3cm"><span class="naranja">Fundamentos de los sistemas distribuidos. </span>Comunicación y sincronización entre procesos.</li>
+              <li style="margin-bottom: 0.3cm">Concurrencia y coordinación. Tolerancia a fallos.</li>
+              <li>Replicación y consistencia. Consenso y coordinación entre nodos.</li>
+              <li>Particiones y disponibilidad. Sistemas distribuidos en producción.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 3: ¿Por qué no todo es REST? ================= -->
+    <section class="slide contenido" id="d3">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">¿Por qué no todo es REST?</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 20pt">
+          <li><strong class="naranja">REST</strong> es simple, flexible y universal pero no siempre es eficiente.</li>
+          <li>Hay escenarios donde se busca:
+            <ul class="n2" style="font-size: 20pt">
+              <li>Comunicación bidireccional o en tiempo real (<strong>WebSockets</strong>).</li>
+              <li>Alto rendimiento y tipado estricto (<strong>gRPC</strong>).</li>
+              <li>Consultas personalizadas (<strong>GraphQL</strong>).</li>
+              <li>Integración con sistemas antiguos o corporativos (<strong>SOAP</strong>).</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 4: Web Services SOAP ================= -->
+    <section class="slide contenido" id="d4">
+      <div class="forma destacado" style="left: 1.12cm; top: 4.185cm; width: 25.858cm; height: 2.453cm"></div>
+      <div class="forma destacado" style="left: 1.12cm; top: 1.588cm; width: 25.858cm; height: 2.453cm"></div>
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">Web Services SOAP</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 18pt">
+          <li style="font-style: italic">Un <strong class="rojo">Web Service </strong>es una aplicación de software distribuida, basada y sustentada en varios estándares, como <strong class="naranja">XML</strong>; con la particularidad de ser independiente de la arquitectura, plataforma y lenguaje que la comunicación le impone.</li>
+          <li style="font-style: italic"><strong class="rojo">SOAP</strong> o <span class="rojo">Simple Object Access Protocol</span> es un protocolo estándar creado por IBM y Microsoft (03/2001) que define como dos objetos en diferentes procesos pueden comunicarse mediante el intercambio de datos <strong class="naranja">XML</strong> a través del protocolo <strong class="naranja">HTTP</strong>.</li>
+          <li>Los mensajes <strong class="rojo">SOAP</strong> son <strong class="naranja">documentos XML</strong> por tanto, no se encuentra atado a ninguna plataforma o lenguaje de programación.</li>
+          <li>Usa <strong class="rojo">WSDL </strong><span class="rojo">(Web Services Definition Language)</span> para describir servicios y tipos de datos.</li>
+          <li>Es un estándar del <strong class="naranja">W3C</strong> que normalmente se utiliza en comunicaciones servidor – servidor.</li>
+          <li>Es muy formal, ideal para entornos empresariales o bancarios.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 5: Web Services SOAP (2) ================= -->
+    <section class="slide contenido" id="d5">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">Web Services SOAP (2)</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li style="font-size: 18pt">Ejemplo de solicitud <strong class="rojo">SOAP</strong>:</li>
+        </ul>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 18pt; color: #ff8c00"><span class="azul-puro">&lt;soap:Envelope</span> <span style="color: #00a933">xmlns:soap=</span>"http://schemas.xmlsoap.org/soap/envelope/"<span class="azul-puro">&gt;</span></p>
+        <p class="azul-puro" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 18pt">&nbsp;&nbsp;&lt;soap:Body&gt;</p>
+        <p class="azul-puro" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 18pt">&nbsp;&nbsp;&nbsp;&nbsp;&lt;GetWeather&gt;</p>
+        <p class="azul-puro" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 18pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;City&gt;<span class="negro">Concordia</span>&lt;/City&gt;</p>
+        <p class="azul-puro" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 18pt">&nbsp;&nbsp;&nbsp;&nbsp;&lt;/GetWeather&gt;</p>
+        <p class="azul-puro" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 18pt">&nbsp;&nbsp;&lt;/soap:Body&gt;</p>
+        <p class="azul-puro" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 18pt">&lt;/soap:Envelope&gt;</p>
+        <ul class="n1" style="font-size: 18pt">
+          <li><strong class="naranja">Ventajas</strong>: Estandarizado, seguro, transaccional.</li>
+          <li><strong class="naranja">Desventajas</strong>: Mucho texto de control comparado con la información. Difícil de consumir desde JavaScript, poco flexible.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 6: gRPC (Google Remote Procedure Call) ================= -->
+    <section class="slide contenido" id="d6">
+      <div class="forma" style="left: 1.12cm; top: 1.588cm; width: 25.858cm; height: 1.915cm; background: rgba(221, 221, 221, 0.50); border: 1px solid #666666"></div>
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">gRPC (Google Remote Procedure Call)</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li style="font-style: italic"><strong class="rojo">gRPC</strong> <span class="rojo">(Google Remote Procedure Call)</span> es un framework open-source basado en el modelo de <strong class="naranja">Llamadas a Procedimientos Remotos (RPC)</strong> que permite a un programa cliente invocar un método o función en un servidor alojado en otra máquina, como si fuera una llamada local.</li>
+          <li>Usa <strong class="rojo">Protocol Buffers (Protobuf)</strong> para la serialización de datos y para definir la interfaz del servicio. Es un lenguaje de definición de interfaz (IDL) y un formato de intercambio de datos.</li>
+          <li>Los datos se serializan en un <strong class="naranja">formato binario</strong> compacto, lo que los hace mucho más pequeños y rápidos de procesar que los formatos basados en texto como <strong class="naranja">JSON</strong>.</li>
+          <li>No se pueden comunicar clientes web y servidores vía <strong>gRPC</strong> de manera directa. Sin embargo, se puede usar <strong class="rojo">gRPC-Web</strong> que presenta algunas limitantes.</li>
+          <li>Es muy rápido ya que trabaja sobre <strong>HTTP/2</strong>:
+            <ul class="n2">
+              <li>Multiplexación.</li>
+              <li>Compresión de encabezados.</li>
+              <li>Streaming.</li>
+            </ul>
+          </li>
+          <li>Fue creado por <strong>Google</strong> pero actualmente es un proyecto incubado por la <strong>CNCF </strong>(Cloud Native Computing Foundation). La <strong>CNCF</strong> es la organización que gestiona proyectos clave en el ecosistema cloud (como Kubernetes, Prometheus, etc.).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 7: gRPC (2) ================= -->
+    <section class="slide contenido" id="d7">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">gRPC (2)</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li>Ejemplo de definición:</li>
+        </ul>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo)"><span class="tab">	</span>service Greeter {</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo)"><span class="tab">	</span>  rpc SayHello (HelloRequest) returns (HelloReply);</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo)"><span class="tab">	</span>}</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo)"><span class="tab">	</span>message HelloRequest { string name = 1; }</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo)"><span class="tab">	</span>message HelloReply { string message = 1; }</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo)"><br></p>
+        <ul class="n1">
+          <li><strong class="naranja">Ventajas</strong>: Alta velocidad, contrato estricto, streaming. Ideal para IoT.</li>
+          <li><strong class="naranja">Desventajas</strong>: No es legible por humanos, requiere herramientas especiales.</li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d07-imagen1.png" alt="" style="left: 20.108cm; top: 1.464cm; width: 6.054cm; height: 3.298cm">
+    </section>
+
+    <!-- ================= Diapositiva 8: WebSockets ================= -->
+    <section class="slide contenido" id="d8">
+      <div class="forma" style="left: 1.22cm; top: 1.588cm; width: 16.968cm; height: 2.03cm; background: rgba(221, 221, 221, 0.50); border: 1px solid #666666"></div>
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">WebSockets</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 16.514cm; height: 13.018cm">
+        <ul class="n1">
+          <li style="font-style: italic"><strong class="rojo">WebSocket</strong> es un protocolo de red que proporciona un canal de comunicación full-duplex y bidireccional sobre una única conexión TCP.</li>
+          <li>Implica abrir un túnel persistente entre el cliente y el servidor. A partir de allí, tanto el cliente como el servidor pueden enviarse datos mutuamente en cualquier momento y de forma independiente, sin necesidad de establecer una nueva conexión para cada mensaje.</li>
+          <li>A diferencia de <strong>REST</strong>, el servidor puede enviar mensajes sin ser solicitado. Por tanto, es ideal para chats, notificaciones, juegos online y dashboards en tiempo real.</li>
+          <li>Como protocolo es un estándar de la <strong>IETF</strong> y de <strong>W3C</strong> en relación a su API para navegadores.</li>
+          <li><strong class="naranja">Ventajas</strong>: Comunicación instantánea, bidireccional.</li>
+          <li><strong class="naranja">Desventajas</strong>: Requiere mantener conexiones abiertas, no apto para todo.</li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d08-imagen1.png" alt="" style="left: 18.084cm; top: 1.363cm; width: 9.72cm; height: 12.915cm">
+    </section>
+
+    <!-- ================= Diapositiva 9: WebSockets (2) ================= -->
+    <section class="slide contenido" id="d9">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">WebSockets (2)</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li style="font-size: 18pt">Ejemplo de Servidor:</li>
+        </ul>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 18pt"><span class="azul-puro"><span class="tab">	</span>import</span> WebSocket, { WebSocketServer } <span class="azul-puro">from</span> <span style="color: #ff8c00">'ws'</span>;</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 18pt"><span class="azul-puro"><span class="tab">	</span>const</span> wss = <span class="azul-puro">new</span> WebSocketServer({ port: 8080 });</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 18pt"><span class="tab">	</span>wss.on(<span style="color: #ff8c00">'connection'</span>, ws =&gt; {</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 18pt; color: #ff8c00"><span class="negro"><span class="tab">	</span></span>  <span class="negro">ws.send(</span>'Conectado al servidor'<span class="negro">);</span></p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 18pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ws.on(<span style="color: #ff8c00">'message'</span>, msg =&gt;</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 18pt"><span class="tab">	</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;console.log(<span style="color: #ff8c00">'Cliente dice:'</span>, msg.toString())); });</p>
+        <ul class="n1">
+          <li style="font-size: 18pt">Cliente en navegador web:</li>
+        </ul>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 18pt; color: #ff8c00"><span class="negro" style="font-weight: normal; font-family: var(--fuente-texto)"><span class="tab">	</span></span><span class="azul-puro">const</span><span class="negro"> ws = </span><span class="azul-puro">new</span><span class="negro"> WebSocket(</span>'ws://localhost:8080'<span class="negro">);</span></p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 18pt"><span class="tab">	</span>ws.onmessage = e =&gt; console.log(e.data);</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 18pt; color: #ff8c00"><span class="negro"><span class="tab">	</span>ws.send(</span>'Hola servidor'<span class="negro">);<span class="tab">	</span></span></p>
+      </div>
+      <img class="imagen" src="img/d09-imagen1.png" alt="" style="left: 22.033cm; top: 10.446cm; width: 4.257cm; height: 4.257cm">
+    </section>
+
+    <!-- ================= Diapositiva 10: GraphQL ================= -->
+    <section class="slide contenido" id="d10">
+      <div class="forma" style="left: 1.12cm; top: 1.588cm; width: 25.858cm; height: 1.395cm; background: rgba(221, 221, 221, 0.50); border: 1px solid #666666"></div>
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">GraphQL</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li style="font-style: italic"><strong class="rojo">GraphQL</strong> es un lenguaje de consulta para APIs y un runtime del lado del servidor para ejecutar esas consultas.</li>
+          <li>Fue desarrollado internamente por Facebook en 2012 y liberado como código abierto en 2015.</li>
+          <li>Su objetivo principal es permitir a los clientes obtener exactamente los datos que necesitan en una única solicitud, resolviendo problemas comunes de las API REST.</li>
+          <li>Características fundamentales:
+            <ul class="n2">
+              <li><strong class="naranja">Orientación a los Datos, no a los Recursos:</strong> expone un único endpoint. Por ejemplo: “/graphql” donde el cliente envía consultas que describen la forma en que desea los datos.</li>
+              <li><strong class="naranja">Consultas Declarativas:</strong> El cliente indica los campos exactos que necesita. El servidor garantiza que la respuesta JSON tendrá la misma estructura que la consulta.</li>
+              <li class="naranja" style="font-weight: bold">El Esquema y Sistema de Tipos:
+                <ul class="n3" style="font-size: 15pt">
+                  <li>Todo servicio GraphQL debe definir un <strong>Esquema</strong>, que actúa como un contrato entre el cliente y el servidor.</li>
+                  <li>El <strong>Esquema</strong> define qué datos pueden ser consultados y cómo se relacionan (por ejemplo, el tipo <strong><code>Usuario</code></strong> tiene un campo <strong><code>nombre</code></strong> que es un <strong><code>String</code></strong> y un campo <strong><code>posts</code></strong> que es una lista de tipo <strong><code>Post</code></strong>).</li>
+                  <li>Este sistema de tipos hace que <strong class="naranja">GraphQL</strong> sea introspectivo (se puede consultar el esquema), lo que facilita enormemente la autogeneración de documentación y herramientas del cliente.</li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 11: Apollo Server ================= -->
+    <section class="slide contenido" id="d11">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">Apollo Server</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li><strong class="rojo"><em>Apollo Server</em></strong> es un servidor <strong class="naranja">GraphQL</strong> open-source y compatible con la especificación de <strong class="naranja">GraphQL</strong>.</li>
+          <li>Actúa como el middleware (capa intermedia) que gestiona todas las peticiones entrantes de los clientes (consultas, mutaciones y suscripciones) y las dirige a la lógica de negocio apropiada para resolverlas.</li>
+          <li>Es una solución lista para producción que se puede integrar fácilmente con los frameworks de Node.js más comunes, como Express, Koa o Hapi.</li>
+          <li><strong class="naranja">Apollo Server</strong> maneja las tres partes esenciales de cualquier <strong class="naranja">API GraphQL</strong>: el Esquema, los Resolvers y la Ejecución:</li>
+        </ul>
+        <p class="naranja" style="font-weight: bold">1. Gestión del Esquema (Schema)</p>
+        <ul class="n1">
+          <li class="sin-vineta">
+            <ul class="n2" style="font-size: 14pt">
+              <li>Apollo Server te obliga a usar el enfoque "Schema-First" (primero el esquema).</li>
+              <li>Definición de Tipos (Type): Utiliza el Lenguaje de Definición de Esquema (SDL) de GraphQL para definir la estructura de los datos que pueden ser consultados (ej. type Usuario { id: ID!, nombre: String }).</li>
+            </ul>
+          </li>
+        </ul>
+        <p class="naranja" style="font-weight: bold">2. Implementación de la Lógica de Negocio (Resolvers)</p>
+        <ul class="n1">
+          <li class="sin-vineta">
+            <ul class="n2" style="font-size: 14pt">
+              <li>Los resolvers son las funciones que Apollo Server utiliza para obtener los datos reales.</li>
+              <li>Funciones de Resolución: Un resolver es una función que se mapea a un campo específico en el esquema. Su responsabilidad es obtener el valor de ese campo a partir de una fuente de datos (una base de datos SQL, una API REST externa, un sistema de archivos, etc.).</li>
+              <li>Flexibilidad: Apollo Server facilita la conexión de estos resolvers a cualquier fuente de datos existente.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 12: Apollo Server (2) ================= -->
+    <section class="slide contenido" id="d12">
+      <h2 class="titulo">Apollo Server (2)</h2>
+      <div class="cuerpo">
+        <p class="naranja" style="font-weight: bold">3. Ejecución de la Petición:</p>
+        <ul class="n1">
+          <li class="sin-vineta">
+            <ul class="n2" style="font-size: 14pt">
+              <li>Cuando un cliente envía una solicitud (una query o una mutation), Apollo Server realiza los siguientes pasos de forma automática:</li>
+              <li>Validación: Comprueba que la sintaxis de la consulta sea correcta y que todos los campos solicitados existan en el Esquema.</li>
+              <li>Procesamiento: Utiliza el Esquema para determinar qué resolvers necesita llamar y los ejecuta en paralelo para construir la respuesta.</li>
+              <li>Formato de Respuesta: Devuelve al cliente una respuesta JSON que coincide exactamente con la forma de la consulta original.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 13: Tabla comparativa ================= -->
+    <section class="slide contenido" id="d13">
+      <h2 class="titulo">Tabla comparativa</h2>
+      <div class="marco tabla-nativa" style="left: 1.983cm; top: 1.944cm; width: 23.113cm; height: 7.619cm">
+        <table>
+          <colgroup>
+            <col style="width: 3.302cm">
+            <col style="width: 3.302cm">
+            <col style="width: 3.302cm">
+            <col style="width: 3.302cm">
+            <col style="width: 3.302cm">
+            <col style="width: 3.302cm">
+            <col style="width: 3.302cm">
+          </colgroup>
+          <thead>
+            <tr style="height: 1.27cm">
+              <th>
+                <p class="blanco" style="font-weight: bold; font-family: &#x27;Calibri&#x27;, var(--fuente-texto); font-size: 12pt; text-align: center">Tecnología</p>
+              </th>
+              <th>
+                <p class="blanco" style="font-weight: bold; font-family: &#x27;Calibri&#x27;, var(--fuente-texto); font-size: 12pt; text-align: center">Enfoque</p>
+              </th>
+              <th>
+                <p class="blanco" style="font-weight: bold; font-family: &#x27;Calibri&#x27;, var(--fuente-texto); font-size: 12pt; text-align: center">Formato</p>
+              </th>
+              <th>
+                <p class="blanco" style="font-weight: bold; font-family: &#x27;Calibri&#x27;, var(--fuente-texto); font-size: 12pt; text-align: center">Velocidad</p>
+              </th>
+              <th>
+                <p class="blanco" style="font-weight: bold; font-family: &#x27;Calibri&#x27;, var(--fuente-texto); font-size: 12pt; text-align: center">Bidireccional</p>
+              </th>
+              <th>
+                <p class="blanco" style="font-weight: bold; font-family: &#x27;Calibri&#x27;, var(--fuente-texto); font-size: 12pt; text-align: center">Tipado</p>
+              </th>
+              <th>
+                <p class="blanco" style="font-weight: bold; font-family: &#x27;Calibri&#x27;, var(--fuente-texto); font-size: 12pt; text-align: center">Uso típico</p>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="height: 1.27cm">
+              <td>
+                <p style="font-family: &#x27;Calibri&#x27;, var(--fuente-texto); font-size: 12pt; text-align: center">REST</p>
+              </td>
+              <td>
+                <p style="font-family: &#x27;Calibri&#x27;, var(--fuente-texto); font-size: 12pt; text-align: center">Recurso/URI</p>
+              </td>
+              <td>
+                <p style="font-family: &#x27;Calibri&#x27;, var(--fuente-texto); font-size: 12pt; text-align: center">JSON</p>
+              </td>
+              <td>
+                <p style="font-family: &#x27;Calibri&#x27;, var(--fuente-texto); font-size: 12pt; text-align: center">Media</p>
+              </td>
+              <td>
+                <p style="font-family: &#x27;Calibri&#x27;, var(--fuente-texto); font-size: 12pt; text-align: center">No</p>
+              </td>
+              <td>
+                <p style="font-family: &#x27;Calibri&#x27;, var(--fuente-texto); font-size: 12pt; text-align: center">Débil</p>
+              </td>
+              <td>
+                <p style="font-family: &#x27;Calibri&#x27;, var(--fuente-texto); font-size: 12pt; text-align: center">APIs web comunes</p>
+              </td>
+            </tr>
+            <tr style="height: 1.27cm">
+              <td>
+                <p style="font-family: &#x27;Calibri&#x27;, var(--fuente-texto); font-size: 12pt; text-align: center">SOAP</p>
+              </td>
+              <td>
+                <p style="font-family: &#x27;Calibri&#x27;, var(--fuente-texto); font-size: 12pt; text-align: center">Mensajes</p>
+              </td>
+              <td>
+                <p style="font-family: &#x27;Calibri&#x27;, var(--fuente-texto); font-size: 12pt; text-align: center">XML</p>
+              </td>
+              <td>
+                <p style="font-family: &#x27;Calibri&#x27;, var(--fuente-texto); font-size: 12pt; text-align: center">Baja</p>
+              </td>
+              <td>
+                <p style="font-family: &#x27;Calibri&#x27;, var(--fuente-texto); font-size: 12pt; text-align: center">No</p>
+              </td>
+              <td>
+                <p style="font-family: &#x27;Calibri&#x27;, var(--fuente-texto); font-size: 12pt; text-align: center">Fuerte</p>
+              </td>
+              <td>
+                <p style="font-family: &#x27;Calibri&#x27;, var(--fuente-texto); font-size: 12pt; text-align: center">Sistemas legados</p>
+              </td>
+            </tr>
+            <tr style="height: 1.27cm">
+              <td>
+                <p style="font-family: &#x27;Calibri&#x27;, var(--fuente-texto); font-size: 12pt; text-align: center">gRPC</p>
+              </td>
+              <td>
+                <p style="font-family: &#x27;Calibri&#x27;, var(--fuente-texto); font-size: 12pt; text-align: center">RPC</p>
+              </td>
+              <td>
+                <p style="font-family: &#x27;Calibri&#x27;, var(--fuente-texto); font-size: 12pt; text-align: center">Binario (Protobuf)</p>
+              </td>
+              <td>
+                <p style="font-family: &#x27;Calibri&#x27;, var(--fuente-texto); font-size: 12pt; text-align: center">Alta</p>
+              </td>
+              <td>
+                <p style="font-family: &#x27;Calibri&#x27;, var(--fuente-texto); font-size: 12pt; text-align: center">Sí</p>
+              </td>
+              <td>
+                <p style="font-family: &#x27;Calibri&#x27;, var(--fuente-texto); font-size: 12pt; text-align: center">Fuerte</p>
+              </td>
+              <td>
+                <p style="font-family: &#x27;Calibri&#x27;, var(--fuente-texto); font-size: 12pt; text-align: center">Microservicios</p>
+              </td>
+            </tr>
+            <tr style="height: 1.27cm">
+              <td>
+                <p style="font-family: &#x27;Calibri&#x27;, var(--fuente-texto); font-size: 12pt; text-align: center">WebSockets</p>
+              </td>
+              <td>
+                <p style="font-family: &#x27;Calibri&#x27;, var(--fuente-texto); font-size: 12pt; text-align: center">Evento</p>
+              </td>
+              <td>
+                <p style="font-family: &#x27;Calibri&#x27;, var(--fuente-texto); font-size: 12pt; text-align: center">Texto/Binario</p>
+              </td>
+              <td>
+                <p style="font-family: &#x27;Calibri&#x27;, var(--fuente-texto); font-size: 12pt; text-align: center">Muy alta</p>
+              </td>
+              <td>
+                <p style="font-family: &#x27;Calibri&#x27;, var(--fuente-texto); font-size: 12pt; text-align: center">Sí</p>
+              </td>
+              <td>
+                <p style="font-family: &#x27;Calibri&#x27;, var(--fuente-texto); font-size: 12pt; text-align: center">Opcional</p>
+              </td>
+              <td>
+                <p style="font-family: &#x27;Calibri&#x27;, var(--fuente-texto); font-size: 12pt; text-align: center">Tiempo real</p>
+              </td>
+            </tr>
+            <tr style="height: 1.27cm">
+              <td>
+                <p style="font-family: &#x27;Calibri&#x27;, var(--fuente-texto); font-size: 12pt; text-align: center">GraphQL</p>
+              </td>
+              <td>
+                <p style="font-family: &#x27;Calibri&#x27;, var(--fuente-texto); font-size: 12pt; text-align: center">Consulta declarativa</p>
+              </td>
+              <td>
+                <p style="font-family: &#x27;Calibri&#x27;, var(--fuente-texto); font-size: 12pt; text-align: center">JSON</p>
+              </td>
+              <td>
+                <p style="font-family: &#x27;Calibri&#x27;, var(--fuente-texto); font-size: 12pt; text-align: center">Media</p>
+              </td>
+              <td>
+                <p style="font-family: &#x27;Calibri&#x27;, var(--fuente-texto); font-size: 12pt; text-align: center">No</p>
+              </td>
+              <td>
+                <p style="font-family: &#x27;Calibri&#x27;, var(--fuente-texto); font-size: 12pt; text-align: center">Fuerte</p>
+              </td>
+              <td>
+                <p style="font-family: &#x27;Calibri&#x27;, var(--fuente-texto); font-size: 12pt; text-align: center">APIs flexibles</p>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

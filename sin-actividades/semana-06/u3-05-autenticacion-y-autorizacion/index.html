@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>U3-05 - Autenticacion y Autorizacion</title>
+  <link rel="stylesheet" href="../assets/css/presentacion.css">
+  <script src="../assets/js/presentacion.js" defer></script>
+</head>
+<body data-pie="2026 – Segundo Cuatrimestre" data-curso="Programación IV">
+  <main class="presentacion">
+
+    <!-- ================= Diapositiva 1: Autenticación y Autorización ================= -->
+    <section class="slide portada" id="d1">
+      <h1 class="titulo">Autenticación y Autorización</h1>
+      <div class="subtitulo">
+        <p style="font-weight: bold; font-size: 20pt"><br></p>
+        <p style="font-weight: bold; font-size: 20pt">Unidad N.º 3 – Programación del lado del servidor</p>
+        <p>Programación IV - Licenciatura en Sistemas</p>
+        <p>Facultad de Ciencias de la Administración - Universidad Nacional de Entre Ríos</p>
+        <p style="font-size: 20pt"><br></p>
+      </div>
+      <img class="imagen" src="../assets/img/logo-uner.png" alt="" style="left: 0.762cm; top: 0.641cm; width: 12.786cm; height: 4.068cm">
+      <img class="imagen logo-prog4" src="../assets/img/logo-prog4.png" alt="Programación IV" style="left: 20.62cm; top: 0.641cm; width: 6.481cm; height: 3.903cm">
+    </section>
+
+    <!-- ================= Diapositiva 2: Objetivos de la clase ================= -->
+    <section class="slide contenido" id="d2">
+      <h2 class="titulo">Objetivos de la clase</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.514cm; width: 25.016cm; height: 13.145cm">
+        <ul class="n1" style="font-weight: bold; font-size: 24pt">
+          <li>Objetivos
+            <ul class="n2" style="font-size: 20pt">
+              <li>Conocer las responsabilidades y características de la programación del lado del servidor.</li>
+              <li>Utilizar los métodos del protocolo HTTP para comunicar clientes y servidores web.</li>
+              <li>Comprendan la noción de solicitud/respuesta y cómo se gestionan las rutas.</li>
+            </ul>
+          </li>
+          <li>Temas a desarrollar:
+            <ul class="n2 naranja" style="font-size: 16pt">
+              <li style="margin-bottom: 0.3cm">Características de la programación del lado del servidor web.</li>
+              <li>Procesamiento de solicitudes HTTP.</li>
+              <li>Entrega de recursos estáticos. Construcción de APIs REST.</li>
+              <li>Buenas prácticas en el diseño de APIs REST.</li>
+              <li>Seguridad y manejo de errores.<span class="naranja-claro"> Autenticación y Autorización.</span></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 3: El problema del estado en aplicaciones web ================= -->
+    <section class="slide contenido" id="d3">
+      <h2 class="titulo">El problema del estado en aplicaciones web</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.414cm; width: 13.641cm; height: 13.145cm">
+        <ul class="n1" style="font-size: 18pt">
+          <li>La gran mayoría de las aplicaciones necesitan procesar el ingreso de datos de los usuarios, mostrar salidas, leer y escribir en una base de datos, etc.</li>
+          <li class="rojo" style="font-weight: bold; font-style: italic">Un problema que es único del mundo de la programación web es cómo puede una solicitud compartir información con otra.</li>
+          <li class="rojo" style="font-weight: bold; font-style: italic"><span class="negro" style="font-weight: normal; font-style: normal">El problema principal reside en que una </span>aplicación web consiste en una serie de solicitudes HTTP no relacionadas<span class="negro" style="font-weight: normal; font-style: normal"> a un servidor web donde </span>cada solicitud de recurso es esencialmente una solicitud de ejecutar un programa separado<span class="negro" style="font-weight: normal; font-style: normal">.</span></li>
+          <li>Por otra parte, al usuario debemos entregarle una experiencia que se extienda a través de múltiples solicitudes.</li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d03-imagen1.png" alt="" style="left: 15.411cm; top: 1.517cm; width: 12.578cm; height: 13.2cm">
+    </section>
+
+    <!-- ================= Diapositiva 4: Enviando información en HTTP ================= -->
+    <section class="slide contenido" id="d4">
+      <h2 class="titulo">Enviando información en HTTP</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.414cm; width: 24.872cm; height: 13.145cm">
+        <ul class="n1">
+          <li style="font-size: 20pt">El punto de inicio para abordar el problema es conocer las estrategias disponibles para pasar información de una página a otra:
+            <ul class="n2 naranja" style="font-weight: bold; font-size: 18pt">
+              <li>URL:
+                <ul class="n3">
+                  <li>Usando query strings.</li>
+                  <li>Ejemplos:
+                    <ul class="n4" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 18pt">
+                      <li style="margin-bottom: 0.224cm"><a href="http://localhost:3000/actors?firstName=Bingo" target="_blank" rel="noopener">http://localhost:3000/actors?firstName=Bingo</a></li>
+                      <li style="margin-bottom: 0.224cm"><a href="http://localhost:3000/actors/201" target="_blank" rel="noopener">http://localhost:3000/actors/201</a></li>
+                    </ul>
+                  </li>
+                </ul>
+              </li>
+              <li>Encabezados HTTP:
+                <ul class="n3">
+                  <li style="font-weight: bold; font-family: var(--fuente-codigo)"><span style="font-weight: normal; font-family: var(--fuente-texto)">Establecemos el valor del header </span>Content-Type<span style="font-weight: normal; font-family: var(--fuente-texto)"> en </span>application/json <span style="font-weight: normal; font-family: var(--fuente-texto)">o </span>application/x-www-formurlencoded</li>
+                  <li>Enviamos los datos en el cuerpo de un mensaje utilizando el método <strong><code>POST</code></strong></li>
+                </ul>
+              </li>
+              <li>Cookies</li>
+              <li>Sesiones</li>
+              <li>Web Storage: LocalStorage y SessionStorage</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 5: Cookies ================= -->
+    <section class="slide contenido" id="d5">
+      <img class="imagen" src="img/d05-imagen1.jpg" alt="" style="left: 23.608cm; top: 1.483cm; width: 4.282cm; height: 4.197cm">
+      <div class="forma" style="left: 1.12cm; top: 3.088cm; width: 22.836cm; height: 1.738cm; background: rgba(221, 221, 221, 0.50); border: 1px solid #666666"></div>
+      <img class="imagen" src="img/d05-imagen1.jpg" alt="" style="left: 23.608cm; top: 5.484cm; width: 4.282cm; height: 4.197cm">
+      <img class="imagen" src="img/d05-imagen1.jpg" alt="" style="left: 23.608cm; top: 9.484cm; width: 4.282cm; height: 4.197cm">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">Cookies</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.414cm; width: 21.809cm; height: 13.145cm">
+        <ul class="n1" style="font-size: 18pt">
+          <li style="margin-bottom: 0.299cm">Son una alternativa que nos permite persistir información del estado del usuario del <strong class="naranja">lado de cliente</strong>.</li>
+          <li style="font-style: italic; margin-bottom: 0.5cm">Las <strong class="rojo">cookies </strong>son<strong> pares nombre-valor</strong> almacenados dentro de uno o más archivos de texto administrados por el navegador.</li>
+          <li style="margin-bottom: 0.5cm">La información de las <strong class="naranja">cookies</strong> viaja a través de los encabezados <strong class="naranja">HTTP</strong> con cada solicitud realizada.</li>
+          <li style="margin-bottom: 0.5cm">Los sitios que usan <strong class="naranja">cookies</strong> no deben depender de su disponibilidad para características críticas o fundamentales ya que <span style="color: #ce181e">los usuarios pueden visualizar las </span><strong style="color: #ce181e">cookies</strong><span style="color: #ce181e"> o eliminarlas</span>.</li>
+          <li style="margin-bottom: 0.5cm">Podemos clasificarlas en:
+            <ul class="n2" style="margin-top: 0.5cm; font-size: 18pt">
+              <li><strong class="naranja">Cookies de sesión:</strong> no tienen fecha de expiración y por lo tanto no serán eliminadas hasta que finalice la sesión del navegador.</li>
+              <li><strong class="naranja">Persistentes:</strong> tienen una fecha de expiración.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 6: Cookies (2) ================= -->
+    <section class="slide contenido" id="d6">
+      <img class="imagen" src="img/d06-imagen1.png" alt="" style="left: 4.412cm; top: 1.423cm; width: 19.177cm; height: 13.504cm">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">Cookies (2)</h2>
+    </section>
+
+    <!-- ================= Diapositiva 7: Sesiones ================= -->
+    <section class="slide contenido" id="d7">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">Sesiones</h2>
+      <div class="forma" style="left: 1.12cm; top: 3.088cm; width: 25.525cm; height: 2.017cm; background: rgba(221, 221, 221, 0.50); border: 1px solid #666666"></div>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.414cm; width: 24.897cm; height: 13.145cm">
+        <ul class="n1" style="font-size: 18pt">
+          <li style="margin-bottom: 0.5cm">Todos los entornos de desarrollo web modernos cuentan con mecanismos que nos permiten mantener <strong class="rojo"><em>sesiones de estado</em></strong>.</li>
+          <li style="font-style: italic; margin-bottom: 0.5cm">Se trata de un mecanismo del lado del servidor que permite a las aplicaciones web almacenar y recuperar objetos de cualquier tipo para cada sesión de usuario.</li>
+          <li style="margin-bottom: 0.5cm">Una <strong class="naranja">sesión</strong> es ideal para almacenar <strong>objetos</strong> y <strong>estructuras más complejas</strong> asociadas a la sesión de usuario.</li>
+          <li style="margin-bottom: 0.5cm">Para preservar la información de las sesiones es necesario algún tipo de almacenamiento que generalmente se conoce con el nombre de<strong> </strong><strong class="rojo"><em>session store</em></strong>.</li>
+          <li style="margin-bottom: 0.5cm">En <strong class="naranja">Express</strong>, por defecto las sesiones se almacenan en memoria pero también se pueden utilizar bases de datos como <strong class="naranja">session store</strong>.</li>
+          <li style="margin-bottom: 0.5cm">Dado que el almacenamiento en el servidor es un recurso finito los objetos cargados en memoria son liberados cuando la solicitud es completada.
+            <ul class="n2" style="margin-top: 0.5cm">
+              <li style="font-size: 18pt">El ejemplo de uso típico de sesiones es la aplicación del tipo “carrito de compras”.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 8: Sesiones (2) ================= -->
+    <section class="slide contenido" id="d8">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">Sesiones (2)</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.414cm; width: 24.897cm; height: 13.145cm">
+        <ul class="n1" style="font-size: 18pt">
+          <li style="margin-bottom: 0.5cm">Lo primero que tenemos que saber respecto de las sesiones es que funcionan en el mismo contexto que cualquier solicitud web.</li>
+          <li style="margin-bottom: 0.5cm">Dado que <strong class="naranja">HTTP</strong> no tiene estado, se necesita algún tipo de sistema de identificación de usuario/sesión.</li>
+          <li style="margin-bottom: 0.5cm">Las sesiones en <strong class="naranja">Express</strong> se identifican con un <strong class="rojo"><em>ID de sesión único</em></strong> que consiste en una cadena de 36 caracteres incluyendo guiones (UUID v4).
+            <ul class="n2" style="margin-top: 0.5cm">
+              <li style="font-size: 18pt; margin-bottom: 0.5cm">Si usamos <strong class="naranja">Passport</strong> + <strong><code>express-session</code></strong> son 32 caracteres base64url.</li>
+            </ul>
+          </li>
+          <li style="margin-bottom: 0.5cm">Este <strong class="naranja">ID de sesión</strong> se transmite ida y vuelta entre el navegador y el servidor a través de una <strong class="rojo"><em>cookie de sesión</em></strong>.</li>
+          <li style="margin-bottom: 0.5cm">En caso que los usuarios desactiven la compatibilidad con cookies en su navegador otra solución debe aplicarse. En la mayoría de los casos esto implica configurar el <strong class="naranja">envío del ID de sesión</strong> <strong class="rojo">dentro de la URL</strong>.</li>
+          <li>Cada vez que se crea una sesión se genera una colección estilo diccionario que puede ser utilizado para almacenar valores.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 9: Sesiones (3) ================= -->
+    <section class="slide contenido" id="d9">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">Sesiones (3)</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.414cm; width: 24.897cm; height: 13.145cm">
+        <ul class="n1" style="font-size: 18pt">
+          <li style="margin-bottom: 0.5cm">Cuando finaliza el procesamiento de la solicitud, el estado de la sesión se guarda en algún tipo de mecanismo de almacenamiento de estado, llamado <strong class="rojo"><em>proveedor de estado de sesión</em></strong><span class="rojo">.</span></li>
+          <li style="margin-bottom: 0.5cm">Por último, cuando se recibe una nueva solicitud para una sesión ya existente, la colección de diccionario de la sesión se completa con los datos de la sesión previamente guardados del <strong class="rojo"><em>proveedor del estado de la sesión</em></strong><span class="rojo">.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 10: Sesiones (4) ================= -->
+    <section class="slide contenido" id="d10">
+      <h2 class="titulo">Sesiones (4)</h2>
+      <img class="imagen" src="img/d10-imagen1.png" alt="" style="left: 4.223cm; top: 1.465cm; width: 19.555cm; height: 13.221cm">
+    </section>
+
+    <!-- ================= Diapositiva 11: LocalStorage y SessionStorage ================= -->
+    <section class="slide contenido" id="d11">
+      <h2 class="titulo">LocalStorage y SessionStorage</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li><strong class="rojo">LocalStorage</strong> y <strong class="rojo">SessionStorage</strong> son dos APIs de almacenamiento en el navegador disponibles a partir de <strong class="naranja">HTML5</strong>, que permiten guardar datos clave-valor.</li>
+          <li class="naranja" style="font-weight: bold">Similitudes<span class="negro" style="font-weight: normal">:</span>
+            <ul class="n2">
+              <li>Almacenan datos en el navegador de forma local.</li>
+              <li>Los datos se guardan en formato de texto plano.</li>
+              <li>A diferencia de las cookies, no se envían al servidor con cada solicitud.</li>
+            </ul>
+          </li>
+          <li class="naranja" style="font-weight: bold">Duración<span class="negro" style="font-weight: normal">:</span>
+            <ul class="n2">
+              <li style="margin-bottom: 0.374cm"><strong class="naranja">LocalStorage</strong>: Los datos se almacenan indefinidamente hasta que el usuario los borre manualmente o el código de la aplicación los elimine. Ejemplo de uso: Almacenar tokens JWT en aplicaciones de una sola página (SPA).</li>
+            </ul>
+          </li>
+        </ul>
+        <p class="naranja-claro" style="font-weight: bold; font-family: var(--fuente-codigo)"><span class="negro"><span class="tab">	</span>localStorage.setItem(</span>'seleccionado'<span class="negro">, </span>'{"personaje" : "Bluey"}'<span class="negro">);</span></p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo)"><span class="azul-puro"><span class="tab">	</span>const</span> seleccionado = JSON.parse(localStorage.getItem(<span class="naranja-claro">'seleccionado'</span>));</p>
+        <ul class="n1">
+          <li class="sin-vineta">
+            <ul class="n2">
+              <li style="margin-bottom: 0.374cm"><strong class="naranja">SessionStorage</strong>: Los datos se almacenan solo durante la sesión del navegador. Se borran cuando se cierra la pestaña o ventana. Ejemplo de uso: guardar estado de formularios o vistas.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 12: Seguridad de la información ================= -->
+    <section class="slide contenido" id="d12">
+      <div class="forma" style="left: 1.12cm; top: 2.988cm; width: 25.65cm; height: 1.768cm; background: rgba(221, 221, 221, 0.50); border: 1px solid #666666"></div>
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">Seguridad de la información</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.414cm; width: 24.897cm; height: 13.145cm">
+        <ul class="n1" style="font-size: 18pt">
+          <li style="margin-bottom: 0.5cm">Existen muchas áreas de estudio diferentes relacionadas con la seguridad en redes informáticas.</li>
+          <li style="font-weight: bold; font-style: italic; margin-bottom: 0.5cm"><span style="font-weight: normal">La </span><span class="rojo">seguridad de la información</span> <span style="font-weight: normal">es la práctica integral de </span>proteger la información de usuarios no autorizados<span style="font-weight: normal">.</span></li>
+          <li style="margin-bottom: 0.5cm">La <strong>seguridad de las tecnologías de la información</strong> es sólo un aspecto de este pensamiento integral, que aborda el papel que desempeñan las computadoras y las redes.</li>
+          <li style="margin-bottom: 0.5cm">El otro es el <strong>aseguramiento de la información</strong>, que garantiza que los datos no se pierdan cuando surgen problemas.</li>
+          <li style="margin-bottom: 0.5cm">El concepto de <strong class="naranja">seguridad de la información</strong> está formado por tres elementos: <strong class="rojo"><em>confidencialidad, integridad y disponibilidad:</em></strong>
+            <ul class="n2" style="margin-top: 0.5cm; font-size: 16pt">
+              <li><span class="naranja">Confidencialidad</span> es el principio de mantener la privacidad de los datos que se almacenan, transmiten, etc. Este es el concepto en el que se piensa con más frecuencia cuando se habla de seguridad.</li>
+              <li><span class="naranja">Integridad</span> es el principio de garantizar que los datos sean exactos y correctos. Esto puede incluir la prevención del acceso y modificación no autorizados, pero también incluye la preparación y recuperación ante desastres.</li>
+              <li><span class="naranja">Disponibilidad</span> es el principio de poner la información a disposición de personas autorizadas cuando sea necesario.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 13: Autenticación ================= -->
+    <section class="slide contenido" id="d13">
+      <div class="forma" style="left: 1.12cm; top: 2.988cm; width: 25.65cm; height: 1.768cm; background: rgba(221, 221, 221, 0.50); border: 1px solid #666666"></div>
+      <h2 class="titulo">Autenticación</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li>Para lograr tanto la <strong>confidencialidad </strong>como la <strong>integridad</strong>, el usuario que accede al sistema debe ser quien dice ser.</li>
+          <li style="font-style: italic">La <strong class="rojo">autenticación</strong> se refiere al proceso de verificar la identidad de un usuario. En otras palabras, se trata de asegurarse de que el usuario que intenta acceder es quien dice ser.</li>
+          <li>Su objetivo principal es confirmar que el usuario es legítimo y tiene permiso para acceder a la aplicación.</li>
+          <li>Los <strong class="rojo"><em>factores de autenticación</em></strong> son las cosas que se pueden solicitar al usuario en un esfuerzo por validar que es quien dice ser. Las tres categorías de <strong class="naranja">factores de autenticación</strong>: <strong class="rojo"><em>conocimiento, propiedad e inherencia</em></strong>; se consideran comúnmente como <strong>“algo que sabés”, “algo que tenés” y “algo que sos”.</strong>
+            <ul class="n2">
+              <li><span class="naranja">Factores de conocimiento: </span>son las cosas que el usuario sabe. Deberían pertenecer a una sola persona, como una contraseña, un PIN, una pregunta de seguridad o un patrón. Estos factores son vulnerables a que alguien descubra la información. También se pueden compartir fácilmente.</li>
+              <li><span class="naranja">Factores de propiedad: </span>son las cosas que el usuario tiene. Un teléfono móvil, un token criptográfico o chips RFID/NFC son posesiones que podrían utilizarse para verificar que el usuario es quien dice ser.</li>
+              <li><span class="naranja">Factores de inherencia: </span>hacen referencia a algo que es parte del usuario. Esto incluye datos biométricos, como patrón facial, huellas dactilares, patrón de retina, etc.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 14: Enfoques de autenticación web ================= -->
+    <section class="slide contenido" id="d14">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">Enfoques de autenticación web</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.414cm; width: 24.897cm; height: 13.145cm">
+        <ul class="n1">
+          <li style="font-size: 18pt; margin-bottom: 0.5cm">En las aplicaciones web hay cuatro estrategias principales que se utilizan para la autenticación:
+            <ul class="n2" style="margin-top: 0.5cm; font-size: 18pt">
+              <li class="rojo">Autenticación HTTP Básica (no recomendada)</li>
+              <li class="naranja">Autenticación Basada en Formularios.</li>
+              <li class="naranja">Autenticación vía Token HTTP ⭐</li>
+              <li class="naranja">Autenticación a través de servicios de terceros.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 15: Autenticación HTTP Básica ================= -->
+    <section class="slide contenido" id="d15">
+      <div class="forma" style="left: 1.12cm; top: 2.788cm; width: 25.525cm; height: 2.017cm; background: rgba(221, 221, 221, 0.50); border: 1px solid #666666"></div>
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">Autenticación HTTP Básica</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.414cm; width: 24.897cm; height: 13.145cm">
+        <ul class="n1" style="font-size: 18pt">
+          <li><strong class="naranja">HTTP</strong> admite diferentes formas de autenticación a través del <strong class="naranja">encabezado de respuesta</strong> <strong><code>www-authenticate</code></strong>.</li>
+          <li style="font-style: italic">La <strong class="rojo">autenticación HTTP básica </strong>es un mecanismo simple para <strong>proteger carpetas y archivos </strong>en un <strong class="naranja">servidor web público</strong>. Es una forma que tiene el servidor de indicar que se requiere un nombre de usuario y una contraseña para acceder a un recurso.</li>
+          <li>Ya no se usa mucho, pero vale la pena saber cómo funciona:
+            <ul class="n2">
+              <li style="font-size: 18pt">Cuando el servidor recibe una solicitud de recurso protegido, envía la siguiente respuesta:</li>
+            </ul>
+          </li>
+        </ul>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 18pt"><span class="tab">	</span> <span class="tab">	</span>HTTP/1.1 401 Access Denied</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 18pt"><span class="tab">	</span> <span class="tab">	</span>WWW-Authenticate: Basic realm="Ingreso para administradores"</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 18pt"><span class="tab">	</span> <span class="tab">	</span>Content-Length: 0</p>
+        <ul class="n1">
+          <li class="sin-vineta">
+            <ul class="n2" style="font-size: 18pt">
+              <li>El contenido del texto entre comillas dobles para <strong><code>Basic realm</code></strong> puede tener cualquier valor. Este texto se muestra en un <strong class="rojo"><em>cuadro de diálogo de inicio de sesión </em></strong>que muestra el <strong class="naranja">navegador</strong>.</li>
+              <li>El <strong class="naranja">navegador</strong> ahora puede mostrar un cuadro de diálogo emergente de inicio de sesión y la solicitud original se reenvía con el nombre de usuario y la contraseña ingresados proporcionados a través del <strong class="naranja">encabezado HTTP</strong> <strong><code>Authorization.</code></strong></li>
+            </ul>
+          </li>
+        </ul>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 18pt"><span class="tab">	</span> <span class="tab">	</span>GET privado/recurso.html HTTP/1.1</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 18pt"><span class="tab">	</span> <span class="tab">	</span>Host: www.fcad.uner.edu.ar</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 18pt"><span class="tab">		</span>Authorization: Basic cmFuZHk6bXlwYXNzd29yZA==</p>
+        <p style="font-size: 18pt"><br></p>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 16: Autenticación HTTP Básica (2) ================= -->
+    <section class="slide contenido" id="d16">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">Autenticación HTTP Básica (2)</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.414cm; width: 24.897cm; height: 13.145cm">
+        <ul class="n1">
+          <li class="sin-vineta">
+            <ul class="n2">
+              <li style="font-size: 18pt">El encabezado <strong><code>Authorization</code></strong> acompañará todas las solicitudes posteriores.</li>
+            </ul>
+          </li>
+          <li style="font-size: 18pt">La <strong class="naranja">autenticación HTTP básica</strong> tiene una variedad de inconvenientes que limitan su uso:
+            <ul class="n2" style="font-size: 18pt">
+              <li><span class="naranja">No hay control sobre la experiencia de inicio de sesión del usuario</span>. El navegador, no el sitio web, proporciona la interfaz de inicio de sesión del usuario, como consecuencia, puede resultar confuso para los usuarios.</li>
+              <li class="naranja">No existe una alternativa fácil de cerrar la sesión<span class="negro"> de un usuario una vez que ha iniciado sesión.</span></li>
+              <li><span class="naranja">Vulnerable a ataques:</span> El nombre de usuario y contraseña se codifican en <strong class="naranja">Base64</strong> que es un estándar abierto que se decodifica fácilmente. Esto significa que la autenticación HTTP básica es muy vulnerable a ataques del tipo <strong class="rojo"><em>man-in-the-middle</em></strong>. Por este motivo, la autenticación básica no puede considerarse una forma segura de autenticación a menos que toda la comunicación esté cifrada a través de <strong>HTTPS</strong>.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 17: Autenticación Basada en Formularios ================= -->
+    <section class="slide contenido" id="d17">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">Autenticación Basada en Formularios</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.414cm; width: 24.897cm; height: 13.145cm">
+        <ul class="n1" style="font-size: 18pt">
+          <li>Cuando se necesita una <strong class="rojo"><em>comunicación segura</em></strong>, los sitios web generalmente <strong class="rojo"><em>no utilizan ninguno de los enfoques de autenticación HTTP</em></strong>. En su lugar, se utiliza alguna forma de <strong class="rojo"><em>autenticación basada en formularios</em></strong>, que le da al sitio un control total sobre la experiencia visual del formulario de inicio de sesión.</li>
+          <li>Se presenta un <strong class="naranja">formulario HTML</strong> al usuario y la información de las credenciales de inicio de sesión se envía mediante <strong class="naranja">HTTP POST</strong> normal.</li>
+          <li>La autenticación de formulario necesita alguna forma de realizar un seguimiento del estado de inicio de sesión del usuario.</li>
+          <li>Una opción implica utilizar una <strong class="rojo"><em>cookie de sesión</em></strong>, lo que indica que algún tipo de almacenamiento basado en servidor realiza un seguimiento del estado de inicio de sesión del usuario.</li>
+          <li class="rojo" style="font-weight: bold; font-style: italic"><span class="negro" style="font-weight: normal; font-style: normal">Se necesitará algún tipo de</span> lógica en el servidor <span class="negro" style="font-weight: normal; font-style: normal">para </span>administrar el estado de inicio de sesión de cada sesión de usuario<span class="negro" style="font-weight: normal; font-style: normal">.</span></li>
+          <li>Comparte la vulnerabilidad de enviar credenciales en texto plano si no hay <strong class="naranja">HTTPS</strong>, pero sí permite mayor control en la interfaz y en la gestión de sesiones.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 18: Autenticación Basada en Formularios (2) ================= -->
+    <section class="slide contenido" id="d18">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">Autenticación Basada en Formularios (2)</h2>
+      <img class="imagen" src="img/d18-imagen1.png" alt="" style="left: 6.846cm; top: 1.434cm; width: 14.308cm; height: 13.483cm">
+    </section>
+
+    <!-- ================= Diapositiva 19: Autenticación basada en Tokens HTTP ================= -->
+    <section class="slide contenido" id="d19">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">Autenticación basada en Tokens HTTP</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.414cm; width: 24.897cm; height: 13.145cm">
+        <ul class="n1" style="font-size: 18pt">
+          <li>La <strong class="rojo"><em>autenticación basada en Tokens HTTP</em></strong> (también conocida como <strong class="rojo"><em>Bearer authentication</em></strong>) es una forma de autenticación que por lo general se usa en la autenticación a través de formularios, APIs y otros servicios sin una interfaz de usuario.</li>
+          <li style="font-weight: bold"><span style="font-weight: normal">La palabra</span><em class="rojo"> "Bearer" </em><span style="font-weight: normal">puede entenderse como </span>"dar acceso al portador de este token"<span style="font-weight: normal">.</span></li>
+          <li>El <strong class="rojo"><em>token</em></strong> generalmente lo proporciona el servidor después de que un usuario se haya autenticado a través de un <strong class="naranja">formulario HTML</strong>.</li>
+          <li>El <strong class="naranja">token</strong> contiene información sobre el usuario autenticado y puede tener cualquier formato.</li>
+          <li>La <strong class="naranja">autenticación de token</strong> proporciona una forma de implementar la <strong class="rojo"><em>autenticación sin estado</em></strong>. Cumpliendo por tanto con una de las <strong class="naranja">restricciones arquitecturales de REST</strong>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 20: Autenticación basada en Tokens HTTP (2) ================= -->
+    <section class="slide contenido" id="d20">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">Autenticación basada en Tokens HTTP (2)</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.414cm; width: 24.897cm; height: 13.145cm">
+        <ul class="n1" style="font-size: 18pt">
+          <li>Una ventaja de la <strong class="naranja">autenticación sin estado</strong> es que no requiere lógica adicional en el servidor para administrar el estado de inicio de sesión del usuario.</li>
+          <li>El principal beneficio, y la razón por la que se ha convertido cada vez más en la forma más común de autenticación, es que es mucho <strong class="rojo">más escalable </strong>que el enfoque con estado.
+            <ul class="n2" style="font-size: 16pt">
+              <li>Trabajar con sesiones en múltiples servidores con balanceo de carga requiere usar un servidor de estado separado, lo que en última instancia ralentiza el rendimiento de un sitio y agrega un posible punto de falla.</li>
+              <li>La autenticación basada en tokens HTTP al no utilizar cookies <strong class="rojo">elimina toda una serie de vulnerabilidades de seguridad</strong> basadas en cookies, como los ataques XSS y CSRF.</li>
+              <li>Además, la autenticación de token funciona fuera del navegador; así,<strong class="rojo"><em> las aplicaciones móviles pueden hacer uso de la misma estrategia</em></strong>.</li>
+            </ul>
+          </li>
+          <li>También se debe enfatizar que, al igual que con <strong class="naranja">la autenticación básica</strong>, la <strong class="naranja">autenticación de token</strong> requiere comunicación a través de <strong class="naranja">HTTPS</strong>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 21: Autenticación basada en Tokens HTTP (3) ================= -->
+    <section class="slide contenido" id="d21">
+      <div class="forma" style="left: 1.12cm; top: 4.788cm; width: 25.525cm; height: 2.017cm; background: rgba(221, 221, 221, 0.50); border: 1px solid #666666"></div>
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">Autenticación basada en Tokens HTTP (3)</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.414cm; width: 24.897cm; height: 13.145cm">
+        <ul class="n1" style="font-size: 18pt">
+          <li>Si bien la autenticación de token puede utilizar cualquier tipo de token, con diferencia el formato más utilizado es <strong class="rojo"><em>JWT (JSON Web Token)</em></strong>.</li>
+          <li>Los <strong class="rojo"><em>JSON Web Token</em></strong> son un estándar abierto <strong>(IETF RFC 7519) </strong>para representar <strong class="rojo"><em>claims </em></strong>de forma segura entre dos partes.</li>
+          <li>Un <strong class="rojo"><em>claim</em></strong> es un fragmento de información sobre el usuario, como pueden ser, nombre de usuario, correo electrónico, rol, localidad a la que pertenece, etc.</li>
+          <li>Un <strong class="naranja">JWT</strong> consta de tres cadenas codificadas en <strong class="naranja">Base64</strong> separadas por puntos, que contienen:
+            <ul class="n2" style="font-size: 16pt">
+              <li>Un encabezado que contiene metadatos sobre el token.</li>
+              <li style="margin-bottom: 0.374cm">Una carga útil que contiene datos de seguridad formadas por pares <strong><code>nombre:valor.</code></strong></li>
+              <li style="margin-bottom: 0.374cm">Una firma que se utiliza para validar el token. Cuando se usa <strong><code>jsonwebtoken</code></strong> en <strong class="naranja" style="font-size: 15pt">Node.js</strong>, el algoritmo por defecto que aplica para la firma es: <strong>HS256 (HMAC con SHA-256)</strong>.
+                <ul class="n3" style="margin-top: 0.374cm">
+                  <li style="font-size: 16pt">Esto significa que el token se firma con una clave secreta compartida usando <strong>HMAC (Hash-based Message Authentication Code)</strong>.</li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+          <li>Para explorar los datos de un <strong class="naranja">JWT</strong> podemos utilizar <strong class="rojo"><em>JWT.IO</em></strong>: <a href="https://jwt.io/" target="_blank" rel="noopener">https://jwt.io/</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 22: Autenticación basada en Tokens HTTP (4) ================= -->
+    <section class="slide contenido" id="d22">
+      <h2 class="titulo">Autenticación basada en Tokens HTTP (4)</h2>
+      <img class="imagen" src="img/d22-imagen1.png" alt="" style="left: 5.307cm; top: 2.12cm; width: 17.386cm; height: 11.511cm">
+    </section>
+
+    <!-- ================= Diapositiva 23: Autenticación basada en Tokens HTTP (5) ================= -->
+    <section class="slide contenido" id="d23">
+      <h2 class="titulo">Autenticación basada en Tokens HTTP (5)</h2>
+      <img class="imagen" src="img/d23-imagen1.png" alt="" style="left: 7.585cm; top: 1.586cm; width: 12.83cm; height: 13.335cm">
+    </section>
+
+    <!-- ================= Diapositiva 24: Esquema de Refresh token ================= -->
+    <section class="slide contenido" id="d24">
+      <h2 class="titulo">Esquema de Refresh token</h2>
+      <img class="imagen" src="img/d24-imagen1.png" alt="" style="left: 1.38cm; top: 2.753cm; width: 25.159cm; height: 8.417cm">
+    </section>
+
+    <!-- ================= Diapositiva 25: Autorización ================= -->
+    <section class="slide contenido" id="d25">
+      <div class="forma" style="left: 1.27cm; top: 1.488cm; width: 25.525cm; height: 1.699cm; background: rgba(221, 221, 221, 0.50); border: 1px solid #666666"></div>
+      <h2 class="titulo">Autorización</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 16pt">
+          <li style="font-style: italic">La <strong class="rojo">autorización </strong>hace referencia al proceso de determinar qué acciones o recursos específicos tiene permitido realizar o acceder un usuario autenticado.</li>
+          <li>La <strong class="naranja">autorización</strong> establece los niveles de acceso y los permisos de un usuario dentro de la aplicación.
+            <ul class="n2">
+              <li style="font-size: 16pt">Por ejemplo, un usuario puede tener permiso para ver ciertas páginas, pero no para editarlas.</li>
+            </ul>
+          </li>
+          <li>La <strong class="naranja">autorización</strong> se basa en la identidad del usuario autenticado y sus roles o privilegios específicos en la aplicación.</li>
+          <li>Mientras la <strong class="naranja">autenticación</strong> se centra en verificar la <strong class="rojo"><em>identidad del usuario</em></strong>, la <strong class="naranja">autorización</strong> se enfoca en definir y aplicar las <strong class="rojo"><em>restricciones de acceso </em></strong>una vez que el usuario ha sido autenticado.
+            <ul class="n2">
+              <li style="font-size: 16pt">Ambos aspectos son esenciales para garantizar la <strong>seguridad y la privacidad de los datos </strong>en una aplicación web.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 26: Passport.js ================= -->
+    <section class="slide contenido" id="d26">
+      <img class="imagen" src="img/d26-imagen1.png" alt="" style="left: 20.441cm; top: 13.724cm; width: 7.552cm; height: 2.121cm">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">Passport.js</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.414cm; width: 24.897cm; height: 13.145cm">
+        <ul class="n1" style="font-size: 18pt">
+          <li><strong class="rojo"><em>Passport.js </em></strong>es un <strong class="naranja">middleware</strong> de autenticación para aplicaciones <strong class="naranja">Node.js</strong> ampliamente utilizado para gestionar la autenticación de usuarios en aplicaciones web.</li>
+          <li>Proporciona una forma flexible y extensible de implementar diferentes métodos de autenticación, como inicio de sesión con nombre de usuario y contraseña, autenticación <span class="rojo">OAuth</span>, autenticación de terceros y más.</li>
+          <li>Algunas de las características más importantes de <strong class="naranja">Passport.js</strong> son:
+            <ul class="n2">
+              <li><span class="naranja">Modularidad</span>: su arquitectura modular que permite elegir y utilizar estrategias de autenticación que se ajusten a las necesidades de nuestra aplicación.</li>
+              <li><span class="naranja">Middleware</span>: se integra sin problemas con Express.js lo que facilita la protección de rutas o endpoints con autenticación.</li>
+              <li><span class="naranja">Basado en Estrategias</span><span class="verde">: </span>permite configurar estrategias de autenticación siendo cada una de ellas módulo independiente que maneja un método de autenticación específico. Por ejemplo, se puede utilizar la estrategia <strong>passport-local</strong> para la autenticación de nombre de usuario y contraseña local o<strong> passport-google-oauth </strong>para la autenticación <strong>OAuth con Google</strong>.</li>
+              <li><span class="naranja">Gestión de Sesiones</span><span class="verde">: </span>admite la autenticación basada en sesiones. Sin embargo, también puede utilizarse en escenarios de autenticación sin sesión (basada en tokens).</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 27: Bibliografía ================= -->
+    <section class="slide contenido" id="d27">
+      <h2 class="titulo">Bibliografía</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.814cm; width: 25.199cm; height: 13.018cm">
+        <ul class="n1" style="font-size: 22pt">
+          <li><strong class="naranja">Libro:</strong> Randy Connolly, Ricardo Hoar. <strong><em>“Fundamentals of Web Development, Global Edition”</em></strong><em>. </em>3rd Edition. Ed. Pearson. 2022.</li>
+          <li><strong class="naranja">Libro:</strong> Ethan Brown. <strong><em>"Web Development with Node and Express"</em></strong>. O’Reilly Media, Inc. 2020.</li>
+          <li><strong class="naranja">Libro:</strong> Simon Holmes, Clive Harber. <strong><em>"Getting MEAN"</em></strong>. 2da Edición. Manning. 2019.</li>
+          <li style="font-weight: bold; font-style: italic"><span class="naranja" style="font-style: normal">Web:</span><span style="font-weight: normal; font-style: normal"> Arpy Vanyan. </span>“Learn using JWT with Passport authentication”<span style="font-weight: normal; font-style: normal">. Medium. </span><u style="font-weight: normal; font-style: normal"><a href="https://medium.com/front-end-weekly/learn-using-jwt-with-passport-authentication-9761539c4314" target="_blank" rel="noopener">Enlace</a></u><span style="font-weight: normal; font-style: normal">.</span></li>
+          <li style="font-weight: bold; font-style: italic"><span class="naranja" style="font-style: normal">Web:</span><span style="font-weight: normal; font-style: normal"> Jodiss Tribhu. </span>“Build a Login System in Node.js with Express,Passport.js and MySQL”<span style="font-weight: normal; font-style: normal">. Medium. </span><u style="font-weight: normal; font-style: normal"><a href="https://jodiss-tri.medium.com/build-a-login-system-in-node-js-using-passport-js-and-mysql-52667cf3cc40" target="_blank" rel="noopener">Enlace</a></u><span style="font-weight: normal; font-style: normal">.</span></li>
+          <li><strong class="naranja">Web:</strong> Jared Hanson. <strong><em>“passport-local”</em></strong>. Passport. <u><a href="https://www.passportjs.org/packages/passport-local/" target="_blank" rel="noopener">Enlace</a></u>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 28: Bibliografía ================= -->
+    <section class="slide contenido" id="d28">
+      <h2 class="titulo">Bibliografía</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 22pt">
+          <li><strong class="naranja">Web:</strong> Collins Mbathi. <strong><em>“Reactjs Protected Route”</em></strong>. Dev.to. <u><a href="https://dev.to/collins87mbathi/reactjs-protected-route-m3j" target="_blank" rel="noopener">Enlace</a></u>.</li>
+          <li style="font-weight: bold; font-style: italic"><span class="naranja" style="font-style: normal">Web: </span><span style="font-weight: normal; font-style: normal">Mary Gathoni. </span>“How to Create a Protected Route in React”<span style="font-weight: normal; font-style: normal">. Make use of. </span><u style="font-weight: normal; font-style: normal"><a href="https://www.makeuseof.com/create-protected-route-in-react/" target="_blank" rel="noopener">Enlace</a></u><span style="font-weight: normal; font-style: normal">.</span></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

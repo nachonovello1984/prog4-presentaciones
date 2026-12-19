@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>U1-04 - Git</title>
+  <link rel="stylesheet" href="../assets/css/presentacion.css">
+  <script src="../assets/js/presentacion.js" defer></script>
+</head>
+<body data-pie="2026 – Primer Cuatrimestre" data-curso="Programación IV">
+  <main class="presentacion">
+
+    <!-- ================= Diapositiva 1: Control de versiones con Git ================= -->
+    <section class="slide portada" id="d1">
+      <h1 class="titulo">Control de versiones con Git</h1>
+      <div class="subtitulo">
+        <p><br></p>
+        <p style="font-weight: bold; font-size: 20pt">Unidad N.º 1 – Fundamentos de la Web</p>
+        <p>Programación IV - Licenciatura en Sistemas</p>
+        <p>Facultad de Ciencias de la Administración - Universidad Nacional de Entre Ríos</p>
+        <p><br></p>
+      </div>
+      <img class="imagen" src="../assets/img/logo-uner.png" alt="" style="left: 0.762cm; top: 0.641cm; width: 12.786cm; height: 4.068cm">
+      <img class="imagen logo-prog4" src="../assets/img/logo-prog4.png" alt="Programación IV" style="left: 20.62cm; top: 0.641cm; width: 6.481cm; height: 3.903cm">
+    </section>
+
+    <!-- ================= Diapositiva 2: Objetivos de la clase ================= -->
+    <section class="slide contenido" id="d2">
+      <h2 class="titulo">Objetivos de la clase</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.514cm; width: 25.016cm; height: 13.145cm">
+        <ul class="n1" style="font-weight: bold; font-size: 24pt">
+          <li>Objetivos
+            <ul class="n2" style="font-size: 20pt">
+              <li>Comprender el modelo de funcionamiento de la Web.</li>
+              <li>Identificar los componentes involucrados y sus responsabilidades.</li>
+              <li>Estructurar y estilizar documentos.</li>
+            </ul>
+          </li>
+          <li>Temas a desarrollar:
+            <ul class="n2" style="font-size: 16pt">
+              <li class="naranja">Internet y World Wide Web.</li>
+              <li class="naranja">Modelo Cliente/Servidor en la Web.</li>
+              <li class="naranja">Componentes de la Web. Protocolo HTTP.</li>
+              <li class="naranja">Patrón de comunicación, concepto de mensajes, métodos.</li>
+              <li>Estructuración de documentos HTML. Elementos básicos y semánticos.</li>
+              <li>Estilos con CSS. Disposición de elementos. Frameworks CSS.</li>
+              <li>Técnicas de Diseño Responsivo.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 3: Gestión de código fuente ================= -->
+    <section class="slide contenido" id="d3">
+      <h2 class="titulo">Gestión de código fuente</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 11.718cm; height: 13.018cm">
+        <ul class="n1" style="font-size: 20pt">
+          <li>Cuando iniciamos un proyecto de desarrollo un problema que viene aparejado con el crecimiento en complejidad y cantidad de archivos del mismo y con la cantidad de personas que contribuyen en él es la gestión de código fuente.</li>
+          <li>Si bien hay alternativas “artesanales” que pueden ayudar. Son soluciones son provisorias.</li>
+          <li>Este problema ha tenido alternativas de solución desde hace mucho tiempo con los llamados <span class="naranja">Sistemas de Control de Versiones</span> o <span class="naranja">VCS</span>.</li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d03-imagen1.png" alt="" style="left: 13.886cm; top: 1.559cm; width: 13.915cm; height: 13.062cm">
+    </section>
+
+    <!-- ================= Diapositiva 4: Sistema de Control de versiones ================= -->
+    <section class="slide contenido" id="d4">
+      <div class="forma" style="left: 1.2cm; top: 1.614cm; width: 25.735cm; height: 2.244cm; background: #dddddd; border: 1px solid #666666"></div>
+      <h2 class="titulo">Sistema de Control de versiones</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 16pt">
+          <li>Un <strong class="naranja">Sistema de Control de Versiones</strong> o <strong class="naranja">VCS</strong> un sistema que registra los cambios de un archivo o un conjunto de archivos a lo largo del tiempo para poder recuperar versiones específicas más adelante.
+            <ul class="n2">
+              <li class="naranja" style="font-size: 16pt"><span class="negro">Se los conoce también como </span>Software Configuration Management<span class="negro"> o </span>Sistema SCM<span class="negro">.</span></li>
+            </ul>
+          </li>
+          <li>Prácticamente todos los equipos de desarrollo de software y diseño usan Sistemas de Control de Versiones. Incluso programadores para proyectos unipersonales.</li>
+          <li>Existen muchas herramientas del estilo que siguen diferentes arquitecturas y flujos de trabajo. Por ejemplo: <span class="naranja">RCS</span>, <span class="naranja">SVN Subversion</span>, <span class="naranja">Mercurial</span>, <span class="naranja">Git</span>, entre otros.</li>
+          <li class="naranja"><span class="negro">Un </span>Sistema de Control de versiones<span class="negro"> permite:</span>
+            <ul class="n2" style="font-size: 16pt">
+              <li><strong>Revertir</strong>: regresa los archivos o el proyecto entero a un estado anterior seguro.</li>
+              <li><strong>Comparar</strong>: analizar los cambios exactos realizados a lo largo del tiempo.</li>
+              <li><strong>Auditar</strong>: identificar quien introdujo una modificación y cuando.</li>
+              <li><strong>Recuperar</strong>: restaurar trabajo perdido o dañado con un mínimo de recursos.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 5: Evolución: Sistemas Locales y Centralizados ================= -->
+    <section class="slide contenido" id="d5">
+      <h2 class="titulo">Evolución: Sistemas Locales y Centralizados</h2>
+      <img class="imagen" src="img/d05-imagen1.png" alt="" style="left: 1.608cm; top: 2.813cm; width: 24.785cm; height: 11.195cm">
+    </section>
+
+    <!-- ================= Diapositiva 6: El estándar actual: Sistemas Distribuidos (DVCS) ================= -->
+    <section class="slide contenido" id="d6">
+      <h2 class="titulo">El estándar actual: Sistemas Distribuidos (DVCS)</h2>
+      <img class="imagen" src="img/d06-imagen1.png" alt="" style="left: 0.877cm; top: 2.704cm; width: 26.247cm; height: 10.689cm">
+    </section>
+
+    <!-- ================= Diapositiva 7: Git ================= -->
+    <section class="slide contenido" id="d7">
+      <div class="forma" style="left: 1.231cm; top: 1.442cm; width: 25.797cm; height: 1.719cm; background: #dddddd; border: 1px solid #666666"></div>
+      <h2 class="titulo">Git</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li><strong class="naranja">Git</strong> es un sistema de control de versiones distribuido que permite registrar, gestionar y coordinar cambios en archivos a lo largo del tiempo, facilitando el trabajo colaborativo en proyectos de software.</li>
+          <li><strong class="naranja">Git</strong> es un programa, similar a un servidor web, que se ejecuta en una computadora o, de forma opcional, puede instalarse en un servidor remoto.</li>
+          <li>Servicios populares como <strong class="naranja">GitHub, GitLab</strong> y <strong class="naranja">Bitbucket</strong> ofrecen repositorios remotos web fáciles de usar.</li>
+          <li>No hay que confundir esos servicios con <strong class="naranja">Git</strong>, que es un programa residente de software que se puede descargar, instalar y ejecutar de forma gratuita.
+            <p><br></p>
+          </li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d07-imagen1.png" alt="" style="left: 18.54cm; top: 9.721cm; width: 7.888cm; height: 3.159cm">
+      <img class="imagen" src="img/d07-imagen2.png" alt="" style="left: 3.01cm; top: 9.144cm; width: 10.59cm; height: 4.422cm">
+      <img class="imagen" src="img/d07-imagen3.png" alt="" style="left: 18.919cm; top: 7.572cm; width: 7.129cm; height: 2.222cm">
+      <img class="imagen" src="img/d07-imagen4.png" alt="" style="left: 18.614cm; top: 12.776cm; width: 7.74cm; height: 1.737cm">
+    </section>
+
+    <!-- ================= Diapositiva 8: Instantáneas vs. Diferencias ================= -->
+    <section class="slide contenido" id="d8">
+      <h2 class="titulo">Instantáneas vs. Diferencias</h2>
+      <img class="imagen" src="img/d08-imagen1.png" alt="" style="left: 0.947cm; top: 1.53cm; width: 26.096cm; height: 13.188cm">
+    </section>
+
+    <!-- ================= Diapositiva 9: Instalación y configuración inicial ================= -->
+    <section class="slide contenido" id="d9">
+      <h2 class="titulo">Instalación y configuración inicial</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 18pt">
+          <li>Desde <strong><a href="https://git-scm.com/" target="_blank" rel="noopener">https://git-scm.com/</a></strong> descargar la versión del sistema operativo que tengamos.</li>
+          <li>Verificar el número de versión de <strong class="naranja">Git</strong> que hemos instalado: <strong><code>git –version</code></strong></li>
+          <li>Establecemos el nombre de usuario y dirección de correo electrónico. Para ello, debemos ejecutar los siguientes comandos para guardar el usuario globalmente:
+            <ul class="n2" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 18pt">
+              <li style="margin-bottom: 0.374cm">git config --global user.name [ nombre ]</li>
+              <li style="margin-bottom: 0.374cm">git config --global user.email [ correo electrónico ]</li>
+            </ul>
+          </li>
+          <li>Esta información se usará posteriormente cuando subamos cambios al repositorio.</li>
+          <li>Ver datos de configuración:
+            <ul class="n2">
+              <li style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 18pt; margin-bottom: 0.374cm">git config --list</li>
+            </ul>
+          </li>
+          <li>Esto se hace una sola vez por usuario, no por proyecto.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 10: Flujo de trabajo con Git ================= -->
+    <section class="slide contenido" id="d10">
+      <h2 class="titulo">Flujo de trabajo con Git</h2>
+      <img class="imagen" src="img/d10-imagen1.png" alt="" style="left: 3.227cm; top: 1.399cm; width: 21.547cm; height: 13.579cm">
+    </section>
+
+    <!-- ================= Diapositiva 11: Flujo de trabajo con Git (1) ================= -->
+    <section class="slide contenido" id="d11">
+      <h2 class="titulo">Flujo de trabajo con Git (1)</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li class="gris" style="font-weight: bold; font-size: 21pt">Crear un repositorio:
+            <ul class="n2" style="font-weight: bold; font-size: 20pt">
+              <li>Alternativa 1 (en figura 9):
+                <ul class="n3">
+                  <li>Ingresar en la web de GitHub / GitLab.</li>
+                  <li>Crear el repositorio especificando nombre, descripción, licencia y README.md.</li>
+                  <li>En nuestra PC, ejecutar el comando <strong><code>git clone &lt;url&gt;</code></strong> para copiar al repositorio remoto.</li>
+                </ul>
+              </li>
+              <li>Alternativa 2 (en figura 1):
+                <ul class="n3">
+                  <li>Usar la consola para navegar a la carpeta en la que desea trabajar y escribir: <strong><code>`git init`</code></strong>.</li>
+                  <li>Esto creará un repositorio local y también una carpeta llamada <strong><code>`.git`</code></strong> dentro de la carpeta de código. Es recomendable no modificar esta carpeta ni su contenido, ya que <strong class="naranja">Git</strong> la utiliza para almacenar datos (1 en Figura).</li>
+                  <li>Una vez creado el repositorio, normalmente utilizaremos los comandos <strong><code>`add`</code></strong>, <strong><code>`commit`</code></strong> y <strong><code>`push`</code></strong> como acciones principales con <strong class="naranja">Git</strong>.</li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 12: Flujo de trabajo con Git (2) ================= -->
+    <section class="slide contenido" id="d12">
+      <h2 class="titulo">Flujo de trabajo con Git (2)</h2>
+      <div class="cuerpo">
+        <ul class="n1 gris" style="font-weight: bold; font-size: 18pt">
+          <li>Agregar archivos (2):
+            <ul class="n2" style="font-size: 16pt">
+              <li>Cada vez que creamos un archivo en su directorio de trabajo, también debemos agregarlo a <span class="naranja">Git</span> usando el comando <strong><code>`git add`</code></strong> de la siguiente manera: <strong><code>`git add &lt;nombre_archivo&gt;`</code></strong></li>
+              <li>Para agregar todos los cambios: <strong><code>`git add .`</code></strong></li>
+              <li>Cabe mencionar que el comando <strong><code>`git add`</code></strong> no modifica el repositorio. Lo único que hace es indicarle a <span class="naranja">Git</span> que añada estos archivos al siguiente <strong><code>commit.</code></strong> Es decir, los añade a un área de preparación para los archivos modificados listos para ser confirmados.</li>
+            </ul>
+          </li>
+          <li>Confirmación de archivos (3):
+            <ul class="n2" style="font-size: 16pt">
+              <li>Para actualizar el repositorio local y reflejar todos los cambios realizados en un archivo (o archivos), es necesario confirmarlos mediante el comando <strong><code>`commit`</code></strong>.</li>
+              <li>La opción <strong><code>`-m`</code></strong> y el mensaje que se utilizan con el comando permiten adjuntar un mensaje a la confirmación.</li>
+              <li style="font-weight: bold; font-family: var(--fuente-codigo)"><span style="font-weight: normal; font-family: var(--fuente-texto)">Para hacer commit de los cambios usamos: </span>`git commit &lt;nombre de archivo&gt; -m "&lt;mensaje&gt;"`</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 13: Flujo de trabajo con Git (3) ================= -->
+    <section class="slide contenido" id="d13">
+      <h2 class="titulo">Flujo de trabajo con Git (3)</h2>
+      <div class="cuerpo">
+        <ul class="n1 gris" style="font-weight: bold">
+          <li>Envío de archivos a un repositorio remoto (4):
+            <ul class="n2">
+              <li>Para colaborar con otros desarrolladores en un mismo proyecto, los archivos deben estar almacenados en un repositorio remoto, que es un repositorio <span class="naranja">Git</span> alojado en Internet (<span class="naranja">GitHub</span> o <span class="naranja">GitLab</span>) o en una red accesible para los demás desarrolladores. Debemos indicarle a Git una sola vez que agregue un repositorio remoto usando el comando: <strong><code>`git remote add origin &lt;url&gt;`</code></strong></li>
+              <li>La palabra "<strong><code>origin</code></strong>" se convierte en un nombre corto que podemos usar para referirnos al repositorio remoto en los comandos posteriores. Si ya ejecutamos el comando <strong><code>`clone`</code></strong>, este nombre corto de origen ya estará definido y asociado con la URL utilizada en la clonación.</li>
+              <li>Una vez agregado el repositorio remoto, podemos enviar la rama principal al repositorio remoto con el comando: <strong><code>`git push origin &lt;main | </code></strong><strong style="color: #999999"><code>master</code></strong><strong><code>&gt;`</code></strong></li>
+              <li>Sin embargo, si otras personas también han enviado contenido revisado al servidor, <span class="naranja">Git </span>rechazará tu envío. Tendrás que obtener su trabajo, fusionarlo con el tuyo y luego realizar el envío. Aquí es donde <span class="naranja">Git</span> muestra su verdadero poder.</li>
+            </ul>
+          </li>
+          <li>Comandos de información (5):
+            <ul class="n2">
+              <li><strong><code>git status:</code></strong> para ver el estado actual de tus archivos.</li>
+              <li><strong><code>git log &lt;nombre de archivo&gt;:</code></strong> para ver el registro de los cambios realizados mediante confirmaciones sucesivas de un archivo.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 14: Flujo de trabajo con Git (4) ================= -->
+    <section class="slide contenido" id="d14">
+      <h2 class="titulo">Flujo de trabajo con Git (4)</h2>
+      <div class="cuerpo">
+        <ul class="n1 gris" style="font-weight: bold">
+          <li>Ramas (6):
+            <ul class="n2">
+              <li>Una de las características más importantes de <span class="naranja">Git</span> es su capacidad para mantener múltiples versiones de tus archivos. Una rama de <span class="naranja">Git</span>  permite modificar el contenido de forma independiente de la rama principal predeterminada.</li>
+              <li>Se crea una rama con el comando: <strong><code>`git branch &lt;nombre de rama&gt;`</code></strong> esto solo crea una nueva rama. Para usarla en adiciones y confirmaciones posteriores, se deberá usar el comando <strong><code>`checkout`</code></strong>.</li>
+            </ul>
+          </li>
+          <li>Extracción de archivos (7):
+            <ul class="n2">
+              <li>El comando <strong><code>`checkout`</code></strong> ofrece gran potencia y flexibilidad. Se puede usar para cambiar a una rama diferente. <strong><code>`git checkout &lt;nombre de rama&gt;`.</code></strong></li>
+              <li>También se puede usar para descargar archivos de un repositorio local a tu carpeta local. El comando <strong><code>`git checkout`</code></strong> toma la versión más reciente del archivo y sobrescribe tu archivo local, si existe.</li>
+              <li><span class="naranja">Git</span> también proporciona los comandos <strong><code>`revert` </code></strong>y <strong><code>`reset` </code></strong>para deshacer cambios.</li>
+            </ul>
+          </li>
+          <li>Fusionar (8):
+            <ul class="n2">
+              <li>Una vez que una rama esté completa y quieras fusionar los cambios de una rama con su rama padre, cambia a la rama padre y ejecuta el comando<strong><code> `merge`</code></strong>.</li>
+              <li style="font-weight: bold; font-family: var(--fuente-codigo)">`git checkout master`</li>
+              <li style="font-weight: bold; font-family: var(--fuente-codigo)">`git merge &lt;nombre de rama&gt;`</li>
+              <li>Este proceso no siempre se realiza sin problemas; cuando varias personas fusionan en la misma rama padre, <span class="naranja">Git</span> podría no ser capaz de fusionar los cambios automáticamente.</li>
+              <li>En tal caso, es posible que tengamos que usar el comando <strong><code>`diff`</code></strong> para fusionar manualmente los cambios, ya que <span class="naranja">Git</span> no puede hacerlo.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 15: Bibliografía ================= -->
+    <section class="slide contenido" id="d15">
+      <h2 class="titulo">Bibliografía</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 22pt">
+          <li><strong class="naranja">Libro: </strong>Scot Chacon y Ben Straub. <strong>Pro Git</strong>. 2nd Ed. 2014.
+            <ul class="n2">
+              <li style="font-size: 22pt; margin-bottom: 0.374cm">Capítulos: 1, 2, 3</li>
+            </ul>
+          </li>
+          <li><strong class="naranja">Web:</strong> Git Project
+            <ul class="n2">
+              <li style="font-size: 22pt"><a href="https://git-scm.com/" target="_blank" rel="noopener">https://git-scm.com/</a></li>
+            </ul>
+          </li>
+          <li><strong class="naranja">Web: </strong>Overflow Blog
+            <ul class="n2">
+              <li style="font-size: 22pt"><a href="https://stackoverflow.blog/2023/01/09/beyond-git-the-other-version-control-systems-developers-use/" target="_blank" rel="noopener">https://stackoverflow.blog/2023/01/09/beyond-git-the-other-version-control-systems-developers-use/</a></li>
+            </ul>
+          </li>
+          <li><strong class="naranja">Libro:</strong> Randy Connolly, Ricardo Hoar. <em>Fundamentals of Web Development. </em>3rd Ed. Pearson. 2022.
+            <ul class="n2">
+              <li style="font-size: 22pt">Capítulo 5.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

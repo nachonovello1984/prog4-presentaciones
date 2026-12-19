@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>U3-01 - Server side (con actividades)</title>
+  <link rel="stylesheet" href="../assets/css/presentacion.css">
+  <link rel="stylesheet" href="../assets/css/actividades.css">
+  <script src="../assets/js/actividades.js" defer></script>
+  <script src="../assets/js/presentacion.js" defer></script>
+</head>
+<body data-pie="2026 – Segundo Cuatrimestre" data-curso="Programación IV">
+  <main class="presentacion">
+
+    <!-- ================= Diapositiva 1: Introducción a programación del lado del servidor ================= -->
+    <section class="slide portada" id="d1">
+      <h1 class="titulo"><span>Introducción a <br>programación del lado del servidor</span></h1>
+      <div class="subtitulo">
+        <p style="font-weight: bold; font-size: 20pt"><br></p>
+        <p style="font-weight: bold; font-size: 20pt">Unidad N.º 3 – Programación del lado del servidor</p>
+        <p>Programación IV - Licenciatura en Sistemas</p>
+        <p>Facultad de Ciencias de la Administración - Universidad Nacional de Entre Ríos</p>
+        <p style="font-size: 20pt"><br></p>
+      </div>
+      <img class="imagen" src="../assets/img/logo-uner.png" alt="" style="left: 0.762cm; top: 0.641cm; width: 12.786cm; height: 4.068cm">
+      <img class="imagen logo-prog4" src="../assets/img/logo-prog4.png" alt="Programación IV" style="left: 20.62cm; top: 0.641cm; width: 6.481cm; height: 3.903cm">
+    </section>
+
+    <!-- ================= Diapositiva 2: Objetivos de la clase ================= -->
+    <section class="slide contenido" id="d2">
+      <h2 class="titulo">Objetivos de la clase</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.514cm; width: 25.016cm; height: 13.145cm">
+        <ul class="n1" style="font-weight: bold; font-size: 24pt">
+          <li>Objetivos
+            <ul class="n2" style="font-size: 20pt">
+              <li>Conocer las responsabilidades y características de la programación del lado del servidor.</li>
+              <li>Utilizar los métodos del protocolo HTTP para comunicar clientes y servidores web.</li>
+              <li>Comprendan la noción de solicitud/respuesta y cómo se gestionan las rutas.</li>
+            </ul>
+          </li>
+          <li>Temas a desarrollar:
+            <ul class="n2" style="font-size: 16pt">
+              <li class="naranja">Características de la programación del lado del servidor web.</li>
+              <li>Procesamiento de solicitudes HTTP.</li>
+              <li>Entrega de recursos estáticos. Construcción de APIs REST.</li>
+              <li>Buenas prácticas en el diseño de APIs</li>
+              <li>REST. Seguridad y manejo de errores. Autenticación y Autorización</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 3: Desarrollo del lado del servidor ================= -->
+    <section class="slide contenido" id="d3">
+      <h2 class="titulo">Desarrollo del lado del servidor</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.145cm">
+        <ul class="n1" style="font-size: 22pt">
+          <li>Un servidor web debe alojar archivos y exponerlos para que los clientes los accedan.</li>
+          <li>El desarrollo del lado del servidor implica el uso de lenguajes de programación tales como <span style="color: #74489d">PHP</span>, <span style="color: #ed1c24">Java</span>, <span class="azul">ASP.NET </span>ó <span class="naranja">JavaScript</span>, para crear scripts o programas que generen contenido dinámicamente.</li>
+          <li>Cuando programamos del lado del servidor creamos software tal y como lo haríamos en una aplicación de consola o de escritorio pero nuestros programas:
+            <ul class="n2" style="font-size: 22pt">
+              <li>Corren en un <span class="naranja">servidor web</span>.</li>
+              <li>Usan <span class="naranja">solicitudes y respuestas HTTP</span> para la mayoría de las interacciones con los clientes.</li>
+            </ul>
+          </li>
+          <li>La distinción es importante ya que invalida principios tales como almacenamiento de información y manejo de memoria.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 4: ¿La programación del lado del servidor y del lado del cliente es lo mismo? ================= -->
+    <section class="slide contenido" id="d4">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm; font-size: 20pt">¿La programación del lado del servidor y del lado del cliente es lo mismo?</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li>Tienen diferentes propósitos y preocupaciones.  Por lo general, no usan los mismos lenguajes de programación (excepto <span class="naranja">JavaScript</span>).</li>
+          <li>Se ejecutan dentro de diferentes entornos de sistemas operativos.</li>
+          <li>El código que se ejecuta en el navegador se ocupa principalmente de mejorar la <strong class="rojo"><em>apariencia</em></strong> y el <strong class="rojo"><em>comportamiento</em></strong> de una página web representada.
+            <ul class="n2">
+              <li>Esto incluye seleccionar y diseñar componentes de la <strong class="rojo"><em>interfaz de usuario</em></strong>, crear diseños, navegación, validación de formularios, etc.</li>
+            </ul>
+          </li>
+          <li class="rojo" style="font-weight: bold; font-style: italic"><span class="negro" style="font-weight: normal; font-style: normal">Por el contrario, la </span>programación de sitios web del lado del servidor<span class="negro" style="font-weight: normal; font-style: normal"> implica principalmente elegir qué</span> contenido se devuelve al navegador en respuesta a las solicitudes<span class="negro" style="font-weight: normal; font-style: normal">.</span>
+            <ul class="n2">
+              <li>El código del lado del servidor maneja tareas como validar los datos y solicitudes enviados, usar bases de datos para almacenar y recuperar datos y enviar los datos correctos al cliente según sea necesario.</li>
+            </ul>
+          </li>
+          <li>El código del lado del cliente se escribe utilizando <span class="naranja">HTML, CSS</span> y <span class="naranja">JavaScript</span>: se ejecuta dentro de un navegador web y tiene poco o ningún acceso al sistema operativo subyacente.</li>
+          <li>El código del lado del servidor tiene acceso completo al sistema operativo del servidor y el desarrollador puede elegir qué lenguaje de programación (y versión específica) desea utilizar.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 5: Diferencias scripts Cliente – Servidor ================= -->
+    <section class="slide contenido" id="d5">
+      <h2 class="titulo">Diferencias scripts Cliente – Servidor</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.335cm">
+        <ul class="n1" style="font-size: 18pt">
+          <li>Entender donde residen los scripts y a qué pueden acceder es esencial para escribir aplicaciones web de calidad.</li>
+          <li>Del lado del <strong class="naranja">cliente</strong>:
+            <ul class="n2" style="font-size: 18pt">
+              <li>Los scripts <span class="naranja">JavaScript</span> son descargados por el navegador donde son ejecutados.</li>
+              <li>El usuario puede ver el código fuente.</li>
+              <li>No hay garantías que la ejecución se lleve a cabo.</li>
+              <li>No pueden acceder a datos del servidor si no es vía <strong><code>fetch</code></strong> o similar.</li>
+            </ul>
+          </li>
+          <li>Del lado del <strong class="naranja">Servidor</strong>:
+            <ul class="n2" style="font-size: 18pt">
+              <li>El código fuente permanece oculto al cliente mientras el servidor los procesa.</li>
+              <li>El cliente no puede observar el código, solo puede ver los resultados de la ejecución del script. Por ejemplo: código <strong class="naranja">HTML</strong> o datos en formato <strong class="naranja">JSON</strong>.</li>
+              <li>No es posible acceder al código <strong class="naranja">HTML</strong> o modificar el árbol <strong class="naranja">DOM</strong>.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 6: Diferencias scripts Cliente – Servidor (2) ================= -->
+    <section class="slide contenido" id="d6">
+      <h2 class="titulo">Diferencias scripts Cliente – Servidor (2)</h2>
+      <img class="imagen" src="img/d06-imagen1.jpg" alt="" style="left: 7.344cm; top: 2.656cm; width: 13.312cm; height: 10.439cm">
+    </section>
+
+    <!-- ================= Actividad 1: Programación del lado del servidor ================= -->
+    <section class="slide contenido actividad" id="actividad-1">
+      <h2 class="titulo">Actividad 1 · Programación del lado del servidor</h2>
+      <div class="cuestionario">
+        <p class="consigna">Respondé las 4 preguntas: al elegir una opción vas a ver si es correcta y por qué.</p>
+        <ol class="preguntas">
+          <li class="pregunta" data-correcta="2">
+            <p class="enunciado">¿Cuál de estos lenguajes se usa típicamente para programar del lado del servidor?</p>
+            <ol class="opciones">
+              <li><button type="button">CSS</button></li>
+              <li><button type="button">PHP</button></li>
+              <li><button type="button">HTML</button></li>
+            </ol>
+            <p class="explicacion">PHP, Java, ASP.NET o JavaScript (con Node) se usan del lado del servidor; HTML y CSS describen contenido y presentación.</p>
+          </li>
+          <li class="pregunta" data-correcta="1">
+            <p class="enunciado">¿En qué se enfoca principalmente el código que se ejecuta en el navegador?</p>
+            <ol class="opciones">
+              <li><button type="button">En la apariencia y el comportamiento de la página</button></li>
+              <li><button type="button">En almacenar datos en la base de datos</button></li>
+              <li><button type="button">En administrar el sistema operativo del servidor</button></li>
+            </ol>
+            <p class="explicacion">El código del cliente mejora la apariencia y el comportamiento: interfaz, diseño, navegación y validación de formularios.</p>
+          </li>
+          <li class="pregunta" data-correcta="3">
+            <p class="enunciado">¿Qué puede ver el usuario de un script que se ejecuta en el servidor?</p>
+            <ol class="opciones">
+              <li><button type="button">Todo el código fuente</button></li>
+              <li><button type="button">Solo los comentarios</button></li>
+              <li><button type="button">Solo los resultados, por ejemplo HTML o JSON</button></li>
+            </ol>
+            <p class="explicacion">El código del servidor queda oculto: el cliente solo recibe los resultados que el servidor le devuelve.</p>
+          </li>
+          <li class="pregunta" data-correcta="2">
+            <p class="enunciado">¿Cómo puede un script del cliente acceder a datos del servidor?</p>
+            <ol class="opciones">
+              <li><button type="button">Leyendo directamente la base de datos</button></li>
+              <li><button type="button">Mediante una solicitud, por ejemplo con fetch</button></li>
+              <li><button type="button">No hay ninguna forma</button></li>
+            </ol>
+            <p class="explicacion">Desde el navegador no se accede al servidor directamente: hay que hacer una solicitud HTTP (fetch o similar).</p>
+          </li>
+        </ol>
+        <p class="resultado"></p>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 7: Recursos de los scripts del lado del Servidor ================= -->
+    <section class="slide contenido" id="d7">
+      <h2 class="titulo">Recursos de los scripts del lado del Servidor</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.145cm">
+        <ul class="n1" style="font-size: 16pt">
+          <li>Un script del lado del servidor puede acceder a cualquier recurso del servidor o al que este tenga acceso. Por ejemplo:</li>
+          <li><strong class="naranja">Almacenamiento de información:</strong> generalmente disponible a través de la conexión a un Sistema de Gestión de Base de Datos.
+            <ul class="n2" style="font-size: 16pt">
+              <li>Un DBMS es un sistema de software destinado a almacenar, recuperar y organizar grandes cantidades de datos.</li>
+              <li>Otra forma de almacenar información es utilizar el sistema de archivos del servidor.</li>
+            </ul>
+          </li>
+          <li><strong class="naranja">Web Services:</strong> comúnmente ofrecidos por proveedores externos, usan el protocolo <strong class="verde">HTTP</strong> para devolver datos en <strong class="naranja">XML</strong>, <strong class="naranja">JSON</strong> u otros formatos.
+            <ul class="n2">
+              <li style="font-size: 16pt">Extienden las funcionalidades de un sitio web. Un ejemplo son los servicios de geolocalización que devuelven los nombres de ciudad o país a partir de coordenadas geográficas.</li>
+            </ul>
+          </li>
+          <li><strong class="naranja">Aplicaciones de software:</strong> pueden instalarse en el servidor y accederse a través de una conexión de red.
+            <ul class="n2">
+              <li style="font-size: 16pt">Utilizando software externo, las aplicaciones web pueden por ejemplo, enviar y recibir correos, acceder a servicios de autenticación, se puede conectar una aplicación web a una red telefónica para que envíe mensajes de texto o realice llamadas.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 8: Responsabilidades de un Servidor Web ================= -->
+    <section class="slide contenido" id="d8">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">Responsabilidades de un Servidor Web</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.335cm">
+        <ul class="n1">
+          <li style="font-size: 20pt">Un <strong class="naranja">servidor web</strong> tiene muchas responsabilidades:
+            <ul class="n2" style="font-size: 20pt">
+              <li>Manejar conexiones <strong class="naranja">HTTP</strong>.</li>
+              <li>Responder a solicitudes de recursos estáticos y dinámicos.</li>
+              <li>Administración de permisos y acceso a ciertos recursos.</li>
+              <li>Encriptación y compresión de datos.</li>
+              <li>Manejo de múltiples dominios y <strong class="naranja">URLs</strong>.</li>
+              <li>Administración de conexiones a bases de datos.</li>
+              <li>Manejo de estados y cookies.</li>
+              <li>Carga (upload) y administración de archivos.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 9: Sitios estáticos ================= -->
+    <section class="slide contenido" id="d9">
+      <h2 class="titulo">Sitios estáticos</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.335cm">
+        <ul class="n1">
+          <li>Un <strong class="rojo"><em>sitio estático </em></strong>es un sitio que retorna desde el servidor contenido codificado previamente.</li>
+          <li>Cuando el usuario quiere navegar hacia una página el navegador envía al servidor una solicitud <strong class="naranja">HTTP</strong> del tipo <strong class="naranja">GET</strong> a una <strong class="naranja">URL</strong>.</li>
+          <li>El servidor recupera el documento solicitado desde su sistema de archivos y retorna una respuesta <strong class="naranja">HTTP</strong> conteniendo el documento y una indicación de estado exitoso (<strong class="naranja">200 OK</strong>).</li>
+          <li>Si por alguna razón no se pudo completar se retornará un código de estado error del lado del cliente o servidor.-</li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d09-imagen1.png" alt="" style="left: 4.35cm; top: 8.029cm; width: 20.319cm; height: 5.651cm">
+    </section>
+
+    <!-- ================= Diapositiva 10: Sitio dinámico ================= -->
+    <section class="slide contenido" id="d10">
+      <h2 class="titulo">Sitio dinámico</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li>Un <strong class="rojo"><em>sitio dinámico</em></strong> es aquel que, cuando es requerido, genera contenido dinámicamente para la respuesta.</li>
+          <li>En un sitio <strong class="naranja">HTML</strong> dinámico las páginas son creadas insertando información desde la base de datos en posiciones definidas de antemano en plantillas <strong class="naranja">HTML</strong>.</li>
+          <li>Un sitio dinámico puede retornar diferentes datos para una misma URL basándose en información provista por el usuario o preferencias previamente almacenadas.</li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d10-imagen1.png" alt="" style="left: 9.768cm; top: 6.558cm; width: 17.918cm; height: 7.652cm">
+      <img class="imagen" src="img/d10-imagen2.png" alt="" style="left: 0.793cm; top: 7.874cm; width: 8.462cm; height: 5.08cm">
+    </section>
+
+    <!-- ================= Diapositiva 11: SPA - Usando Frameworks ================= -->
+    <section class="slide contenido" id="d11">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">SPA  - Usando Frameworks</h2>
+      <img class="imagen" src="img/d11-imagen1.png" alt="" style="left: 5.293cm; top: 1.714cm; width: 16.974cm; height: 13.018cm">
+    </section>
+
+    <!-- ================= Actividad 2: Servidor web, sitios estáticos y dinámicos ================= -->
+    <section class="slide contenido actividad" id="actividad-2">
+      <h2 class="titulo">Actividad 2 · Servidor web, sitios estáticos y dinámicos</h2>
+      <div class="cuestionario">
+        <p class="consigna">Respondé las 4 preguntas: al elegir una opción vas a ver si es correcta y por qué.</p>
+        <ol class="preguntas">
+          <li class="pregunta" data-correcta="2">
+            <p class="enunciado">¿Cuál de estas es una responsabilidad de un servidor web?</p>
+            <ol class="opciones">
+              <li><button type="button">Dibujar el DOM en la pantalla del usuario</button></li>
+              <li><button type="button">Manejar conexiones HTTP y responder solicitudes</button></li>
+              <li><button type="button">Compilar el CSS del navegador</button></li>
+            </ol>
+            <p class="explicacion">Entre otras cosas maneja conexiones HTTP, responde recursos estáticos y dinámicos, permisos, cookies y archivos.</p>
+          </li>
+          <li class="pregunta" data-correcta="1">
+            <p class="enunciado">¿Qué hace un sitio estático cuando recibe una solicitud?</p>
+            <ol class="opciones">
+              <li><button type="button">Devuelve un archivo codificado previamente</button></li>
+              <li><button type="button">Genera el HTML consultando la base de datos</button></li>
+              <li><button type="button">Ejecuta JavaScript en el servidor para cada usuario</button></li>
+            </ol>
+            <p class="explicacion">El servidor busca el documento en su sistema de archivos y lo devuelve tal cual, con un 200 OK.</p>
+          </li>
+          <li class="pregunta" data-correcta="3">
+            <p class="enunciado">¿Qué caracteriza a un sitio dinámico?</p>
+            <ol class="opciones">
+              <li><button type="button">Que tiene animaciones CSS</button></li>
+              <li><button type="button">Que solo usa imágenes</button></li>
+              <li><button type="button">Que genera el contenido al momento, por ejemplo insertando datos en plantillas</button></li>
+            </ol>
+            <p class="explicacion">Las páginas se arman al ser pedidas, combinando plantillas HTML con información de la base de datos.</p>
+          </li>
+          <li class="pregunta" data-correcta="2">
+            <p class="enunciado">En una SPA, ¿qué suele pedir el JavaScript al servidor después de la carga inicial?</p>
+            <ol class="opciones">
+              <li><button type="button">Una página HTML completa en cada clic</button></li>
+              <li><button type="button">Datos a una API (fetch)</button></li>
+              <li><button type="button">Nada, nunca vuelve a comunicarse</button></li>
+            </ol>
+            <p class="explicacion">Una SPA carga un HTML mínimo y luego pide datos a una API para modificar el DOM sin recargar la página.</p>
+          </li>
+        </ol>
+        <p class="resultado"></p>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 12: Bibliografía ================= -->
+    <section class="slide contenido" id="d12">
+      <h2 class="titulo">Bibliografía</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.814cm; width: 25.199cm; height: 13.018cm">
+        <ul class="n1">
+          <li style="font-size: 22pt"><strong class="naranja">Libro:</strong> Randy Connolly, Ricardo Hoar. <strong><em>“Fundamentals of Web Development, Global Edition”</em></strong><em>. </em>3era Edition. Ed. Pearson. 2022.</li>
+          <li style="font-size: 22pt"><strong class="naranja">Libro:</strong> Mario Casciaro, Luciano Mammino<strong><em>. ”Node.js Design Patterns”</em></strong><em>. </em>3era Edition. Ed. Packt Pub. 2020.</li>
+          <li style="font-size: 16pt"><strong class="naranja" style="font-size: 22pt">Web:</strong><span style="font-size: 22pt"> Mozilla Developers Network. </span><strong style="font-size: 22pt"><em>“Introduction to the server side”</em></strong><span style="font-size: 22pt">. URL: </span><a href="https://developer.mozilla.org/en-US/docs/Learn/Server-side/First_steps/Introduction" target="_blank" rel="noopener">https://developer.mozilla.org/en-US/docs/Learn/Server-side/First_steps/Introduction</a></li>
+          <li style="font-size: 22pt"><strong class="naranja">Web:</strong> Builder.io. <strong><em>“A Complete Visual Guide to Understanding the Node.js Event Loop”</em></strong>. URL: <a href="https://www.builder.io/blog/visual-guide-to-nodejs-event-loop" target="_blank" rel="noopener">https://www.builder.io/blog/visual-guide-to-nodejs-event-loop</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

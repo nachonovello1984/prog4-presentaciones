@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>U2-02 - DOM y Eventos</title>
+  <link rel="stylesheet" href="../assets/css/presentacion.css">
+  <script src="../assets/js/presentacion.js" defer></script>
+</head>
+<body data-pie="2026 – Segundo Cuatrimestre" data-curso="Programación IV">
+  <main class="presentacion">
+
+    <!-- ================= Diapositiva 1: DOM y Eventos ================= -->
+    <section class="slide portada" id="d1">
+      <h1 class="titulo">DOM y Eventos</h1>
+      <div class="subtitulo">
+        <p style="font-weight: bold; font-size: 20pt"><br></p>
+        <p style="font-weight: bold; font-size: 20pt">Unidad 2: Programación del lado del cliente</p>
+        <p>Programación IV - Licenciatura en Sistemas</p>
+        <p>Facultad de Ciencias de la Administración - Universidad Nacional de Entre Ríos</p>
+        <p style="font-size: 20pt"><br></p>
+      </div>
+      <img class="imagen" src="../assets/img/logo-uner.png" alt="" style="left: 0.762cm; top: 0.641cm; width: 12.786cm; height: 4.068cm">
+      <img class="imagen logo-prog4" src="../assets/img/logo-prog4.png" alt="Programación IV" style="left: 20.62cm; top: 0.641cm; width: 6.481cm; height: 3.903cm">
+    </section>
+
+    <!-- ================= Diapositiva 2: Objetivos de la clase ================= -->
+    <section class="slide contenido" id="d2">
+      <h2 class="titulo">Objetivos de la clase</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.514cm; width: 25.016cm; height: 13.145cm">
+        <ul class="n1" style="font-weight: bold; font-size: 24pt">
+          <li>Objetivos
+            <ul class="n2" style="font-size: 18pt">
+              <li>Conocer el lenguaje de programación y sus características fundamentales.</li>
+              <li>Establecer asociaciones entre elementos y manejadores de eventos.</li>
+              <li>Acceder y modificar contenido y atributos a través de DOM.</li>
+              <li>Construir formularios.</li>
+              <li>Conectarse con un servidor web y transferir información entre este y la web.</li>
+            </ul>
+          </li>
+          <li>Temas a desarrollar:
+            <ul class="n2" style="font-size: 16pt">
+              <li class="naranja">JavaScript. Sintaxis y construcciones básicas.</li>
+              <li class="naranja">Funciones y Manejo de Eventos.</li>
+              <li class="naranja">APIs JavaScript: DOM, <span class="negro">Fetch, etc.</span></li>
+              <li>Definición y procesamiento de Formularios.</li>
+              <li>Comunicación asíncrona e intercambio de datos en formato JSON.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 3: Introducción ================= -->
+    <section class="slide contenido" id="d3">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">Introducción</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.016cm; height: 13.145cm">
+        <ul class="n1" style="font-size: 24pt">
+          <li><span class="naranja">JavaScript</span> hoy día se usa en una variedad de contextos diferentes: aplicaciones de escritorio, aplicaciones móviles, videojuegos, etc. pero por lejos el más común es el <span class="naranja">navegador web</span>.</li>
+          <li>En este contexto, <span class="naranja">JavaScript</span> necesita una forma de interactuar con el <span class="naranja-claro">documento HTML</span> en el que está contenido.
+            <ul class="n2">
+              <li style="font-size: 22pt">Como tal, debe haber alguna forma de acceder mediante programación a los elementos y atributos dentro del <span class="naranja-claro">HTML</span>.</li>
+            </ul>
+          </li>
+          <li>Esto se logra a través de una interfaz de programación de aplicaciones (API) llamada <span class="naranja">Document Object Model (DOM)</span>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 4: DOM: Document Object Model ================= -->
+    <section class="slide contenido" id="d4">
+      <div class="forma" style="left: 1.242cm; top: 3.518cm; width: 25.443cm; height: 3.402cm; background: rgba(221, 221, 221, 0.80); border: 1px solid #333333"></div>
+      <h2 class="titulo">DOM: Document Object Model</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.335cm">
+        <ul class="n1">
+          <li style="font-size: 20pt"><span class="naranja">DOM</span> es el acrónimo de <span class="naranja">Document Object Model</span><span class="violeta">, </span>y representa el modelo de los objetos en un <span class="naranja">documento HTML</span>.</li>
+          <li style="font-size: 20pt; margin-bottom: 0.5cm">Según el <span class="naranja">W3C</span><span class="violeta">, </span><span class="naranja">DOM</span> es una plataforma e interfaz independiente de cualquier lenguaje de programación que permite a programas y scripts acceder dinámicamente y actualizar el contenido, estructura y estilo de los documentos.</li>
+          <li style="font-size: 18pt">Ya conocimos el <span class="naranja">DOM</span> pero con otro nombre, la <strong style="color: #00a933">estructura de árbol</strong> de los <span class="naranja-claro">documentos HTML</span> se llama formalmente <span class="naranja">Árbol DOM</span>. La <strong class="rojo">raíz</strong> es el elemento que se encuentra más arriba en la jerarquía y se conoce con el nombre de <strong class="rojo">Document Root</strong>.</li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d04-imagen1.png" alt="" style="left: 8.63cm; top: 9.807cm; width: 12.136cm; height: 5.167cm">
+    </section>
+
+    <!-- ================= Diapositiva 5: DOM: Document Object Model (2) ================= -->
+    <section class="slide contenido" id="d5">
+      <h2 class="titulo">DOM: Document Object Model (2)</h2>
+      <img class="imagen" src="img/d05-imagen1.png" alt="" style="left: 2.437cm; top: 3.69cm; width: 23.126cm; height: 9.207cm">
+    </section>
+
+    <!-- ================= Diapositiva 6: Nodos ================= -->
+    <section class="slide contenido" id="d6">
+      <h2 class="titulo">Nodos</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.335cm">
+        <ul class="n1" style="font-size: 20pt">
+          <li>El <span class="naranja">árbol DOM</span> se organiza en <strong class="rojo">nodos</strong> que son el tipo de dato general para los objetos en <span class="naranja">DOM</span>. Tienen atributos y algunos nodos pueden contener otros.
+            <ul class="n2">
+              <li style="font-size: 20pt">Si el <span class="naranja">DOM</span> es un árbol, cada <strong style="color: #00a933">nodo</strong> puede considerarse una rama.</li>
+            </ul>
+          </li>
+          <li>Hay diferentes tipos de nodos, los más comunes son:
+            <ul class="n2 naranja" style="font-size: 20pt">
+              <li>Nodos de elementos</li>
+              <li>Nodos de texto</li>
+            </ul>
+          </li>
+          <li>Todos los <strong style="color: #00a933">nodos del DOM</strong> comparten un conjunto común de propiedades y métodos que nos permiten recuperar información sobre el nodo, manipular sus propiedades e incluso crear contenido nuevo.</li>
+          <li>Algunas de estas propiedades están disponibles para todos los nodos; otras, solo para elementos específicos.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 7: Propiedades fundamentales de objetos nodo ================= -->
+    <section class="slide contenido" id="d7">
+      <h2 class="titulo">Propiedades fundamentales de objetos nodo</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li style="font-size: 16pt">Si a un nodo del árbol <span class="naranja">DOM</span> le aplicamos el operador punto “.” podemos acceder a las siguientes propiedades:
+            <ul class="n2" style="font-size: 16pt">
+              <li><strong><code>childNodes</code></strong>: un <strong><code>NodeList</code></strong> de los nodos hijo del nodo.</li>
+              <li><strong><code>firstChild</code></strong>: Primer hijo del nodo.</li>
+              <li><strong><code>lastChild</code></strong>: Último hijo del nodo.</li>
+              <li><strong><code>nextSibling</code></strong>: siguiente hermano del nodo.</li>
+              <li><strong><code>nodeName</code></strong>: nombre del nodo.</li>
+              <li><strong><code>nodeType</code></strong>: tipo del nodo.</li>
+              <li><strong><code>nodeValue</code></strong>: valor del nodo.</li>
+              <li><strong><code>parentNode</code></strong>: padre del nodo.</li>
+              <li><strong><code>previousSibling</code></strong>: anterior hermano del nodo.</li>
+              <li><strong><code>textContent</code></strong>: representa el contenido del nodo quitando los tags.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 8: NodeList ================= -->
+    <section class="slide contenido" id="d8">
+      <h2 class="titulo" style="left: 1.27cm; top: 0.2cm; width: 26.73cm; height: 1.009cm">NodeList</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.335cm">
+        <ul class="n1" style="font-size: 24pt">
+          <li>El <span class="naranja">DOM</span> también define un objeto especializado llamado <strong class="rojo"><em>NodeList</em></strong> que representa una colección de nodos</li>
+          <li>Funciona de manera muy similar a un <strong style="color: #00a933">array</strong> <span class="naranja">JavaScript</span> pero no tiene las mismas propiedades y métodos que un <strong style="color: #00a933">array</strong>
+            <ul class="n2">
+              <li style="font-size: 22pt"><strong><code>NodeList</code></strong> y <strong><code>Array</code></strong> heredan de diferentes prototipos.</li>
+            </ul>
+          </li>
+          <li>A diferencia de los <strong style="color: #00a933">arrays</strong>, cuando el <span class="naranja">DOM</span> es modificado, agregando, quitando o reordenados nodos, la colección <strong class="rojo"><em>automáticamente se actualiza</em></strong> para reflejar esos cambios.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 9: El objeto document ================= -->
+    <section class="slide contenido" id="d9">
+      <h2 class="titulo">El objeto document</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 16pt">
+          <li style="margin-bottom: 0.299cm">El objeto documento <span class="naranja">DOM</span> es el objeto <span class="naranja">JavaScript</span> raíz de la representación del <strong class="naranja-claro">documento HTML</strong> completo. Contiene algunas propiedades y métodos que utilizaremos extensivamente en nuestros desarrollos y es accesible a través de la referencia <strong style="color: #55308d"><code>document</code></strong>.</li>
+          <li>Las propiedades del objeto <strong style="color: #55308d"><code>document</code></strong> nos permite acceder o modificar información de la página:
+            <ul class="n2" style="font-size: 16pt">
+              <li>Algunas de estas propiedades son de solo lectura, pero otros son modificables.</li>
+              <li>Como cualquier otro objeto de <span class="naranja">JavaScript</span>, puede acceder a sus propiedades utilizando el símbolo punto “.” o la notación de corchetes:
+                <ul class="n3 gris" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 13pt">
+                  <li><span class="azul-puro">let</span><span class="negro"> a = </span><span style="color: #55308d">document</span><span class="negro">.URL; </span>// devuelve la URL del documento actual.</li>
+                  <li style="margin-bottom: 0.299cm"><span class="azul-puro">let</span><span class="negro"> b = </span><span style="color: #55308d">document</span><span class="negro">[</span><span class="naranja-claro">"inputEncoding"</span><span class="negro">]; </span>// devuelve la codificación del documento. Por ejemplo: ISO-8859-1</li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+          <li>Además de estas propiedades, existen varios métodos esenciales como por ejemplo el método <strong><code>document.write()</code></strong> que vimos durante la Introducción a <span class="naranja">JavaScript</span>.</li>
+          <li>Para familiarizarnos mejor con este objeto, agruparemos los métodos en estas tres categorías:
+            <ul class="n2" style="font-size: 16pt">
+              <li>Métodos de selección.</li>
+              <li>Métodos de manipulación de parentesco.</li>
+              <li>Método de evento.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 10: Métodos de selección ================= -->
+    <section class="slide contenido" id="d10">
+      <h2 class="titulo">Métodos de selección</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 18pt">
+          <li>Los métodos <span class="naranja">DOM</span> más importantes son aquellos que le permiten seleccionar uno o más elementos del documento.</li>
+          <li class="naranja">Detalle de métodos:
+            <ul class="n2" style="font-size: 18pt">
+              <li><strong><code>getElementById(</code></strong><strong class="naranja-claro"><code>"id"</code></strong><strong><code>)</code></strong>: es quizás el más utilizado de los métodos de selección. Devuelve el nodo de un solo elemento cuyo atributo <strong style="color: #00a933"><code>id</code></strong> coincide con el argumento.</li>
+              <li><strong><code>getElementsByClassName(</code></strong><strong class="naranja-claro"><code>"nombre"</code></strong><strong><code>)</code></strong>: Devuelve una <strong>lista de nodos</strong> de elementos cuyo <strong style="color: #00a933"><code>nombre de clase</code></strong> coincide con el nombre pasado.</li>
+              <li><strong><code>getElementsByTagName(</code></strong><strong class="naranja-claro"><code>"nombre"</code></strong><strong><code>)</code></strong>: Devuelve una<strong> lista de nodos</strong> de elementos cuyo <strong style="color: #00a933"><code>nombre de tag</code></strong> coincide con el nombre pasado.</li>
+              <li><strong><code>querySelector(</code></strong><strong class="naranja-claro"><code>"selector"</code></strong><strong><code>)</code></strong>: Devuelve el <strong>primer nodo</strong> de elemento que coincide con el <strong style="color: #00a933"><code>selector CSS</code></strong> pasado.</li>
+              <li><strong><code>querySelectorAll(</code></strong><strong class="naranja-claro"><code>"selector"</code></strong><strong><code>)</code></strong>: Devuelve una <strong>lista de nodos</strong> de elementos que coinciden con el <strong style="color: #00a933"><code>selector de CSS</code></strong> proporcionado. Devuelve un <strong><code>NodeList</code></strong> estático.</li>
+            </ul>
+          </li>
+          <li><strong><code>getElementsByTagName() y</code></strong> <strong><code>getElementsByClassName() </code></strong>devuelven una <strong><code>NodeList</code></strong> (en WebKit) o una <strong><code>HTMLCollection</code></strong> (en FireFox). Ambos tipos son casi idénticos.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 11: Objetos de tipo Element Node ================= -->
+    <section class="slide contenido" id="d11">
+      <h2 class="titulo">Objetos de tipo Element Node</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li>El tipo de objeto devuelto por los métodos <strong><code>getElementById() </code></strong>y <strong><code>querySelector() </code></strong>descritos en la sección anterior es un objeto <span class="naranja">Element</span> <span class="naranja">Node</span>. Esto representa un <span class="naranja-claro">elemento HTML</span> en la jerarquía, contenido entre las etiquetas de apertura <strong class="azul-puro"><code>&lt;&gt;</code></strong> y cierre <strong class="azul-puro"><code>&lt;/&gt;</code></strong> para este elemento.</li>
+          <li>Todos los nodos de elemento tienen las propiedades:
+            <ul class="n2" style="font-size: 14pt">
+              <li style="margin-bottom: 0.374cm"><strong><code>classList</code></strong>: Una lista de solo lectura de clases <span class="naranja">CSS</span> asignadas a este elemento. Esta lista tiene una variedad de métodos auxiliares para manipular esta lista.</li>
+              <li style="margin-bottom: 0.374cm"><strong><code>className</code></strong>: El valor actual para el atributo de clase de este elemento <span class="naranja-claro">HTML</span>.</li>
+              <li style="margin-bottom: 0.374cm"><strong><code>id</code></strong>: El valor actual para el id de este elemento.</li>
+              <li style="margin-bottom: 0.374cm"><strong><code>innerHTML</code></strong>: Representa todo el contenido (texto y etiquetas) del elemento.</li>
+              <li style="margin-bottom: 0.374cm"><strong><code>style</code></strong>: El atributo de estilo de un elemento. Esto devuelve un objeto <strong><code>CSSStyleDeclaration</code></strong> que contiene subpropiedades que correspondientes a las distintas propiedades <span class="naranja">CSS.</span></li>
+              <li style="margin-bottom: 0.374cm"><strong><code>tagName</code></strong>: El nombre de la etiqueta para el elemento.</li>
+            </ul>
+          </li>
+          <li>Otras propiedades importantes:</li>
+        </ul>
+      </div>
+      <div class="marco tabla-nativa sin-formato" style="left: 4.452cm; top: 12.556cm; width: 19.097cm; height: 1.801cm">
+        <table>
+          <colgroup>
+            <col style="width: 9.546cm">
+            <col style="width: 9.552cm">
+          </colgroup>
+          <tbody>
+            <tr style="height: 1.802cm">
+              <td class="azul-puro" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 14pt">
+                <ul class="n1" style="--sangria: 0.6cm; --vineta-color: #ff8000; --vineta-tam: 45%; text-align: justify">
+                  <li><span style="font-weight: normal; font-family: var(--fuente-texto)">Para</span> input <span style="font-weight: normal; font-family: var(--fuente-texto)">y</span> textarea: <span style="color: #008000">value</span></li>
+                  <li><span style="font-weight: normal; font-family: var(--fuente-texto)">Para </span>a<span style="font-weight: normal; font-family: var(--fuente-texto)">, </span>input<span style="font-weight: normal; font-family: var(--fuente-texto)"> y </span>textarea <span style="color: #008000">name</span></li>
+                </ul>
+              </td>
+              <td style="font-size: 24pt">
+                <ul class="n1" style="--sangria: 0.6cm; --vineta-color: #ff8000; --vineta-tam: 45%; font-size: 14pt; text-align: justify">
+                  <li class="azul-puro" style="font-weight: bold; font-family: var(--fuente-codigo)"><span class="negro" style="font-weight: normal; font-family: var(--fuente-texto)">Para</span> img<span class="negro" style="font-weight: normal; font-family: &#x27;Liberation Serif&#x27;, &#x27;Times New Roman&#x27;, serif">, </span>iframe <span class="negro" style="font-weight: normal; font-family: var(--fuente-texto)">y</span> script <span style="color: #00a933">src</span></li>
+                  <li style="font-family: var(--fuente-texto)">Para <strong class="azul-puro"><code>a</code></strong> <strong style="color: #00a933"><code>href</code></strong></li>
+                </ul>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 12: Modificando el DOM ================= -->
+    <section class="slide contenido" id="d12">
+      <h2 class="titulo">Modificando el DOM</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li>Dado que la mayoría de las propiedades que vimos anteriormente son de lectura y escritura, podemos cambiar sus valores programáticamente y modificar la forma en que se visualiza nuestro documento.</li>
+          <li>El uso de <strong><code>innerHTML</code></strong> permite agregar o modificar contenido <span class="naranja-claro">HTML</span>, pero debe utilizarse con precaución, especialmente cuando el contenido proviene de fuentes no confiables, ya que puede introducir vulnerabilidades de tipo <span class="naranja-claro">Cross-Site Scripting (XSS)</span>. Además, cuando se utiliza para construir estructuras HTML complejas mediante cadenas de texto, puede resultar más difícil mantener un código claro y evitar errores en la generación del marcado.
+            <ul class="n2">
+              <li>Un enfoque alternativo es utilizar los métodos de manipulación del DOM, que permiten crear, agregar, eliminar y reemplazar nodos directamente.</li>
+            </ul>
+          </li>
+          <li class="naranja-claro">Métodos de manipulación DOM
+            <ul class="n2">
+              <li>Cada nodo DOM tiene varias propiedades y métodos que permiten acceder a otros nodos con los que tiene una relación de parentesco. Sin embargo, este mecanismo puede no resultar confiable en todos los casos.</li>
+            </ul>
+          </li>
+          <li>Algunos de los métodos más comunes son:
+            <ul class="n2">
+              <li><strong><code>appendChild</code></strong>: agrega un nuevo nodo al final del nodo actual.</li>
+              <li><strong><code>createElement</code></strong>: crea un nodo de elemento HTML.</li>
+              <li><strong><code>createTextNode</code></strong>: crea un nodo de texto.</li>
+              <li><strong><code>removeChild</code></strong>: elimina un hijo del nodo actual.</li>
+              <li><strong><code>replaceChild</code></strong>: Reemplaza un nodo hijo con un hijo diferente.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 13: Atributos de estilo ================= -->
+    <section class="slide contenido" id="d13">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">Atributos de estilo</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.335cm">
+        <ul class="n1">
+          <li class="naranja" style="font-size: 22pt">El atributo class:
+            <ul class="n2">
+              <li style="font-size: 20pt">Las clases <span class="naranja">CSS</span> se visualizan a la hora de programar en <span class="naranja">JavaScript</span> de la siguiente manera:</li>
+            </ul>
+          </li>
+        </ul>
+        <p class="gris" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt"><span class="negro" style="font-size: 18pt"><span class="tab">	</span></span>/*En CSS*/</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt"><span class="tab">	</span><span style="color: #008000">.rojo</span> { <span class="azul-puro">color</span>: red; }</p>
+        <p class="gris" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt"><span class="negro"><span class="tab">	</span></span>// En JavaScript</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt"><span class="tab">	</span>elemento.className = <span style="color: #ff950e">"rojo"</span>;</p>
+        <ul class="n1">
+          <li class="naranja" style="font-size: 22pt">El atributo style:
+            <ul class="n2" style="font-size: 20pt">
+              <li>Las propiedades de estilo pueden ser accedidas y modificadas utilizando el objeto <strong><code>style</code></strong>.</li>
+              <li style="font-weight: bold; font-family: var(--fuente-codigo)">text.style.color = <span style="color: #ff950e">"red"</span>;</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 14: Funciones callback ================= -->
+    <section class="slide contenido" id="d14">
+      <h2 class="titulo">Funciones callback</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 16pt">
+          <li>Dado que las funciones de <span class="naranja">JavaScript</span> son objetos completos, se puede pasar una función como argumento a otra función.</li>
+          <li>La función que recibe el argumento de la función puede llamar a la función pasada.</li>
+          <li>Se dice que dicha función pasada es una <strong class="rojo"><em>función callback (callback function) </em></strong>y es una parte esencial de la programación de <span class="naranja">JavaScript</span> del mundo real.</li>
+          <li>Una <strong style="color: #00a933">callback function</strong> es simplemente una función que se pasa a otra función.</li>
+        </ul>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt"><span class="azul-puro"><span class="tab">	</span>function</span> funcion1(argFunction){</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt"><span class="tab">		</span>...</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt"><span class="tab">	</span> <span class="tab">	</span>argFunction();</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt"><span class="tab">	</span>}</p>
+        <p class="naranja-claro" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt"><span class="azul-puro"><span class="tab">	</span>const</span><span class="negro"> funcion2 = </span><span class="azul-puro">function</span><span class="negro"> () { alert(</span>"Hola! Soy una callback function!"<span class="negro">); }</span></p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt"><span class="tab">	</span>funcion1(funcion2);</p>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 15: Eventos ================= -->
+    <section class="slide contenido" id="d15">
+      <h2 class="titulo" style="left: 1.27cm; top: -0.004cm; width: 26.73cm; height: 1.343cm">Eventos</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.335cm">
+        <ul class="n1" style="font-size: 20pt; text-align: left">
+          <li>Los <span class="naranja">eventos</span> son una parte esencial de casi toda la programación <span class="naranja">JavaScript</span> del mundo real.</li>
+          <li>El procesamiento de eventos de <span class="naranja">JavaScript</span> se siguen cuatro pasos:</li>
+          <li>Dos en tiempo de programación y dos <br>en ejecución.</li>
+        </ul>
+        <ol class="n1" style="--vineta-color: #1778bd; --vineta-tam: 100%">
+          <li class="sin-vineta">
+            <ol class="n2" style="--vineta-color: #1778bd; --vineta-tam: 100%; font-size: 18pt; text-align: left">
+              <li style="--vineta: &quot;1)&quot;">Comienza por la definición de un <strong class="rojo"><em>controlador <br>de eventos (event handler)</em></strong>. Se trata <br>simplemente de una<strong style="color: #00a933"> función de callback</strong>.</li>
+              <li style="--vineta: &quot;2)&quot;">Luego, ese controlador se registra con un <br>evento específico para un elemento específico.</li>
+              <li style="--vineta: &quot;3)&quot;">El evento específico se desencadena, <br>generalmente por alguna acción del usuario,</li>
+              <li style="--vineta: &quot;4)&quot;">El controlador finalmente se ejecuta.</li>
+            </ol>
+          </li>
+        </ol>
+        <p style="font-size: 18pt"><br></p>
+      </div>
+      <img class="imagen" src="img/d15-imagen1.png" alt="" style="left: 16.637cm; top: 5.002cm; width: 10.635cm; height: 9.593cm">
+    </section>
+
+    <!-- ================= Diapositiva 16: Implementación de Event Handler ================= -->
+    <section class="slide contenido" id="d16">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">Implementación de Event Handler</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li>El registro de un controlador de eventos requiere pasar una función callback al método <strong><code>addEventListener()</code></strong> de un objeto de tipo <strong><code>Node</code></strong> <strong><code>Element.</code></strong></li>
+          <li>A continuación, tres alternativas para hacerlo:</li>
+        </ul>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo)"><span class="azul-puro">const</span> btn = document.getElementById(<span class="naranja-claro">"btn"</span>);</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo)">btn.addEventListener(<span class="naranja-claro">"click"</span>, <span class="azul-puro">function</span> () {</p>
+        <p class="naranja-claro" style="font-weight: bold; font-family: var(--fuente-codigo)"><span class="negro"><span class="tab">	</span>alert(</span>"Utilizando una función anónima"<span class="negro">);</span></p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo)">});</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo)">document.querySelector(<span class="naranja-claro">"#btn"</span>).addEventListener(<span class="naranja-claro">"click"</span>, <span class="azul-puro">function</span> (){</p>
+        <p class="naranja-claro" style="font-weight: bold; font-family: var(--fuente-codigo)"><span class="negro"><span class="tab">	</span>alert(</span>"Un enfoque diferente pero mismo resultado"<span class="negro">);</span></p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo)">});</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo)">document.querySelector(<span class="naranja-claro">"#btn"</span>).addEventListener(<span class="naranja-claro">"click"</span>, () =&gt; {</p>
+        <p class="naranja-claro" style="font-weight: bold; font-family: var(--fuente-codigo)"><span class="negro"><span class="tab">	</span>alert(</span>"Utilizando arrow functions"<span class="negro">);</span></p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo)">});</p>
+        <ul class="n1">
+          <li>Es importante recordar que los objetos de tipo <strong><code>Node</code></strong> tienen el método <strong><code>addEventListener() </code></strong>pero los objetos <strong><code>NodeList</code></strong> no.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 17: El objeto event ================= -->
+    <section class="slide contenido" id="d17">
+      <h2 class="titulo">El objeto event</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.335cm">
+        <ul class="n1" style="font-size: 18pt">
+          <li>Los manejadores de las API estándar reciben por parámetro un <span class="naranja">objeto event</span>.</li>
+          <li>Este objeto contiene información del evento así como también métodos para controlar los resultados y el ciclo de vida de un evento.</li>
+          <li class="naranja" style="font-weight: bold">Propiedades:
+            <ul class="n2">
+              <li style="font-size: 18pt">Si bien cada tipo de evento tiene propiedades diferentes, algunas comunes a todos son: <strong><code>type, target, currentTarget, eventPhase, timeStamp.</code></strong></li>
+            </ul>
+          </li>
+          <li class="naranja" style="font-weight: bold">Métodos:
+            <ul class="n2" style="font-size: 18pt">
+              <li>Los métodos permiten controlar el ciclo de vida de un evento.</li>
+              <li>Ejemplos:
+                <ul class="n3" style="font-size: 16pt">
+                  <li style="margin-bottom: 0.299cm"><strong><code>preventDefault(): </code></strong>cuando ocurre un evento (<strong><code>click</code></strong>, <strong><code>submit</code></strong>, etc.), el navegador normalmente ejecuta una acción automática. Con <strong><code>preventDefault()</code></strong> le decimos que no lo haga.</li>
+                  <li><strong><code>stopPropagation(): </code></strong>detiene la propagación del evento en el árbol del DOM. El evento ocurre, pero no sigue subiendo (bubbling) ni bajando (capturing) hacia otros elementos.</li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 18: Propagación de eventos ================= -->
+    <section class="slide contenido" id="d18">
+      <h2 class="titulo">Propagación de eventos</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li>Cuando un evento se dispara en un elemento que tiene elementos antepasados, el evento se <strong class="rojo"><em>propaga</em></strong> a esos antepasados.</li>
+          <li class="rojo" style="font-weight: bold; font-style: italic"><span class="negro" style="font-weight: normal; font-style: normal">Hay dos enfoques distintos o fases de propagación: hay una </span>fase de burbujeo (bubbling phase) y una fase de captura (capture phase) :
+            <ul class="n2 naranja" style="font-weight: bold">
+              <li>En la fase de captura de eventos:
+                <ul class="n3" style="font-size: 15pt">
+                  <li>El navegador verifica el ancestro más externo (<strong style="color: #55308d"><code>document</code></strong>) para ver si ese elemento tiene un controlador de eventos registrado para el evento desencadenado y, de ser así, se ejecuta.</li>
+                  <li>Luego procede al siguiente ancestro y realiza los mismos pasos; esto continúa hasta que alcanza el elemento que desencadenó el evento (es decir, el objetivo del evento).</li>
+                </ul>
+              </li>
+              <li>En la fase de burbujeo del evento ocurre lo contrario <em class="rojo">(valor por defecto)</em>:
+                <ul class="n3">
+                  <li style="font-size: 15pt">El navegador comprueba si el elemento que desencadenó el evento tiene un controlador de eventos registrado para ese evento y, de ser así, se ejecuta. Luego continúa hacia afuera hasta que alcanza el antepasado más externo.</li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+          <li>Podemos cambiar este comportamiento agregando el argumento <strong><code>capture</code></strong> al método <strong><code>addEventListener()</code></strong>.</li>
+          <li style="font-weight: bold; font-family: var(--fuente-codigo)"><span style="font-weight: normal; font-family: var(--fuente-texto)">Forma moderna: </span>objeto { capture, once, passive }</li>
+          <li>Podemos detener la propagación utilizando el método <strong><code>stopPropagation()</code></strong> del argumento <strong><code>event</code></strong>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 19: Tipos de eventos ================= -->
+    <section class="slide contenido" id="d19">
+      <h2 class="titulo">Tipos de eventos</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 18pt">
+          <li>Hay muchos tipos diferentes de eventos que se pueden activar en el navegador.</li>
+          <li>El evento más obvio es el evento de <strong><code>click</code></strong>, pero <span class="naranja">JavaScript</span> y el <span class="naranja">DOM</span> admiten varios otros.</li>
+          <li>En realidad, existen varias clases de eventos, con varios tipos de eventos dentro de cada clase especificada por el <span class="naranja">W3C</span>.</li>
+          <li>Algunos de los tipos de eventos más utilizados son los eventos del mouse, los eventos del teclado, los eventos táctiles, los eventos de formulario:
+            <ul class="n2" style="font-size: 18pt">
+              <li style="font-weight: bold; font-family: var(--fuente-codigo)"><span class="naranja" style="font-weight: normal; font-family: var(--fuente-texto)">Eventos del mouse:</span> click, dblclick, mousedown, mouseup, mouseover, mouseout, mousemove<span style="font-weight: normal; font-family: var(--fuente-texto)">.</span></li>
+              <li class="naranja">Eventos del teclado: <strong class="negro"><code>keydown</code></strong><span class="negro">, </span><strong class="negro"><code>keyup.</code></strong></li>
+              <li style="font-weight: bold; font-family: var(--fuente-codigo)"><span class="naranja" style="font-weight: normal; font-family: var(--fuente-texto)">Eventos de formulario:</span> blur<span style="font-weight: normal; font-family: var(--fuente-texto)">, </span>change<span style="font-weight: normal; font-family: var(--fuente-texto)">, </span>focus<span style="font-weight: normal; font-family: var(--fuente-texto)">, </span>reset<span style="font-weight: normal; font-family: var(--fuente-texto)">, </span>select<span style="font-weight: normal; font-family: var(--fuente-texto)">, </span>submit.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 20: Bibliografía ================= -->
+    <section class="slide contenido" id="d20">
+      <h2 class="titulo">Bibliografía</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.814cm; width: 25.199cm; height: 13.018cm">
+        <ul class="n1" style="font-size: 22pt">
+          <li style="margin-top: 0.2cm; margin-bottom: 0.574cm"><strong class="naranja">Libro:</strong> Randy Connolly, Ricardo Hoar. <strong><em>“Fundamentals of Web Development, Global Edition”</em></strong><em>. </em>3era Edition. Ed. Pearson. 2022.</li>
+          <li><strong class="naranja">Libro:</strong> Lenny Burdette. <strong><em>“The JavaScript Pocket Guide”</em></strong>. 1st Ed. Peachpit Press. 2010.</li>
+          <li><strong class="naranja">Libro:</strong> John Pollock. <strong><em>“JavaScript: A Beginner’s Guide”</em></strong>. Ed. McGrall Hill. 2013.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

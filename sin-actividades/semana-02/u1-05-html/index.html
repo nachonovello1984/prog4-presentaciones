@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>U1-05 - HTML</title>
+  <link rel="stylesheet" href="../assets/css/presentacion.css">
+  <script src="../assets/js/presentacion.js" defer></script>
+</head>
+<body data-pie="2026 – Segundo Cuatrimestre" data-curso="Programación IV">
+  <main class="presentacion">
+
+    <!-- ================= Diapositiva 1: HTML: Introducción y elementos básicos ================= -->
+    <section class="slide portada" id="d1">
+      <h1 class="titulo">HTML: Introducción y elementos básicos</h1>
+      <div class="subtitulo">
+        <p><br></p>
+        <p style="font-weight: bold; font-size: 20pt">Unidad N.º 1 – Fundamentos de la Web</p>
+        <p>Programación IV - Licenciatura en Sistemas</p>
+        <p>Facultad de Ciencias de la Administración - Universidad Nacional de Entre Ríos</p>
+        <p><br></p>
+      </div>
+      <img class="imagen" src="../assets/img/logo-uner.png" alt="" style="left: 0.762cm; top: 0.641cm; width: 12.786cm; height: 4.068cm">
+      <img class="imagen logo-prog4" src="../assets/img/logo-prog4.png" alt="Programación IV" style="left: 20.62cm; top: 0.641cm; width: 6.481cm; height: 3.903cm">
+    </section>
+
+    <!-- ================= Diapositiva 2: Objetivos de la clase ================= -->
+    <section class="slide contenido" id="d2">
+      <h2 class="titulo">Objetivos de la clase</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.514cm; width: 25.016cm; height: 13.145cm">
+        <ul class="n1" style="font-weight: bold; font-size: 24pt">
+          <li>Objetivos
+            <ul class="n2" style="font-size: 20pt">
+              <li>Comprender el modelo de funcionamiento de la Web.</li>
+              <li>Identificar los componentes involucrados y sus responsabilidades.</li>
+              <li>Estructurar y estilizar documentos.</li>
+            </ul>
+          </li>
+          <li>Temas a desarrollar:
+            <ul class="n2" style="font-size: 16pt">
+              <li class="naranja">Internet y World Wide Web.</li>
+              <li class="naranja">Modelo Cliente/Servidor en la Web.</li>
+              <li class="naranja">Componentes de la Web. Protocolo HTTP.</li>
+              <li class="naranja">Patrón de comunicación, concepto de mensajes, métodos.</li>
+              <li class="naranja">Estructuración de documentos HTML. Elementos básicos<span class="negro"> y semánticos.</span></li>
+              <li>Estilos con CSS. Disposición de elementos. Frameworks CSS.</li>
+              <li>Técnicas de Diseño Responsivo.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 3: HTML – Lenguaje y estándar ================= -->
+    <section class="slide contenido" id="d3">
+      <div class="forma" style="left: 1.242cm; top: 1.518cm; width: 25.443cm; height: 1.997cm; background: rgba(221, 221, 221, 0.80); border: 1px solid #666666"></div>
+      <h2 class="titulo">HTML – Lenguaje y estándar</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li class="naranja" style="font-size: 20pt"><strong>HTML </strong>(HyperText Markup Language)<span class="negro" style="font-size: 21pt"> es un lenguaje  utilizado para crear </span>documentos web.
+            <ul class="n2">
+              <li style="font-size: 20pt">La primer versión del estándar fue desarrollada por Tim Berners-Lee a finales de los 80's.</li>
+            </ul>
+          </li>
+          <li style="font-size: 21pt">Se trataba de un subconjunto simplificado de <span class="naranja" style="font-size: 20pt">SGML (Simple Generalized</span> <span class="naranja" style="font-size: 20pt">Markup</span> <span class="naranja" style="font-size: 20pt">Language)</span><span class="violeta">.</span></li>
+          <li style="font-size: 21pt">Así como otros estándares relacionados con la Web es desarrollado bajo la autoría del <span class="naranja" style="font-size: 20pt">W3C (World Wide Web Consortium)</span>.</li>
+          <li style="font-size: 21pt; margin-bottom: 0.5cm">Tiene varias versiones. En cada una de ellas se han incorporado y suprimido características, con el fin de hacerlo más eficiente y facilitar el desarrollo de páginas web compatibles con distintos navegadores y plataformas.
+            <ul class="n2" style="margin-top: 0.5cm">
+              <li style="font-size: 20pt">La última especificación es <strong style="color: #f58220">HTML 5.0</strong></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 4: Elementos ================= -->
+    <section class="slide contenido" id="d4">
+      <h2 class="titulo">Elementos</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 22pt">
+          <li>Un <span class="naranja">documento</span> <span class="naranja">HTML</span> está compuesto por <span class="naranja-claro">elementos</span> que definen su estructura.</li>
+          <li>Cada <span class="naranja">elemento</span> tiene su propósito particular. Como mostrar un encabezamiento, una imagen o información que debe ser utilizada por el navegador.</li>
+          <li class="naranja"><span class="negro">Los </span>elementos<span class="negro">:</span>
+            <ul class="n2" style="font-size: 20pt">
+              <li>Nos posibilitan determinar cómo se conforma la página y sus secciones.</li>
+              <li style="margin-bottom: 0.374cm">Se definen utilizando instrucciones especiales que se conocen con el nombre de <span class="naranja">etiquetas</span> o <span class="naranja">tags.</span>  Por lo general, se componen de <span class="violeta">dos</span> <span class="violeta">tags</span> (uno de apertura y otro de cierre).</li>
+              <li>Dentro de los elementos podemos ubicar contenido, tales como texto o más elementos.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 5: Nuestra primera página web ================= -->
+    <section class="slide contenido" id="d5">
+      <h2 class="titulo">Nuestra primera página web</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li style="font-size: 24pt">A continuación construiremos nuestra primer página web utilizando <strong class="naranja">HTML</strong>.</li>
+        </ul>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 24pt; color: #99ccff; text-align: left; margin-bottom: 0.5cm">&lt;!DOCTYPE html&gt;</p>
+        <p class="azul-puro" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 24pt; text-align: left; margin-bottom: 0.5cm"><span style="color: #0084d1"><span class="tab">	</span></span>&lt;html <span style="color: #008000">lang=</span><span style="color: #ff950e">"es"</span>&gt;</p>
+        <p class="gris" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 24pt; text-align: left; margin-bottom: 0.5cm"><span style="color: #0084d1"><span class="tab">	</span></span> <span style="color: #0084d1"><span class="tab">	</span></span>&lt;!--  Esto es un comentario. lang="es" se trata de un código de lenguaje.</p>
+        <p class="gris" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 24pt; text-align: left; margin-bottom: 0.5cm"><span style="color: #0084d1"><span class="tab">	</span></span> <span style="color: #0084d1"><span class="tab">	</span></span> <span style="color: #0084d1"><span class="tab">	</span></span> <span style="color: #0084d1"><span class="tab">	</span></span>Los códigos de lenguajes están definidos en la ISO 639-1.--&gt;</p>
+        <p class="azul-puro" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 24pt; text-align: left; margin-bottom: 0.5cm"><span style="color: #0084d1"><span class="tab">	</span></span> <span style="color: #0084d1"><span class="tab">	</span></span>&lt;head&gt;</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 24pt; text-align: left; margin-bottom: 0.5cm"><span style="color: #0084d1"><span class="tab">	</span></span> <span style="color: #0084d1"><span class="tab">	</span></span> <span style="color: #0084d1"><span class="tab">	</span></span><span class="azul-puro">&lt;title&gt;</span>Mi primer página web<span class="azul-puro">&lt;/title&gt;</span></p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 24pt; color: #008000; text-align: left; margin-bottom: 0.5cm"><span style="color: #0084d1"><span class="tab">	</span></span> <span style="color: #0084d1"><span class="tab">	</span></span> <span style="color: #0084d1"><span class="tab">	</span></span><span class="azul-puro">&lt;meta </span>charset=<span style="color: #ff950e">"UTF-8"</span><span class="azul-puro">&gt;</span></p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 24pt; color: #ff950e; margin-bottom: 0.5cm"><span style="color: #0084d1"><span class="tab">	</span></span> <span style="color: #0084d1"><span class="tab">	</span></span> <span style="color: #0084d1"><span class="tab">	</span></span><span class="azul-puro">&lt;meta </span><span style="color: #008000">name=</span>"viewport" <span style="color: #008000">content=</span>"width=device-width, initial-scale=1.0"<span class="azul-puro">&gt;</span></p>
+        <p class="azul-puro" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 24pt; text-align: left; margin-bottom: 0.5cm"><span style="color: #0084d1"><span class="tab">	</span></span> <span style="color: #0084d1"><span class="tab">	</span></span>&lt;/head&gt;</p>
+        <p class="azul-puro" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 24pt; text-align: left; margin-bottom: 0.5cm"><span style="color: #0084d1"><span class="tab">	</span></span> <span style="color: #0084d1"><span class="tab">	</span></span>&lt;body&gt;</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 24pt; text-align: left; margin-bottom: 0.5cm"><span style="color: #0084d1"><span class="tab">	</span></span> <span style="color: #0084d1"><span class="tab">	</span></span> <span style="color: #0084d1"><span class="tab">	</span></span><span class="azul-puro">&lt;p&gt;</span>Hola Mundo!!!<span class="azul-puro">&lt;/p&gt;</span></p>
+        <p class="azul-puro" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 24pt; text-align: left; margin-bottom: 0.5cm"><span style="color: #0084d1"><span class="tab">	</span></span> <span style="color: #0084d1"><span class="tab">	</span></span>&lt;/body&gt;</p>
+        <p class="azul-puro" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 24pt; text-align: left; margin-bottom: 0.5cm"><span style="color: #0084d1"><span class="tab">	</span></span>&lt;/html&gt;</p>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 6: Nuestra primera página web (2) ================= -->
+    <section class="slide contenido" id="d6">
+      <h2 class="titulo">Nuestra primera página web (2)</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.335cm">
+        <ul class="n1" style="font-size: 22pt">
+          <li>Todo documento <strong style="color: #f58220">HTML</strong> comienza con la etiqueta <strong class="azul-puro"><code>&lt;html&gt;</code></strong> y finaliza con<code> </code><strong class="azul-puro"><code>&lt;/html&gt;</code></strong>.</li>
+          <li>Se divide en dos secciones: el encabezado o cabecera (<strong class="azul-puro"><code>head</code></strong>) y el cuerpo (<strong class="azul-puro"><code>body</code></strong>).
+            <ul class="n2" style="font-size: 21pt">
+              <li style="margin-bottom: 0.374cm"><span class="naranja">Head:</span> contiene información sobre el documento, tales como el título y metainformación para describir el contenido.</li>
+              <li style="margin-bottom: 0.374cm"><span class="naranja">Body:</span> almacena el contenido del documento. Es decir, lo que será mostrado en la ventana del navegador.</li>
+            </ul>
+          </li>
+          <li>Cada <span class="naranja">tag</span> se compone de un nombre seguido (opcionalmente) de una lista de atributos. Todo esto dentro de los símbolos <strong class="azul-puro"><code>&lt;</code></strong> y <strong class="azul-puro"><code>&gt;</code></strong>.</li>
+          <li>Esta información <strong class="rojo">no</strong> se muestra en el browser.</li>
+          <li>Generalmente, el nombre de un <span class="naranja">tag</span> es una abreviatura de su funcionalidad.</li>
+          <li>Los nombres de los <span class="naranja">tags</span> <strong class="rojo"><em>no son case sensitive.</em></strong> O sea, es lo mismo <code> </code><strong class="azul-puro"><code>&lt;BODY&gt;</code></strong> que<code> </code><strong class="azul-puro"><code>&lt;body&gt;</code></strong>.
+            <ul class="n2">
+              <li style="font-size: 21pt"><span style="font-size: 22pt">No obstante algunas versiones del estándar </span><strong class="rojo"><em>exigen</em></strong> que los nombres de las etiquetas se escriban en <strong class="rojo"><em>minúsculas</em></strong>.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 7: Elementos contenedores ================= -->
+    <section class="slide contenido" id="d7">
+      <div class="forma" style="left: 1.242cm; top: 1.518cm; width: 25.443cm; height: 2.337cm; background: rgba(221, 221, 221, 0.80); border: 1px solid #666666"></div>
+      <h2 class="titulo">Elementos contenedores</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.145cm">
+        <ul class="n1" style="font-size: 24pt">
+          <li>Los <strong class="naranja">elementos contenedores</strong> o <strong class="naranja">elementos no vacíos</strong>, son aquellos que tienen un <strong class="rojo">tag de inicio</strong> o apertura y un <strong class="rojo">tag de cierre</strong>.</li>
+          <li>El texto comprendido dentro de los <strong class="rojo">tags</strong> seguirá las instrucciones del mismo.</li>
+          <li>Un <span class="naranja">tag de cierre </span>tiene el mismo nombre que su correspondiente <span class="naranja">tag de apertura</span> precedido por “<span class="azul-puro">/</span>”.</li>
+          <li>Los <span class="naranja">tags de cierre </span>no llevan atributos.</li>
+          <li>Por ejemplo:
+            <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 22pt; text-align: center">Es una tarde <span class="azul-puro">&lt;strong&gt;</span>lluviosa<span class="azul-puro">&lt;/strong&gt;</span>.</p>
+            <p style="font-size: 24pt">Resultará en:</p>
+            <p style="font-size: 24pt; text-align: center">Es una tarde <strong>lluviosa</strong>.</p>
+            <p><br></p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 8: Elementos independientes ================= -->
+    <section class="slide contenido" id="d8">
+      <h2 class="titulo">Elementos independientes</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.145cm">
+        <ul class="n1" style="font-size: 24pt">
+          <li>Algunos pocos <span class="naranja">tags</span> no tienen su <span class="naranja">tag</span> de cierre.
+            <ul class="n2" style="font-size: 22pt">
+              <li>Esto se debe a que su función es ubicar elementos individuales en la página.</li>
+              <li style="margin-bottom: 0.374cm">Por ejemplo: el <span class="naranja">tag</span> de imagen <strong class="azul-puro"><code>&lt;img&gt;</code></strong> hace referencia a un gráfico que se debe mostrar en la página.</li>
+              <li style="margin-bottom: 0.374cm">Otros <span class="naranja">tags independientes</span> son <strong class="azul-puro"><code>&lt;br/&gt;</code></strong><code class="azul-puro"> </code><strong>line break</strong> (salto de línea) y <strong class="azul-puro"><code>&lt;hr/&gt;</code></strong><code> </code>de <strong>horizontal rule</strong> (regla horizontal).</li>
+            </ul>
+          </li>
+          <li>Las versiones más restrictivas de <span style="color: #f58220">HTML</span> exigen que los <span class="naranja" style="font-size: 20pt">tags</span> independientes lleven el símbolo “<span class="azul-puro">/</span>” antes de finalizar. Es decir: <strong class="azul-puro"><code>&lt;br&gt;</code></strong><code> </code>se escribiría <strong class="azul-puro"><code>&lt;br/&gt;</code></strong>.</li>
+          <li>Los elementos independientes son conocidos también como <span class="naranja">elementos vacíos</span>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 9: Atributos ================= -->
+    <section class="slide contenido" id="d9">
+      <h2 class="titulo">Atributos</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.145cm">
+        <ul class="n1" style="font-size: 24pt">
+          <li>Los <span class="naranja">atributos</span> son agregados a un <span class="naranja">elemento</span> para extender o modificar la acción que este realiza.</li>
+          <li>Se pueden agregar múltiples atributos a un único <span class="naranja">tag</span><span class="naranja" style="font-size: 20pt">.</span> Los <span class="naranja">atributos </span><em>(si existen)</em> se ubican a continuación del nombre del <span class="naranja">tag</span> de apertura separados por espacios. El orden de aparición no es incidente.</li>
+          <li>La mayoría de los <span class="naranja">atributos</span> toman valores, que se especifican ubicando el símbolo “<strong style="color: #008000"><code>=</code></strong>”  inmediatamente después de su nombre.</li>
+          <li>Los <span class="naranja">valores</span> están limitados a <strong class="rojo">1024</strong> caracteres y en <em class="rojo">ocasiones</em> son <strong class="rojo">case sensitive</strong>.</li>
+          <li>Es buena práctica que los valores aparezcan encerrados entre comillas dobles. Ejemplo: <strong class="azul-puro" style="font-size: 18pt"><code>&lt;img </code></strong><strong style="font-size: 18pt; color: #009900"><code>src=</code></strong><strong style="font-size: 18pt; color: #ff950e"><code>"fcad.jpg"</code></strong><strong style="font-size: 18pt"><code> </code></strong><strong style="font-size: 18pt; color: #009900"><code>align=</code></strong><strong style="font-size: 18pt; color: #ff950e"><code>"right"</code></strong><strong style="font-size: 18pt"><code> </code></strong><strong style="font-size: 18pt; color: #009900"><code>width=</code></strong><strong style="font-size: 18pt; color: #ff950e"><code>"45px"</code></strong><strong style="font-size: 18pt"><code> </code></strong><strong style="font-size: 18pt; color: #009900"><code>height=</code></strong><strong style="font-size: 18pt; color: #ff950e"><code>"60px"</code></strong><strong class="azul-puro" style="font-size: 18pt"><code>/&gt;</code></strong></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 10: Análisis de documentos HTML ================= -->
+    <section class="slide contenido" id="d10">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">Análisis de documentos HTML</h2>
+      <img class="imagen" src="img/d10-imagen1.png" alt="" style="left: 1.428cm; top: 2.286cm; width: 25.134cm; height: 10.668cm">
+    </section>
+
+    <!-- ================= Diapositiva 11: Análisis de documentos HTML ================= -->
+    <section class="slide contenido" id="d11">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">Análisis de documentos HTML</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.145cm">
+        <ul class="n1">
+          <li style="font-size: 26pt">El estándar <span style="color: #f58220">HTML</span> exige que el documento esté comprendido en el contenedor<code> </code><strong class="azul-puro"><code>&lt;html&gt;</code></strong>.</li>
+          <li style="font-size: 26pt">A pesar de ello, la mayoría de los <strong class="rojo"><em>browsers</em></strong> pueden desplegar los contenidos de un documento incluso si estos <span class="violeta">tags</span> se omiten.</li>
+          <li style="font-size: 26pt">Todos los documentos <span style="color: #f58220">HTML</span> están compuestos por dos estructuras principales: <strong class="azul-puro"><code>head</code></strong> y <strong class="azul-puro"><code>body</code></strong>.
+            <ul class="n2">
+              <li style="font-size: 24pt">La excepción ocurre cuando el documento contiene un frameset en lugar del <strong class="azul-puro"><code>body</code></strong>.</li>
+            </ul>
+          </li>
+          <li style="font-size: 24pt">No obstante la primera línea de nuestro documento no es<code> </code><strong class="azul-puro" style="font-size: 26pt"><code>&lt;html&gt; </code></strong>es <strong class="gris" style="font-size: 26pt"><code>&lt;!DOCTYPE html&gt;</code></strong></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 12: DOCTYPE ================= -->
+    <section class="slide contenido" id="d12">
+      <h2 class="titulo">DOCTYPE</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.335cm">
+        <ul class="n1" style="font-size: 21pt">
+          <li>La declaración <strong class="naranja" style="font-size: 20pt"><code>DOCTYPE</code></strong> no es un tag <span style="color: #f58220">HTML</span>.</li>
+          <li>Se trata de una instrucción que informa al <span class="naranja">browser</span> la <span class="rojo">versión</span> del lenguaje de marcado en el cual la página está escrita.</li>
+          <li><strong class="naranja"><code>DOCTYPE</code></strong> debería aparecer al principio de todo documento <span style="color: #f58220">HTML</span>. Antes del tag <strong class="azul-puro"><code>&lt;html&gt;</code></strong>.</li>
+          <li class="naranja"><strong><code>DOCTYPE</code></strong><span class="negro"> se refiere a un </span>Document Type Definition (DTD)<span class="negro">.</span>
+            <ul class="n2">
+              <li style="font-size: 21pt">Un <span class="naranja">DTD</span> especifica las reglas para el lenguaje de marcado, para que los browsers puedan mostrar el contenido correctamente.</li>
+            </ul>
+          </li>
+          <li>Cuando abre una página web, nuestro navegador:
+            <ul class="n2" style="font-size: 20pt">
+              <li>Buscará la declaración <strong class="naranja"><code>DOCTYPE</code></strong>.</li>
+              <li>La examinará para determinar qué estándares usa la página web.</li>
+              <li>Esta información determinará cómo el <span class="naranja">código HTML</span> es interpretado y cómo la página será mostrada en la pantalla.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 13: DOCTYPE (2) ================= -->
+    <section class="slide contenido" id="d13">
+      <h2 class="titulo">DOCTYPE (2)</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 12.954cm">
+        <ul class="n1" style="font-size: 24pt">
+          <li>Con algunas de estas declaraciones <strong class="naranja"><code>DOCTYPE</code></strong> podemos encontrarnos al analizar un documento <span style="color: #f58220">HTML</span>.
+            <ul class="n2 violeta" style="font-size: 24pt">
+              <li>HTML 4.01:
+                <ul class="n3">
+                  <li style="font-weight: bold; font-family: var(--fuente-codigo); color: #5983b0">&lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd"&gt;</li>
+                </ul>
+              </li>
+              <li>XHTML 1.0:
+                <ul class="n3">
+                  <li style="font-weight: bold; font-family: var(--fuente-codigo); color: #5983b0">&lt;!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"&gt;</li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+          <li>Sin embargo, durante el curso trabajaremos siempre con <span style="color: #f58220">HTML5</span>:
+            <ul class="n2">
+              <li class="sin-vineta">
+                <ul class="n3">
+                  <li style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt; color: #5983b0">&lt;!DOCTYPE html&gt;</li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 14: Head ================= -->
+    <section class="slide contenido" id="d14">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">Head</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.335cm">
+        <ul class="n1" style="font-size: 24pt">
+          <li>El encabezado de un documento <span style="color: #f58220">HTML</span> está definido por el tag <strong class="azul-puro"><code>&lt;head&gt;</code></strong>, contiene información que describe un documento <span style="color: #f58220">HTML</span>.</li>
+          <li><strong class="azul-puro"><code>&lt;head&gt;</code></strong> no tiene atributos, sirve como <strong>contenedor</strong> de otros tags que ayudan a <strong class="rojo"><em>definir</em></strong> y <strong class="rojo"><em>administrar</em></strong> los contenidos del documento. Algunos de esos tags son:
+            <ul class="n2" style="font-size: 24pt">
+              <li><strong class="azul-puro"><code>&lt;title&gt;</code></strong>: provee una descripción del contenido de la página. Es importante incluirlo (Se muestra en <span style="color: #008000">Favoritos</span> y <span style="color: #008000">Motores de búsqueda</span>).</li>
+              <li><strong class="azul-puro"><code>&lt;link&gt;</code></strong>: define una relación entre el documento actual y otro. Principalmente se lo utiliza para vincular el documento con <span class="naranja">Hojas de Estilo en Cascada (CSS)</span>.</li>
+              <li><strong class="azul-puro"><code>&lt;script&gt;</code></strong>: Si bien <strong style="color: #ff0000">NO SE RECOMIENDA</strong>, scripts <strong class="naranja">JavaScript</strong> y VBScript pueden ser agregados al documento dentro de su encabezado.</li>
+              <li><strong class="azul-puro"><code>&lt;meta&gt;</code></strong>: proveen información sobre el documento. Por ejemplo: palabras claves y descripciones que usan los motores de búsqueda.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 15: Body ================= -->
+    <section class="slide contenido" id="d15">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">Body</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.335cm">
+        <ul class="n1" style="font-size: 24pt">
+          <li>El cuerpo de un <span style="color: #f58220">documento</span> <span style="color: #f58220">HTML</span> está delimitado por  los tags <strong class="azul-puro"><code>&lt;body&gt;</code></strong> y <strong class="azul-puro"><code>&lt;/body&gt;</code></strong>.</li>
+          <li>Incluye los contenidos de un documento. Es decir lo que se quiere mostrar en la ventana del <strong>browser</strong>.</li>
+          <li>El contenedor <strong class="azul-puro"><code>&lt;body&gt;</code></strong><code> </code>puede consistir en unos pocos párrafos de texto, una imagen simple o complejas combinaciones de texto, imágenes, tablas y objetos multimedia.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 16: Etiquetas de Texto ================= -->
+    <section class="slide contenido" id="d16">
+      <h2 class="titulo">Etiquetas de Texto</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.335cm">
+        <ul class="n1" style="font-size: 21pt">
+          <li>Los <span class="naranja">Párrafos</span> y <span class="naranja">Encabezamientos (Headings)</span> son considerados junto con las <strong>listas</strong> y <strong>enumeraciones</strong> elementos de <strong class="rojo"><em>nivel de bloque</em></strong> o <strong class="rojo"><em>Block-Level Elements</em></strong>.</li>
+          <li>Son siempre formateados por el <strong class="rojo">browser</strong> con un salto de línea antes y después, agregando espacios adicionales arriba y debajo del elemento.</li>
+          <li>Las etiquetas de texto son: <strong>párrafos</strong>, los <strong>encabezados </strong>y las <strong>citas (blockquotes)</strong>.</li>
+          <li>Las etiquetas de texto se encuentran relacionadas con fuentes, diferentes formas de representación de texto (tamaño, negritas, subrayados, etcétera) y también en lo referente a acrónimos y abreviaturas entre otras características de <span style="color: #f58220">HTML</span>.</li>
+          <li>Sin embargo, muchas etiquetas han sido reemplazadas por propiedades <span style="color: #f58220">CSS</span> y su uso es desaconsejado.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 17: Etiquetas de Texto (2) ================= -->
+    <section class="slide contenido" id="d17">
+      <h2 class="titulo">Etiquetas de Texto (2)</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.335cm">
+        <ul class="n1" style="font-size: 24pt">
+          <li><span class="naranja">Párrafos</span>: Los tags <strong class="azul-puro"><code>&lt;p&gt;</code></strong><code> </code>y <strong class="azul-puro"><code>&lt;/p&gt;</code></strong> denotan el principio y  final de un párrafo cuando es usado como contenedor.
+            <ul class="n2" style="font-size: 22pt">
+              <li>Muchos <strong>browsers</strong> permiten que el tag <strong class="azul-puro" style="font-size: 24pt"><code>&lt;p&gt;</code></strong> sea usado sin su correspondiente tag de cierre abriendo un nuevo párrafo.</li>
+              <li>El método de usar contenedores es recomendado, sobre todo cuando se usan <span class="naranja">Hojas de Estilo</span>.</li>
+            </ul>
+          </li>
+          <li><span class="naranja">Headings</span>: Son mostrados en negrita, saltos de línea automáticos y un espacio extra abajo y arriba.
+            <ul class="n2" style="font-size: 22pt">
+              <li>Existen seis niveles de encabezados que van desde <strong class="azul-puro"><code>h1</code></strong> hasta <strong class="azul-puro"><code>h6</code></strong>.</li>
+              <li>Los <strong>browsers</strong> muestran los encabezados con un tamaño de fuente descendente. Es decir, <strong class="azul-puro"><code>h1</code></strong> tiene fuente más grande que <strong class="azul-puro"><code>h2</code></strong>, <strong class="azul-puro"><code>h2</code></strong> que <strong class="azul-puro"><code>h3</code></strong>, etc.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 18: Etiquetas de Texto (3) ================= -->
+    <section class="slide contenido" id="d18">
+      <h2 class="titulo">Etiquetas de Texto (3)</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.145cm">
+        <ul class="n1">
+          <li style="font-size: 24pt">Otras etiquetas de texto:
+            <ul class="n2" style="font-size: 22pt">
+              <li><strong class="azul-puro"><code>&lt;b&gt;</code></strong><strong><code>...</code></strong><strong class="azul-puro"><code>&lt;/b&gt;</code></strong>: permite definir un texto en negrita. <span style="color: #ed1c24">No usar.</span></li>
+              <li><strong class="azul-puro"><code>&lt;i&gt;</code></strong><strong><code>...</code></strong><strong class="azul-puro"><code>&lt;/i&gt;</code></strong>: define un texto en cursiva. <span style="color: #ed1c24">No usar.</span></li>
+              <li><strong class="azul-puro"><code>&lt;u&gt;</code></strong><strong><code>...</code></strong><strong class="azul-puro"><code>&lt;/u&gt;</code></strong>: define un texto en subrayado. <span style="color: #ed1c24">No usar.</span></li>
+              <li><strong class="azul-puro"><code>&lt;ins&gt;</code></strong><strong><code>...</code></strong><strong class="azul-puro"><code>&lt;/ins&gt;</code></strong>: define un texto insertado. <span style="color: #ed1c24">No usar.</span></li>
+              <li><strong class="azul-puro"><code>&lt;del&gt;</code></strong><strong><code>...</code></strong><strong class="azul-puro"><code>&lt;/del&gt;</code></strong>: define un texto eliminado. <span style="color: #ed1c24">No usar.</span></li>
+              <li><strong class="azul-puro"><code>&lt;sub&gt;</code></strong><strong><code>...</code></strong><strong class="azul-puro"><code>&lt;/sub&gt;</code></strong>: permite definir un subíndice. <span style="color: #ed1c24">No usar.</span></li>
+              <li><strong class="azul-puro"><code>&lt;sup&gt;</code></strong><strong><code>...</code></strong><strong class="azul-puro"><code>&lt;/sup&gt;</code></strong>: permite definir un superíndice. <span style="color: #ed1c24">No usar.</span></li>
+              <li><strong class="azul-puro"><code>&lt;em&gt;</code></strong><strong><code>...</code></strong><strong class="azul-puro"><code>&lt;/em&gt;</code></strong>: permite destacar con énfasis un texto.</li>
+              <li><strong class="azul-puro"><code>&lt;strong&gt;</code></strong><strong><code>...</code></strong><strong class="azul-puro"><code>&lt;/strong&gt;</code></strong>: permite destacar con énfasis fuerte un texto.</li>
+              <li><strong class="azul-puro"><code>&lt;abbr&gt;</code></strong><strong><code>...</code></strong><strong class="azul-puro"><code>&lt;/abbr&gt;</code></strong>: se emplea para definir acrónimos.</li>
+              <li><strong class="azul-puro"><code>&lt;pre&gt;</code></strong><strong><code>...</code></strong><strong class="azul-puro"><code>&lt;/pre&gt;</code></strong>: Las líneas contenidas entre los tags se muestran como están en el archivo <span style="color: #f58220">HTML</span> fuente (<strong class="rojo"><em>incluye espaciados multiples y saltos de línea</em></strong>). Generalmente es mostrado en una fuente <strong>monoespaciada</strong> como por ejemplo <strong>Courier</strong>.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 19: Listas y Enumeraciones ================= -->
+    <section class="slide contenido" id="d19">
+      <h2 class="titulo">Listas y Enumeraciones</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.145cm">
+        <ul class="n1" style="font-size: 24pt">
+          <li>La especificación original de <span style="color: #f58220">HTML</span> incluyó tags para definir  5 elementos del tipo de listas: <strong>Listas ordenadas, listas no ordenadas (viñetas)</strong>, listas de definiciones, menúes, listas de directorios.</li>
+          <li>Las listas de directorio (<strong class="azul-puro"><code>&lt;dir&gt;</code></strong>) y de menú (<strong class="azul-puro"><code>&lt;menu&gt;</code></strong>) se han declarado <strong class="rojo">obsoletas</strong> en las nuevas versiones del estándar.</li>
+          <li>Las <strong>listas</strong> y los <strong>ítems </strong>que contienen son <strong class="rojo">Block-Level Elements</strong>, esto quiere decir que espacios de línea serán agregados automáticamente antes y después de ellos.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 20: Listas no ordenadas ================= -->
+    <section class="slide contenido" id="d20">
+      <h2 class="titulo">Listas no ordenadas</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 12.954cm">
+        <ul class="n1" style="font-size: 24pt">
+          <li>Una <span class="naranja">lista no ordenada</span> se utiliza para mostrar una colección de ítems relacionados que <strong>no</strong> deben aparecer en un orden particular.</li>
+          <li>Las listas son dibujadas con una identación precedidas de una <strong>viñeta</strong> por cada ítem (<span class="rojo">Lo hace el </span><strong class="rojo">browser</strong>).</li>
+          <li>El tipo de <strong>viñeta</strong> se puede cambiar a través del atributo <strong style="color: #00a933"><code>type</code></strong><strong>.</strong></li>
+          <li>Los ítems se especifican a través de los tags <strong class="azul-puro"><code>&lt;li&gt; </code></strong>y <strong class="azul-puro"><code>&lt;/li&gt;</code></strong>.</li>
+        </ul>
+      </div>
+      <div class="marco tabla-nativa" style="left: 5.246cm; top: 10.119cm; width: 15.264cm; height: 4.119cm">
+        <table>
+          <colgroup>
+            <col style="width: 7.643cm">
+            <col style="width: 7.622cm">
+          </colgroup>
+          <thead>
+            <tr style="height: 1.378cm">
+              <th style="font-size: 13.5pt">
+                <p style="text-align: center">HTML</p>
+              </th>
+              <th style="font-size: 13.5pt">
+                <p style="text-align: center">Browser</p>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="height: 2.742cm">
+              <td style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 13.5pt">
+                <p class="azul-puro">&lt;ul&gt;</p>
+                <p class="azul-puro">&nbsp;&nbsp;&lt;li&gt;<span class="negro">Item 1</span>&lt;/li&gt;</p>
+                <p class="azul-puro">&nbsp;&nbsp;&lt;li&gt;<span class="negro">Item 2</span>&lt;/li&gt;</p>
+                <p class="azul-puro">&lt;/ul&gt;</p>
+              </td>
+              <td style="font-size: 13.5pt">
+                <ul class="n1" style="--sangria: 0.6cm; --vineta-color: currentColor; --vineta-tam: 45%">
+                  <li>Item 1</li>
+                  <li>Item 2</li>
+                </ul>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 21: Listas ordenadas (Enumeraciones) ================= -->
+    <section class="slide contenido" id="d21">
+      <h2 class="titulo">Listas ordenadas (Enumeraciones)</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.145cm">
+        <ul class="n1" style="font-size: 20pt">
+          <li>Las <strong>listas ordenadas</strong> son usadas cuando mantener la secuencia de los ítems es importante.</li>
+          <li>Son mostradas en una identación con un número (<em class="rojo">automáticamente insertado por el</em><strong class="rojo"><em> browser</em></strong>) precediendo a cada ítem de la lista.</li>
+          <li>Este tipo de listas siguen la misma estructura básica que las listas desordeandas: la lista completa está contenida por los tags <strong class="azul-puro"><code>&lt;ol&gt;</code></strong> y <strong class="azul-puro"><code>&lt;/ol&gt;</code></strong> y cada ítem individual se indica usando el tag <strong class="azul-puro"><code>&lt;li&gt;</code></strong> y <strong class="azul-puro"><code>&lt;/li&gt;</code></strong>.</li>
+          <li>El esquema de números puede ser modificado.
+            <p><br></p>
+          </li>
+        </ul>
+      </div>
+      <div class="marco tabla-nativa" style="left: 5.418cm; top: 9.77cm; width: 15.264cm; height: 4.366cm">
+        <table>
+          <colgroup>
+            <col style="width: 7.63cm">
+            <col style="width: 7.635cm">
+          </colgroup>
+          <thead>
+            <tr style="height: 1.383cm">
+              <th style="font-size: 13.5pt">
+                <p style="text-align: center">HTML</p>
+              </th>
+              <th style="font-size: 13.5pt">
+                <p style="text-align: center">Browser</p>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="height: 2.984cm">
+              <td style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 16pt">
+                <p class="azul-puro">&lt;ol&gt;</p>
+                <p class="azul-puro">&nbsp;&nbsp;&lt;li&gt;<span class="negro">Item 1</span>&lt;/li&gt;</p>
+                <p class="azul-puro">&nbsp;&nbsp;&lt;li&gt;<span class="negro">Item 2</span>&lt;/li&gt;</p>
+                <p class="azul-puro">&lt;/ol&gt;</p>
+              </td>
+              <td style="font-size: 16pt">
+                <ul class="n1" style="--sangria: 0; --vineta-color: currentColor; --vineta-tam: 45%">
+                  <li class="sin-vineta"><br>
+                    <p>Item 1</p>
+                    <p>Item 2</p>
+                  </li>
+                </ul>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 22: Enlaces – Links ================= -->
+    <section class="slide contenido" id="d22">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">Enlaces – Links</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 12.838cm">
+        <ul class="n1" style="font-size: 24pt">
+          <li>Clasifican como enlaces los elementos que nos permiten enlazar un documento con otro. Este conjunto está comprendido por: <strong>Tag anchor, Area, Map</strong>.</li>
+          <li>El <span class="naranja">tag anchor</span> es el de uso más común.</li>
+          <li>Se define mediante los tags<code> </code><strong class="azul-puro"><code>&lt;a&gt;</code></strong><code>...</code><strong class="azul-puro"><code>&lt;/a&gt;</code></strong>.</li>
+          <li>Además de permitir vincular un documento con otro, un <span class="naranja">anchor tag</span> sirve también para rotular un fragmento (también llamado <span class="naranja">anchor nominado</span>), que es usado como una referencia para vincular un punto en particular de un documento <span style="color: #f58220">HTML</span>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 23: Enlaces – Links (3) ================= -->
+    <section class="slide contenido" id="d23">
+      <h2 class="titulo">Enlaces – Links (3)</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.335cm">
+        <ul class="n1">
+          <li style="font-size: 21pt">Los atributos más importantes del <span class="violeta">tag anchor</span>.
+            <ul class="n2" style="font-size: 20pt">
+              <li style="margin-bottom: 0.374cm"><strong style="color: #008000"><code>href=</code></strong><strong style="color: #ff950e"><code>"url"</code></strong>: Especifica la <span class="violeta" style="font-size: 21pt">URL</span> destino.</li>
+              <li><strong style="color: #008000"><code>name=</code></strong><strong style="color: #ff950e"><code>"texto"</code></strong>: Ubica un identificador de fragmento en un documento <span style="color: #f58220">HTML</span>.</li>
+              <li><strong style="color: #008000"><code>title=</code></strong><strong style="color: #ff950e"><code>"texto"</code></strong>: Título para el documento destino. Se ve como un tooltip.</li>
+              <li><strong style="color: #008000"><code>target=</code></strong><strong style="color: #ff950e"><code>"texto"</code></strong>: Especifica  el nombre de una ventana o frame en el cual el documento destino debe ser mostrado.</li>
+              <li><strong style="color: #008000"><code>accesskey=</code></strong><strong style="color: #ff950e"><code>"character"</code></strong>: Asigna una tecla (atajo de teclado) al enlace.</li>
+              <li><strong style="color: #008000"><code>tabindex=</code></strong><strong style="color: #ff950e"><code>"number"</code></strong>: Especifica la posición del elemento actual en el orden de tabulación del documento actual. Debe tener un valor entre <strong class="rojo"><code>0</code></strong> y <strong class="rojo"><code>32767</code></strong>.</li>
+            </ul>
+          </li>
+          <li style="font-size: 20pt">Ejemplo:
+            <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt; color: #ffa500; text-align: left"><span class="azul-puro">&lt;a </span><span style="color: #008000">href=</span>"http://www.fcad.uner.edu.ar" <span style="color: #008000">title=</span>"Inicio" <span style="color: #008000">target=</span>"_blank"<span class="azul-puro">&gt;</span><span class="negro">FCAD</span><span class="azul-puro">&lt;/a&gt;</span></p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 24: URLs Absolutas ================= -->
+    <section class="slide contenido" id="d24">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">URLs Absolutas</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 24pt">
+          <li>Una <span class="naranja">URL</span> absoluta está formada por:
+            <ul class="n2" style="font-size: 24pt">
+              <li>Un esquema (opcional).</li>
+              <li>El nombre del host.</li>
+              <li>Una ruta.</li>
+              <li>Un nombre de archivo específico (opcional).</li>
+            </ul>
+          </li>
+          <li>Cuando se vincula un documento con otros servidores<strong class="rojo"> se necesita usar una URL absoluta</strong>.</li>
+          <li>El siguiente es un ejemplo de un link con una <span class="violeta">URL</span> absoluta:</li>
+        </ul>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt; color: #ff950e; text-align: center"><span class="azul-puro">&lt;a </span><span style="color: #008000">href=</span>"<a href="http://www.littlechair.com/web/index.html" target="_blank" rel="noopener">http://www.littlechair.com/web/index.html</a>"<span class="azul-puro" style="font-size: 18pt">&gt;</span><span class="negro" style="font-size: 18pt">...</span><span class="azul-puro" style="font-size: 18pt">&lt;/a&gt;</span></p>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 25: URLs Relativas ================= -->
+    <section class="slide contenido" id="d25">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">URLs Relativas</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 9.135cm">
+        <ul class="n1" style="font-size: 24pt">
+          <li>Un <span class="naranja">URL</span> relativo provee un puntero a otro documento relativo a la localización del documento actual.</li>
+          <li>La sintaxis está basada en estructuras de rutas relativas del sistema operativo Unix.</li>
+          <li style="font-weight: bold; font-family: var(--fuente-codigo); color: #ff950e"><span class="negro" style="font-weight: normal; font-family: var(--fuente-texto)">Ejemplo: </span><span class="azul-puro">&lt;a </span><span style="color: #008000">href=</span>"index.html"<span class="azul-puro">&gt;</span><span class="negro">...</span><span class="azul-puro">&lt;/a&gt;</span></li>
+          <li style="font-weight: bold; font-family: var(--fuente-codigo); color: #ff950e"><span class="negro" style="font-weight: normal; font-family: var(--fuente-texto)">Ejemplo: </span><span class="azul-puro">&lt;a </span><span style="color: #008000">href=</span>"../prog4/index.html"<span class="azul-puro">&gt;</span><span class="negro">...</span><span class="azul-puro">&lt;/a&gt;</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 26: Tablas ================= -->
+    <section class="slide contenido" id="d26">
+      <h2 class="titulo">Tablas</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.145cm">
+        <ul class="n1">
+          <li style="font-size: 22pt">A pesar de que no existe una clasificación las <strong class="naranja">tablas</strong> pueden usarse de las siguientes formas:
+            <ul class="n2" style="font-size: 20pt">
+              <li><span class="naranja">Tabla de Datos</span>: este tipo de tabla es la más básica y es el propósito con el cual fue diseñado el tag por los creadores de <span style="color: #f58220">HTML</span>. Contiene filas y columnas con datos textuales.</li>
+              <li><span class="naranja">Alineamiento del Texto</span>: Las tablas son frecuentemente usadas para crear efectos como columnas identación y espacio libre. <strong class="rojo">No recomendable.</strong></li>
+              <li><span class="naranja">Plantilla de página</span>: Muchos diseñadores Web usan grandes estructuras de tablas como contenedor para darle estructura a su página. <strong class="rojo">No recomendable.</strong></li>
+              <li><span class="naranja">Contenedor multiparte de imágenes</span>: Las tablas pueden ser usadas para mantener un gran gráfico que ha sido dividido en secciones para generar animaciones y efectos.  <strong class="rojo">No recomendable.</strong></li>
+            </ul>
+          </li>
+        </ul>
+        <p><br></p>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 27: Tablas – Estructura básica ================= -->
+    <section class="slide contenido" id="d27">
+      <h2 class="titulo">Tablas – Estructura básica</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 9.135cm">
+        <ul class="n1" style="font-size: 24pt">
+          <li>En su forma más básica las <strong class="violeta">tablas</strong> están formadas por celdas, organizadas en filas y columnas.</li>
+          <li>Se pueden controlar las características de toda la tabla a distintos niveles (de tabla, filas y celdas individuales).
+            <ul class="n2">
+              <li style="font-size: 24pt">Actualmente no existe forma de controlar las columnas como grupo.</li>
+            </ul>
+          </li>
+          <li>Las etiquetas que se utilizan para describir una <strong>tabla</strong> son <strong class="azul-puro"><code>&lt;table&gt;</code></strong><code>,</code><code class="azul-puro"> </code><strong class="azul-puro"><code>&lt;thead&gt;</code></strong><code>, </code><strong class="azul-puro"><code>&lt;tbody&gt;</code></strong><code>, </code><strong class="azul-puro"><code>&lt;tfoot&gt;</code></strong><code>, </code><strong class="azul-puro"><code>&lt;tr&gt;</code></strong><code>, </code><strong class="azul-puro"><code>&lt;th&gt;</code></strong> y <strong class="azul-puro"><code>&lt;td&gt;</code></strong>.</li>
+        </ul>
+        <p><br></p>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 28: Bibliografía ================= -->
+    <section class="slide contenido" id="d28">
+      <h2 class="titulo">Bibliografía</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 22pt">
+          <li><strong class="naranja">Libro: </strong>Web Design in a Nutshell (1ra Edición) (Caps: 1, 5, 6, 7, 8, 9, 10).
+            <ul class="n2">
+              <li style="font-size: 22pt">Jennifer Niederst. O’Reilly. 2008</li>
+            </ul>
+          </li>
+          <li><strong class="naranja">Libro:</strong> Creating Web Sites Bible 3rd Ed.
+            <ul class="n2">
+              <li style="font-size: 22pt">Philip Crowder, David A. Crowder. Wiley Publishing Inc. 2008.</li>
+            </ul>
+          </li>
+          <li><strong class="naranja">Web: </strong>W3schools
+            <ul class="n2">
+              <li style="font-size: 22pt"><a href="http://www.w3schools.com/" target="_blank" rel="noopener">http://www.w3schools.com</a>.</li>
+            </ul>
+          </li>
+          <li><strong class="naranja">Libro:</strong> HTML5 Foundations, 2013
+            <ul class="n2">
+              <li style="font-size: 22pt">Matt West. Wiley. 2013</li>
+            </ul>
+          </li>
+          <li><strong class="naranja">Libro:</strong> Randy Connolly, Ricardo Hoar. <em>Fundamentals of Web Development. </em>3rd Ed. Pearson. 2022.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

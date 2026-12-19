@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>U3-03 - Node Internals (con actividades)</title>
+  <link rel="stylesheet" href="../assets/css/presentacion.css">
+  <link rel="stylesheet" href="../assets/css/actividades.css">
+  <script src="../assets/js/actividades.js" defer></script>
+  <script src="../assets/js/presentacion.js" defer></script>
+</head>
+<body data-pie="2026 – Segundo Cuatrimestre" data-curso="Programación IV">
+  <main class="presentacion">
+
+    <!-- ================= Diapositiva 1: Componentes internos de Node.js ================= -->
+    <section class="slide portada" id="d1">
+      <h1 class="titulo">Componentes internos de Node.js</h1>
+      <div class="subtitulo">
+        <p style="font-weight: bold; font-size: 20pt"><br></p>
+        <p style="font-weight: bold; font-size: 20pt">Unidad N.º 4 – Concurrencia y programación paralela</p>
+        <p>Programación IV - Licenciatura en Sistemas</p>
+        <p>Facultad de Ciencias de la Administración - Universidad Nacional de Entre Ríos</p>
+        <p style="font-size: 20pt"><br></p>
+      </div>
+      <img class="imagen" src="../assets/img/logo-uner.png" alt="" style="left: 0.762cm; top: 0.641cm; width: 12.786cm; height: 4.068cm">
+      <img class="imagen logo-prog4" src="../assets/img/logo-prog4.png" alt="Programación IV" style="left: 20.62cm; top: 0.641cm; width: 6.481cm; height: 3.903cm">
+    </section>
+
+    <!-- ================= Diapositiva 2: Objetivos de la clase ================= -->
+    <section class="slide contenido" id="d2">
+      <h2 class="titulo">Objetivos de la clase</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.514cm; width: 25.016cm; height: 13.145cm">
+        <ul class="n1" style="font-weight: bold; font-size: 24pt">
+          <li>Objetivos
+            <ul class="n2" style="font-size: 20pt">
+              <li>Explicar cómo Node ejecuta código asincrónico con un solo hilo.</li>
+              <li>Describir el rol de V8, libuv y el event loop.</li>
+              <li>Predecir el orden en que se ejecuta un código asincrónico.</li>
+            </ul>
+          </li>
+          <li>Temas a desarrollar:
+            <ul class="n2" style="font-size: 16pt">
+              <li style="margin-bottom: 0.3cm">Concurrencia y paralelismo: conceptos y diferencias.</li>
+              <li style="margin-bottom: 0.3cm">Modelos de concurrencia: hilos y memoria compartida, paso de mensajes, <span class="naranja-claro">event loop ✓</span> y programación asincrónica, worker threads en Node.js.</li>
+              <li style="margin-bottom: 0.3cm">Sincronización en memoria compartida: condiciones de carrera, exclusión mutua, locks y semáforos.</li>
+              <li style="margin-bottom: 0.3cm">Algoritmos paralelos: divide y vencerás y fork-join.</li>
+              <li style="margin-bottom: 0.3cm">Medición del rendimiento: aceleración (speedup), eficiencia y ley de Amdahl.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 3: ¿Qué pasa con nuestra API si hacemos 50 logins al mismo tiempo? ================= -->
+    <section class="slide contenido" id="d3">
+      <h2 class="titulo">¿Qué pasa con nuestra API si hacemos 50 logins al mismo tiempo?</h2>
+      <div class="cuerpo">
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 18pt; color: #0a3069"><span style="color: #cf222e">const</span> <span style="color: #0550ae">url</span> <span class="negro">=</span> '<a href="http://localhost:3001/api/v1/auth/login" target="_blank" rel="noopener">http://localhost:3001/api/v1/auth/login</a>'<span style="color: #1f2328">;</span></p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 18pt; color: #0a3069"><span style="color: #cf222e">const</span> <span style="color: #0550ae">username</span><span style="color: #1f2328"> = </span>'inovello'<span style="color: #1f2328">;</span></p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 18pt; color: #0a3069"><span style="color: #cf222e">const</span> <span style="color: #0550ae">password</span><span style="color: #1f2328"> = </span>'Usuario.5';</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 18pt; color: #0550ae"><span style="color: #cf222e">const</span> options <span class="negro">=</span><span style="color: #1f2328"> {</span></p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 18pt; color: #1f2328">    method<span style="color: #001080">:</span> <span style="color: #0a3069">'POST'</span>,</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 18pt; color: #0a3069">    <span style="color: #1f2328">headers</span><span style="color: #001080">:</span><span style="color: #1f2328"> { </span>'Content-Type'<span style="color: #001080">:</span> 'application/json'<span style="color: #1f2328"> },</span></p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 18pt; color: #1f2328">    body: JSON.stringify({ username, password })</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 18pt; color: #1f2328">};</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 18pt; color: #0550ae"><span style="color: #cf222e">const</span> respuestas <span class="negro">=</span> <span style="color: #af00db">await</span> <span style="color: #267f99">Promise</span><span style="color: #1f2328">.</span><span style="color: #8250df">all</span><span style="color: #1f2328">(</span></p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 18pt; color: #1f2328">    <span style="color: #267f99">Array</span>.<span style="color: #8250df">from</span>({ length<span style="color: #001080">:</span> <span style="color: #098658">50</span> }, () <span style="color: #cf222e">=&gt;</span> <span style="color: #795e26">fetch</span>(<span style="color: #0550ae">url</span>, <span style="color: #0550ae">options</span>).<span style="color: #8250df">then</span>(<span style="color: #953800">r</span> <span style="color: #cf222e">=&gt;</span> <span style="color: #953800">r</span>.<span style="color: #8250df">json</span>()))</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 18pt; color: #1f2328">);</p>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 4: Otras arquitecturas – Multithreading ================= -->
+    <section class="slide contenido" id="d4">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">Otras arquitecturas – Multithreading</h2>
+      <div class="texto" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; font-family: &#x27;Liberation Serif&#x27;, &#x27;Times New Roman&#x27;, serif; min-height: 12.768cm">
+        <p><br></p>
+      </div>
+      <img class="imagen" src="img/d04-imagen1.png" alt="" style="left: 6.677cm; top: 1.938cm; width: 14.647cm; height: 11.874cm">
+    </section>
+
+    <!-- ================= Diapositiva 5: Arquitectura de Node.js – Single threaded ================= -->
+    <section class="slide contenido" id="d5">
+      <h2 class="titulo">Arquitectura de Node.js – Single threaded</h2>
+      <div class="texto" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; font-family: &#x27;Liberation Serif&#x27;, &#x27;Times New Roman&#x27;, serif; min-height: 12.768cm">
+        <p><br></p>
+      </div>
+      <img class="imagen" src="img/d05-imagen1.png" alt="" style="left: 6.226cm; top: 1.395cm; width: 15.548cm; height: 12.96cm">
+    </section>
+
+    <!-- ================= Actividad 1: Multithreading vs. single threaded ================= -->
+    <section class="slide contenido actividad" id="actividad-1">
+      <h2 class="titulo">Actividad 1 · Multithreading vs. single threaded</h2>
+      <div class="cuestionario">
+        <p class="consigna">Respondé las 4 preguntas: al elegir una opción vas a ver si es correcta y por qué.</p>
+        <ol class="preguntas">
+          <li class="pregunta" data-correcta="2">
+            <p class="enunciado">En la arquitectura multithreading tradicional, ¿qué hace cada solicitud?</p>
+            <ol class="opciones">
+              <li><button type="button">Comparte un único hilo con todas las demás</button></li>
+              <li><button type="button">Se atiende en su propio hilo, que puede quedar bloqueado esperando</button></li>
+              <li><button type="button">Se rechaza si el servidor está ocupado</button></li>
+            </ol>
+            <p class="explicacion">Cada hilo atiende una solicitud completa y queda bloqueado mientras espera, por ejemplo, a la base de datos.</p>
+          </li>
+          <li class="pregunta" data-correcta="1">
+            <p class="enunciado">¿Cuántos hilos ejecutan el código JavaScript en Node.js?</p>
+            <ol class="opciones">
+              <li><button type="button">Uno solo</button></li>
+              <li><button type="button">Uno por cada solicitud</button></li>
+              <li><button type="button">Uno por cada núcleo del procesador</button></li>
+            </ol>
+            <p class="explicacion">Node es single threaded para el código del usuario; las tareas que bloquean se delegan.</p>
+          </li>
+          <li class="pregunta" data-correcta="3">
+            <p class="enunciado">En Node, ¿qué pasa con las tareas que podrían bloquear, como el acceso a la base de datos?</p>
+            <ol class="opciones">
+              <li><button type="button">Detienen el servidor hasta terminar</button></li>
+              <li><button type="button">Se descartan</button></li>
+              <li><button type="button">Se ejecutan de forma asincrónica y avisan cuando terminan</button></li>
+            </ol>
+            <p class="explicacion">Se delegan para no bloquear el hilo principal y luego se procesa su resultado.</p>
+          </li>
+          <li class="pregunta" data-correcta="1">
+            <p class="enunciado">En el ejemplo de los 50 logins, ¿qué método se usa para lanzar todas las solicitudes a la vez?</p>
+            <ol class="opciones">
+              <li><button type="button">Promise.all</button></li>
+              <li><button type="button">setInterval</button></li>
+              <li><button type="button">Array.sort</button></li>
+            </ol>
+            <p class="explicacion">Promise.all espera a que se resuelvan todas las promesas creadas con fetch.</p>
+          </li>
+        </ol>
+        <p class="resultado"></p>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 6: Antes de comenzar... ================= -->
+    <section class="slide contenido" id="d6">
+      <h2 class="titulo">Antes de comenzar...</h2>
+      <div class="texto" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; font-family: &#x27;Liberation Serif&#x27;, &#x27;Times New Roman&#x27;, serif; min-height: 12.768cm">
+        <ul class="n1" style="font-family: var(--fuente-texto); text-align: justify">
+          <li style="font-size: 16pt; margin-bottom: 0.3cm">Recordemos algunos conceptos de <span class="naranja" style="font-size: 18pt">JavaScript</span><strong class="verde" style="font-size: 18pt">.</strong></li>
+          <li style="font-size: 16pt; margin-bottom: 0.3cm"><strong class="naranja" style="font-size: 18pt">JavaScript es síncrono:</strong> Si tenemos dos funciones que registran mensajes en la consola, el código se ejecuta de arriba hacia abajo, con solo una línea ejecutándose en un momento dado.</li>
+          <li style="font-size: 16pt; margin-bottom: 0.3cm"><strong class="naranja" style="font-size: 18pt">JavaScript es bloqueante:</strong> Debido a su naturaleza sincrónica. No importa cuánto tiempo tarde un procesamiento, los posteriores no comenzarán hasta que termine.</li>
+          <li class="naranja" style="font-weight: bold; margin-bottom: 0.3cm">JavaScript es single-threaded:
+            <ul class="n2" style="margin-top: 0.3cm; text-align: justify">
+              <li class="rojo" style="font-style: italic; margin-bottom: 0.3cm"><span class="negro" style="font-weight: normal; font-style: normal">El </span>código JavaScript del usuario se ejecuta en un único hilo por contexto de ejecución <span class="negro" style="font-weight: normal; font-style: normal">(en el navegador, el hilo principal, que comparte con el renderizado).</span></li>
+              <li class="negro" style="font-weight: normal; margin-bottom: 0.3cm">Las operaciones lentas (red, timers, disco) las resuelve el entorno en segundo plano, y el event loop ejecuta sus callbacks cuando el hilo queda libre.</li>
+              <li class="negro" style="font-weight: normal; margin-bottom: 0.3cm">Concurrencia sí, paralelismo no (salvo con Workers).</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 7: Espera en JavaScript ================= -->
+    <section class="slide contenido" id="d7">
+      <h2 class="titulo">Espera en JavaScript</h2>
+      <div class="texto" style="left: 1.4cm; top: 1.714cm; width: 17.396cm; font-family: &#x27;Liberation Serif&#x27;, &#x27;Times New Roman&#x27;, serif; min-height: 12.768cm">
+        <ul class="n1" style="font-family: var(--fuente-texto); font-size: 14pt; text-align: justify">
+          <li style="margin-bottom: 0.374cm">El modelo de <strong class="naranja">JavaScript</strong> crea un problema porque tenemos que esperar a que se obtengan los datos antes de poder continuar con la ejecución del código.</li>
+          <li style="margin-bottom: 0.374cm">Esta espera puede tardar varios segundos, durante los cuales no podemos ejecutar ningún código adicional.</li>
+          <li style="margin-bottom: 0.374cm">Necesitamos una alternativa que permita un comportamiento asincrónico en <strong class="naranja">JavaScript</strong>. Aquí entra en juego el entorno de ejecución.
+            <ul class="n2" style="margin-top: 0.374cm; text-align: justify">
+              <li>En su núcleo, el entorno de <strong class="naranja">Node</strong> consiste en tres componentes principales:
+                <ul class="n3" style="font-size: 13pt; text-align: justify">
+                  <li>Una biblioteca de <strong class="naranja">JavaScript</strong> que proporciona funciones y utilidades para aprovechar las funcionalidades en C++ desde nuestro código <strong class="naranja">JavaScript</strong>.</li>
+                  <li>Funcionalidades en C++ que proporcionan acceso al sistema de archivos y redes.</li>
+                  <li style="margin-bottom: 0.224cm">Dependencias externas, como <strong class="naranja">V8</strong>, <strong class="rojo"><em>libuv</em></strong>, crypto, necesarias para el funcionamiento del entorno.</li>
+                </ul>
+              </li>
+              <li>Aunque todas las partes son importantes, el componente clave para la programación asincrónica en <strong class="naranja">Node.js</strong> es la dependencia externa, <strong class="rojo"><em>libuv</em></strong>.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d07-imagen1.png" alt="" style="left: 19.558cm; top: 1.524cm; width: 7.984cm; height: 8.168cm">
+    </section>
+
+    <!-- ================= Diapositiva 8: V8 y Memory Heap ================= -->
+    <section class="slide contenido" id="d8">
+      <h2 class="titulo">V8 y Memory Heap</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 18.998cm; height: 13.018cm">
+        <ul class="n1" style="font-size: 16pt">
+          <li style="margin-bottom: 0.3cm">El motor <strong class="naranja">V8</strong> maneja la ejecución del código <strong>JavaScript.</strong></li>
+          <li class="rojo" style="font-weight: bold; font-style: italic; margin-bottom: 0.3cm"><span class="naranja" style="font-style: normal">V8</span><span class="negro" style="font-weight: normal; font-style: normal"> consta de una región de memoria de tipo </span>heap (Memory Heap)<span class="negro" style="font-weight: normal; font-style: normal">  y </span>una pila de llamadas (Call Stack)<span class="negro" style="font-weight: normal; font-style: normal">.</span></li>
+          <li style="margin-bottom: 0.3cm">Cada vez que declaramos variables o funciones, se asigna memoria en el <strong class="naranja-claro"><em>Heap</em></strong>, y cada vez que ejecutamos código, las funciones se colocan en la <strong class="naranja-claro"><em>Call Stack</em></strong>.</li>
+          <li style="margin-bottom: 0.3cm">Cuando una función retorna, se elimina de la <strong class="naranja-claro"><em>Call Stack</em></strong>.</li>
+          <li style="margin-bottom: 0.3cm">Si alguna operación requiere de acceso a disco, red, consultar una base de datos, temporizadores, entonces la tarea se delega en <strong class="rojo"><em>Libuv</em></strong>.</li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d08-imagen1.png" alt="" style="left: 21.237cm; top: 1.691cm; width: 5.715cm; height: 4.524cm">
+    </section>
+
+    <!-- ================= Diapositiva 9: Libuv ================= -->
+    <section class="slide contenido" id="d9">
+      <h2 class="titulo">Libuv</h2>
+      <div class="texto" style="left: 1.4cm; top: 1.714cm; width: 24.9cm; font-family: &#x27;Liberation Serif&#x27;, &#x27;Times New Roman&#x27;, serif; min-height: 12.971cm">
+        <ul class="n1" style="font-family: var(--fuente-texto); font-size: 16pt">
+          <li style="text-align: justify; margin-bottom: 0.3cm"><strong class="rojo"><em>Libuv</em></strong> es una biblioteca de código abierto y multiplataforma escrita en C.</li>
+          <li style="text-align: justify; margin-bottom: 0.3cm">Fue inicialmente desarrollada para <strong class="naranja">Node</strong> pero también es utilizada por <strong class="rojo"><em>Julia</em></strong>, Luvit, entre otros.</li>
+          <li style="text-align: justify; margin-bottom: 0.3cm">En <strong class="naranja">Node.js</strong>, su papel es proporcionar soporte para manejar operaciones asincrónicas.</li>
+          <li style="text-align: justify; margin-bottom: 0.3cm"><strong class="naranja">Libuv</strong> es responsable de manejar los métodos asincrónicos.</li>
+          <li style="text-align: justify; margin-bottom: 0.3cm">Cuando es necesario ejecutar un método asincrónico, <strong class="naranja">libuv</strong> se encarga de ello utilizando mecanismos asincrónicos nativos del sistema operativo.</li>
+          <li style="text-align: justify; margin-bottom: 0.3cm">En caso de que los mecanismos nativos no estén disponibles o sean inadecuados, utiliza su propio grupo de hilos (thread pool) para ejecutar la tarea, asegurando que el hilo principal no se bloquee.</li>
+          <li style="margin-bottom: 0.3cm">En Node.js, por defecto, hay 4 hilos disponibles para <br><strong><code>fs</code></strong>, <strong><code>crypto</code></strong> (incluido el hash de contraseñas) y <strong><code>zlib.</code></strong></li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d09-imagen1.png" alt="" style="left: 25.161cm; top: -0.005cm; width: 2.832cm; height: 2.832cm">
+      <img class="imagen" src="img/d09-imagen2.png" alt="" style="left: 17.072cm; top: 10.313cm; width: 10.557cm; height: 4.572cm">
+    </section>
+
+    <!-- ================= Diapositiva 10: Ejecución Sincrónica vs Asincrónica ================= -->
+    <section class="slide contenido" id="d10">
+      <h2 class="titulo">Ejecución Sincrónica vs Asincrónica</h2>
+      <div class="texto" style="left: 7.503cm; top: 13.359cm; width: 17.61cm; font-family: &#x27;Liberation Serif&#x27;, &#x27;Times New Roman&#x27;, serif; min-height: 0.997cm">
+        <p class="blanco" style="font-family: var(--fuente-texto)"><a href="https://www.builder.io/blog/visual-guide-to-nodejs-event-loop" target="_blank" rel="noopener">https://www.builder.io/blog/visual-guide-to-nodejs-event-loop</a></p>
+      </div>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 12.297cm; height: 13.018cm">
+        <ul class="n1">
+          <li class="naranja-claro" style="font-weight: bold; font-size: 16pt">Ejemplo N.º 1:</li>
+        </ul>
+        <p style="font-family: var(--fuente-codigo); color: #0a3069"><span style="color: #0550ae"><span class="tab">	</span>console</span><span style="color: #202020">.</span><span style="color: #8250df">log</span><span style="color: #202020">(</span>'Primero'<span style="color: #202020">);</span></p>
+        <p style="font-family: var(--fuente-codigo); color: #0a3069"><span style="color: #0550ae"><span class="tab">	</span>console</span><span style="color: #202020">.</span><span style="color: #8250df">log</span><span style="color: #202020">(</span>'Segundo'<span style="color: #202020">);</span></p>
+        <p style="font-family: var(--fuente-codigo); color: #0a3069"><span style="color: #0550ae"><span class="tab">	</span>console</span><span style="color: #202020">.</span><span style="color: #8250df">log</span><span style="color: #202020">(</span>'Tercero'<span style="color: #202020">);</span></p>
+        <ul class="n1" style="font-size: 16pt">
+          <li>Enlace: <u><a href="https://latentflip.com/loupe/?code=Y29uc29sZS5sb2coJ1ByaW1lcm8nKTsKY29uc29sZS5sb2coJ1NlZ3VuZG8nKTsKY29uc29sZS5sb2coJ1RlcmNlcm8nKTsK!!!" target="_blank" rel="noopener">latentflip/loupe (ejemplo1)</a></u></li>
+          <li class="naranja-claro" style="font-weight: bold">Ejemplo N.º 2:</li>
+        </ul>
+        <p style="font-family: var(--fuente-codigo); color: #cf222e"><span class="tab">	</span>function <span style="color: #8250df">funcion3</span><span style="color: #202020">()</span><span style="color: #1f2328">{</span></p>
+        <p style="font-family: var(--fuente-codigo); color: #0a3069"><span style="color: #0550ae"><span class="tab">	</span></span> <span style="color: #0550ae"><span class="tab">	</span>console</span><span style="color: #1f2328">.</span><span style="color: #8250df">log</span><span style="color: #1f2328">(</span>"Función 3"<span style="color: #1f2328">);</span></p>
+        <p style="font-family: var(--fuente-codigo)"><span class="tab">	</span>}</p>
+        <p style="font-family: var(--fuente-codigo); color: #cf222e"><span class="tab">	</span>function <span style="color: #8250df">funcion2</span><span style="color: #202020">()</span><span style="color: #1f2328">{</span></p>
+        <p style="font-family: var(--fuente-codigo); color: #8250df"><span class="tab">	</span> <span class="tab">	</span>funcion3<span style="color: #1f2328">();</span></p>
+        <p style="font-family: var(--fuente-codigo); color: #0a3069"><span style="color: #0550ae"><span class="tab">	</span></span> <span style="color: #0550ae"><span class="tab">	</span>console</span><span style="color: #1f2328">.</span><span style="color: #8250df">log</span><span style="color: #1f2328">(</span>"Función 2"<span style="color: #1f2328">);</span></p>
+        <p style="font-family: var(--fuente-codigo)"><span class="tab">	</span>}</p>
+        <p style="font-family: var(--fuente-codigo); color: #cf222e"><span class="tab">	</span>function <span style="color: #8250df">funcion1</span><span style="color: #202020">()</span><span style="color: #1f2328">{</span></p>
+        <p style="font-family: var(--fuente-codigo); color: #8250df"><span class="tab">	</span> <span class="tab">	</span>funcion2<span style="color: #1f2328">(); </span><span style="color: #0550ae">console</span><span style="color: #1f2328">.</span>log<span style="color: #1f2328">(</span><span style="color: #0a3069">"Función 1"</span><span style="color: #1f2328">)</span></p>
+        <p style="font-family: var(--fuente-codigo)"><span class="tab">	</span>}</p>
+        <p style="font-family: var(--fuente-codigo); color: #8250df"><span class="tab">	</span>funcion1<span style="color: #202020">();</span></p>
+        <ul class="n1">
+          <li style="font-size: 16pt">Enlace: <u><a href="https://latentflip.com/loupe/?code=ZnVuY3Rpb24gZnVuY2lvbjMoKXsKICAgIGNvbnNvbGUubG9nKCJGdW5jafNuIDMiKTsKfQpmdW5jdGlvbiBmdW5jaW9uMigpewogICAgZnVuY2lvbjMoKTsKICAgIGNvbnNvbGUubG9nKCJGdW5jafNuIDIiKTsKfQpmdW5jdGlvbiBmdW5jaW9uMSgpewogICAgZnVuY2lvbjIoKTsKICAgIGNvbnNvbGUubG9nKCJGdW5jafNuIDEiKQp9CmZ1bmNpb24xKCk7Cg%3D%3D!!!" target="_blank" rel="noopener">latentflip/loupe (ejemplo2)</a></u></li>
+        </ul>
+      </div>
+      <div class="cuerpo" style="left: 14.313cm; top: 1.714cm; width: 12.297cm; height: 13.018cm">
+        <ul class="n1">
+          <li class="naranja-claro" style="font-weight: bold; font-size: 18pt">Ejemplo N.º 3:</li>
+        </ul>
+        <p style="font-family: var(--fuente-codigo); font-size: 16pt; color: #0a3069"><span style="color: #0550ae"><span class="tab">	</span>console</span><span style="color: #202020">.</span><span style="color: #8250df">log</span><span style="color: #202020">(</span>"Primero"<span style="color: #202020">);</span></p>
+        <p style="font-family: var(--fuente-codigo); font-size: 16pt; color: #795e26"><span class="tab">	</span>setTimeout<span style="color: #202020">(</span><span style="color: #cf222e">function</span> <span style="color: #8250df">timeout</span><span style="color: #202020">() </span><span style="color: #1f2328">{</span></p>
+        <p style="font-family: var(--fuente-codigo); font-size: 16pt; color: #0a3069"><span style="color: #1f2328"><span class="tab">	</span></span> <span style="color: #1f2328"><span class="tab">	</span></span><span style="color: #0550ae">console</span><span style="color: #1f2328">.</span><span style="color: #8250df">log</span><span style="color: #1f2328">(</span>"Segundo"<span style="color: #1f2328">);</span></p>
+        <p style="font-family: var(--fuente-codigo); font-size: 16pt; color: #202020"><span style="color: #1f2328"><span class="tab">	</span>}</span>, <span style="color: #098658">0</span>);</p>
+        <p style="font-family: var(--fuente-codigo); font-size: 16pt; color: #0a3069"><span style="color: #0550ae"><span class="tab">	</span>console</span><span style="color: #202020">.</span><span style="color: #8250df">log</span><span style="color: #202020">(</span>"Tercero"<span style="color: #202020">);</span></p>
+        <ul class="n1">
+          <li style="font-size: 18pt">Enlace: <u><a href="https://latentflip.com/loupe/?code=Y29uc29sZS5sb2coIlByaW1lcm8iKTsNCnNldFRpbWVvdXQoZnVuY3Rpb24gdGltZW91dCgpIHsNCqAgoCBjb25zb2xlLmxvZygiU2VndW5kbyIpOw0KfSwgMCk7DQpjb25zb2xlLmxvZygiVGVyY2VybyIpOw%3D%3D!!!PGJ1dHRvbj5DbGljayBtZSE8L2J1dHRvbj4%3D" target="_blank" rel="noopener">latentflip/loupe (ejemplo3)</a></u></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Actividad 2: V8, libuv y ejecución asincrónica ================= -->
+    <section class="slide contenido actividad" id="actividad-2">
+      <h2 class="titulo">Actividad 2 · V8, libuv y ejecución asincrónica</h2>
+      <div class="cuestionario">
+        <p class="consigna">Respondé las 4 preguntas: al elegir una opción vas a ver si es correcta y por qué.</p>
+        <ol class="preguntas">
+          <li class="pregunta" data-correcta="2">
+            <p class="enunciado">¿Qué significa que JavaScript sea bloqueante?</p>
+            <ol class="opciones">
+              <li><button type="button">Que no puede usar funciones</button></li>
+              <li><button type="button">Que mientras dura un procesamiento, lo que sigue no empieza</button></li>
+              <li><button type="button">Que bloquea el acceso a la red</button></li>
+            </ol>
+            <p class="explicacion">Por su naturaleza sincrónica, el código posterior no comienza hasta que termine el anterior.</p>
+          </li>
+          <li class="pregunta" data-correcta="1">
+            <p class="enunciado">¿Dónde coloca V8 las funciones que se están ejecutando?</p>
+            <ol class="opciones">
+              <li><button type="button">En la pila de llamadas (call stack)</button></li>
+              <li><button type="button">En el memory heap</button></li>
+              <li><button type="button">En el thread pool</button></li>
+            </ol>
+            <p class="explicacion">El heap guarda variables y objetos; el call stack las funciones en ejecución.</p>
+          </li>
+          <li class="pregunta" data-correcta="3">
+            <p class="enunciado">¿Qué es libuv?</p>
+            <ol class="opciones">
+              <li><button type="button">Un framework web</button></li>
+              <li><button type="button">Un motor de JavaScript</button></li>
+              <li><button type="button">Una biblioteca en C que maneja las operaciones asincrónicas de Node</button></li>
+            </ol>
+            <p class="explicacion">libuv usa los mecanismos asincrónicos del sistema operativo o su propio thread pool.</p>
+          </li>
+          <li class="pregunta" data-correcta="2">
+            <p class="enunciado">¿Cuántos hilos tiene por defecto el thread pool de libuv?</p>
+            <ol class="opciones">
+              <li><button type="button">1</button></li>
+              <li><button type="button">4</button></li>
+              <li><button type="button">16</button></li>
+            </ol>
+            <p class="explicacion">Por defecto hay 4 hilos, usados por ejemplo por fs, crypto y zlib.</p>
+          </li>
+        </ol>
+        <p class="resultado"></p>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 11: Libuv y operaciones asíncronas ================= -->
+    <section class="slide contenido" id="d11">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">Libuv y operaciones asíncronas</h2>
+      <div class="texto" style="left: 1.4cm; top: 1.714cm; width: 18.666cm; font-family: &#x27;Liberation Serif&#x27;, &#x27;Times New Roman&#x27;, serif; min-height: 13.427cm">
+        <ul class="n1" style="font-family: var(--fuente-texto); font-size: 16pt; text-align: justify">
+          <li style="margin-bottom: 0.3cm">De lo expuesto, surgen algunas preguntas:
+            <ul class="n2" style="margin-top: 0.3cm; font-size: 14pt; text-align: justify">
+              <li style="margin-bottom: 0.3cm">¿Cuándo una tarea asincrónica se completa en <strong class="naranja" style="font-size: 15pt">libuv</strong>, en qué momento decide <strong class="naranja" style="font-size: 15pt">Node</strong> ejecutar la función de callback asociada en la pila de llamadas?</li>
+              <li style="margin-bottom: 0.3cm">¿Espera <strong class="naranja" style="font-size: 15pt">Node</strong> a que la pila de llamadas esté vacía antes de ejecutar la función de callback, o interrumpe el flujo normal de ejecución para ejecutar la función de callback?</li>
+              <li style="margin-bottom: 0.3cm">¿Qué pasa con otros métodos asincrónicos como <strong><code>setTimeout</code></strong> y <strong><code>setInterval</code></strong>, que también retrasan la ejecución de una función de callback?</li>
+              <li style="margin-bottom: 0.3cm">Si dos tareas asincrónicas como <strong><code>setTimeout</code></strong> y <strong><code>readFile</code></strong> se completan al mismo tiempo, ¿Cómo decide <strong class="naranja" style="font-size: 15pt">Node</strong> qué función de callback ejecutar primero en la call stack? ¿Una tiene prioridad sobre la otra?</li>
+            </ul>
+          </li>
+          <li style="margin-bottom: 0.3cm">Todas estas preguntas pueden responderse comprendiendo la parte central de <strong class="naranja">libuv</strong>, que es el <strong class="rojo"><em>event loop</em></strong>.</li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d11-imagen1.jpg" alt="" style="left: 20.681cm; top: 1.525cm; width: 6.809cm; height: 9.397cm">
+    </section>
+
+    <!-- ================= Diapositiva 12: Event Loop ================= -->
+    <section class="slide contenido" id="d12">
+      <h2 class="titulo">Event Loop</h2>
+      <div class="texto" style="left: 1.4cm; top: 1.714cm; width: 24.854cm; font-family: &#x27;Liberation Serif&#x27;, &#x27;Times New Roman&#x27;, serif; min-height: 12.768cm">
+        <ul class="n1" style="font-family: var(--fuente-texto); text-align: justify">
+          <li style="margin-bottom: 0.3cm">El <strong class="rojo"><em>event loop</em></strong> orquesta y coordina la ejecución de código sincrónico y asincrónico en <strong class="naranja">Node.js</strong>. Se trata de un bucle que se ejecuta mientras una aplicación <strong class="naranja">Node.js</strong> esté en funcionamiento.</li>
+          <li style="margin-bottom: 0.3cm">Hay seis colas diferentes en cada ciclo, cada una conteniendo una o más funciones de callback que eventualmente deben ejecutarse en la pila de llamadas.</li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d12-imagen1.png" alt="" style="left: 6.761cm; top: 5.964cm; width: 15.304cm; height: 8.609cm">
+    </section>
+
+    <!-- ================= Diapositiva 13: Event Loop (2) ================= -->
+    <section class="slide contenido" id="d13">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">Event Loop (2)</h2>
+      <div class="texto" style="left: 1.4cm; top: 1.714cm; width: 15.872cm; font-family: &#x27;Liberation Serif&#x27;, &#x27;Times New Roman&#x27;, serif; min-height: 13.103cm">
+        <ul class="n1">
+          <li style="font-family: var(--fuente-texto); font-size: 13pt; text-align: justify; margin-bottom: 0.3cm">Hay seis colas diferentes en cada ciclo, cada una conteniendo una o más funciones de callback que eventualmente deben ejecutarse en la call stack.
+            <ul class="n2" style="margin-top: 0.3cm; text-align: justify">
+              <li style="margin-bottom: 0.3cm"><strong class="naranja">Timer queue</strong>: ó cola de temporizadores (es un min-heap), que contiene las funciones de callback asociadas con <strong>setTimeout</strong> y <strong>setInterval.</strong></li>
+              <li style="margin-bottom: 0.3cm"><strong class="naranja">I/O queue:</strong> ó cola de E/S, que contiene las funciones de callback asociadas con todos los métodos asincrónicos, como los métodos asociados con los módulos <strong>fs</strong> y <strong>http.</strong></li>
+              <li style="margin-bottom: 0.3cm"><strong class="naranja">Check queue:</strong> o cola de verificación, que contiene las funciones de callback asociadas con la función <strong>setImmediate</strong>, que es específica de <strong class="naranja">Node</strong>.</li>
+              <li style="margin-bottom: 0.3cm"><strong class="naranja">Close queue: </strong>ó cola de cierre, que contiene las funciones de callback asociadas con el evento de cierre de una tarea asincrónica.</li>
+              <li style="margin-bottom: 0.3cm"><strong class="naranja">Microtask queues:</strong> Finalmente, está la cola de microtareas, que contiene dos colas separadas:
+                <ul class="n3" style="margin-top: 0.3cm; font-size: 12pt; text-align: justify">
+                  <li style="margin-bottom: 0.3cm">La cola <strong class="naranja" style="font-size: 13pt">nextTick</strong>, que contiene las funciones de callback asociadas con la función <strong style="font-size: 13pt">process.nextTick.</strong></li>
+                  <li style="margin-bottom: 0.3cm">La cola de <strong class="naranja" style="font-size: 13pt">Promises</strong>, que contiene las funciones de callback asociadas con las <strong style="font-size: 13pt">Promises</strong> nativas en JavaScript.</li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d13-imagen1.png" alt="" style="left: 17.459cm; top: 1.781cm; width: 10.3cm; height: 9.526cm">
+    </section>
+
+    <!-- ================= Diapositiva 14: Event Loop (3) – Orden de ejecución ================= -->
+    <section class="slide contenido" id="d14">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">Event Loop (3) – Orden de ejecución</h2>
+      <div class="texto" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; font-family: &#x27;Liberation Serif&#x27;, &#x27;Times New Roman&#x27;, serif; min-height: 13.016cm">
+        <ul class="n1" style="font-family: var(--fuente-texto); text-align: justify">
+          <li style="margin-bottom: 0.3cm">A continuación explicaremos el orden de prioridad de las colas. Es importante saber que todo el <strong class="naranja">código JavaScript sincrónico</strong> escrito por el usuario <strong class="rojo">tiene prioridad sobre el código asincrónico</strong> que el entorno de ejecución desea ejecutar. Esto significa que solo después de que la pila de llamadas esté vacía, el <strong class="naranja">event loop</strong> entra en juego.</li>
+          <li style="margin-bottom: 0.3cm">El <strong class="naranja">event loop</strong>  ejecuta callbacks en fases (queues) con reglas de prioridad muy estrictas.</li>
+        </ul>
+        <ol class="n1" style="--vineta-color: #ff4000; --vineta-tam: 100%">
+          <li style="font-family: var(--fuente-texto); text-align: justify; margin-bottom: 0.3cm; --vineta: &quot;1)&quot;">Previo a cualquier fase, se ejecutan las <strong class="naranja">microtareas (microtask)</strong>:
+            <ol class="n2" style="margin-top: 0.3cm; --vineta-color: #ff8000; --vineta-tam: 100%; font-weight: bold; font-family: var(--fuente-codigo); text-align: justify">
+              <li style="margin-bottom: 0.3cm; --vineta: &quot;1)&quot;">process.nextTick</li>
+              <li style="margin-bottom: 0.3cm; --vineta: &quot;2)&quot;">Promesas (then, catch, finally)</li>
+            </ol>
+          </li>
+        </ol>
+        <ul class="n1">
+          <li class="sin-vineta">
+            <ul class="n2">
+              <li style="font-family: var(--fuente-texto); text-align: justify; margin-bottom: 0.3cm">Esto sucede en ese orden antes de empezar el loop y después de cada callback.</li>
+            </ul>
+          </li>
+        </ul>
+        <ol class="n1" style="--vineta-color: #ff4000; --vineta-tam: 100%">
+          <li style="font-family: var(--fuente-texto); text-align: justify; margin-bottom: 0.3cm; --vineta: &quot;2)&quot;">Se ejecutan los callbacks dentro de la <strong class="naranja">cola de temporizadores</strong>. Son callbacks de temporizadores que han expirado y que ahora están listos para ser procesados. Por ejemplo: <strong><code>setTimeout()</code>, <code>setInterval()</code>.</strong></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 15: Event Loop (4) – Orden de ejecución ================= -->
+    <section class="slide contenido" id="d15">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">Event Loop (4) – Orden de ejecución</h2>
+      <div class="texto" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; font-family: &#x27;Liberation Serif&#x27;, &#x27;Times New Roman&#x27;, serif; min-height: 12.768cm">
+        <ol class="n1" style="--vineta-color: #ea7500; --vineta-tam: 100%">
+          <li style="font-family: var(--fuente-texto); text-align: justify; margin-bottom: 0.3cm; --vineta: &quot;4)&quot;">Se ejecutan los callbacks dentro de la <strong class="naranja">cola de I/O (fase poll)</strong>. Por ejemplo: red, lectura de archivos con<code> </code><strong><code>fs.readFile()</code></strong>.</li>
+        </ol>
+        <ul class="n1" style="--vineta: &quot;•&quot;; --vineta-color: #ea7500; --vineta-tam: 100%">
+          <li class="sin-vineta">
+            <ul class="n2" style="--vineta: &quot;•&quot;; --vineta-color: #ea7500; --vineta-tam: 100%; font-family: var(--fuente-texto); text-align: justify">
+              <li style="margin-bottom: 0.3cm">Comportamiento de la fase poll:
+                <ul class="n3" style="margin-top: 0.3cm; --vineta: &quot;•&quot;; --vineta-color: #ea7500; --vineta-tam: 100%; text-align: justify">
+                  <li style="margin-bottom: 0.3cm">Si hay callbacks de I/O, se ejecutan.</li>
+                  <li style="margin-bottom: 0.3cm">Si no hay callbacks:
+                    <ul class="n4" style="margin-top: 0.3cm; --vineta: &quot;•&quot;; --vineta-color: #ea7500; --vineta-tam: 100%; text-align: justify">
+                      <li style="margin-bottom: 0.3cm">Puede esperar nuevas operaciones de I/O, o</li>
+                      <li style="margin-bottom: 0.3cm">Puede avanzar a la siguiente fase.</li>
+                    </ul>
+                  </li>
+                </ul>
+              </li>
+              <li style="margin-bottom: 0.3cm">Después de cada callback, se ejecutan microtareas.</li>
+            </ul>
+          </li>
+        </ul>
+        <ol class="n1" style="--vineta-color: #ea7500; --vineta-tam: 100%; font-family: var(--fuente-texto); font-size: 20pt; text-align: justify">
+          <li style="margin-bottom: 0.3cm; --vineta: &quot;5)&quot;">Se ejecutan los callbacks en la <strong class="naranja">cola de verificación (check)</strong> (fase de verificación). Ejemplo: <strong style="font-size: 18pt"><code>setImmediate().</code></strong></li>
+          <li style="margin-bottom: 0.3cm; --vineta: &quot;6)&quot;">Se ejecutan los callbacks en la <strong class="naranja">cola de cierre</strong> (fase de close callbacks). Por ejemplo: <strong style="font-size: 18pt"><code>socket.on(</code></strong><strong class="naranja" style="font-size: 18pt"><code>'close'</code></strong><strong style="font-size: 18pt"><code>, ...)</code></strong></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= Actividad 3: Event loop ================= -->
+    <section class="slide contenido actividad" id="actividad-3">
+      <h2 class="titulo">Actividad 3 · Event loop</h2>
+      <div class="cuestionario">
+        <p class="consigna">Respondé las 4 preguntas: al elegir una opción vas a ver si es correcta y por qué.</p>
+        <ol class="preguntas">
+          <li class="pregunta" data-correcta="2">
+            <p class="enunciado">¿Qué tiene prioridad sobre el código asincrónico?</p>
+            <ol class="opciones">
+              <li><button type="button">Los timers</button></li>
+              <li><button type="button">El código JavaScript sincrónico del usuario</button></li>
+              <li><button type="button">Los callbacks de cierre</button></li>
+            </ol>
+            <p class="explicacion">El event loop entra en juego recién cuando la pila de llamadas está vacía.</p>
+          </li>
+          <li class="pregunta" data-correcta="1">
+            <p class="enunciado">¿Qué se ejecuta antes de cualquier fase del event loop?</p>
+            <ol class="opciones">
+              <li><button type="button">Las microtareas: process.nextTick y las promesas</button></li>
+              <li><button type="button">Los callbacks de I/O</button></li>
+              <li><button type="button">setImmediate</button></li>
+            </ol>
+            <p class="explicacion">Las microtareas se ejecutan antes de empezar el loop y después de cada callback.</p>
+          </li>
+          <li class="pregunta" data-correcta="3">
+            <p class="enunciado">¿En qué cola se ubican los callbacks de setTimeout y setInterval?</p>
+            <ol class="opciones">
+              <li><button type="button">Cola de verificación (check)</button></li>
+              <li><button type="button">Cola de cierre</button></li>
+              <li><button type="button">Cola de temporizadores</button></li>
+            </ol>
+            <p class="explicacion">La cola de temporizadores tiene los callbacks cuyo tiempo ya expiró.</p>
+          </li>
+          <li class="pregunta" data-correcta="2">
+            <p class="enunciado">¿En qué fase se ejecuta setImmediate()?</p>
+            <ol class="opciones">
+              <li><button type="button">Timers</button></li>
+              <li><button type="button">Check (verificación)</button></li>
+              <li><button type="button">Poll</button></li>
+            </ol>
+            <p class="explicacion">setImmediate corre en la fase check, después de la fase poll de I/O.</p>
+          </li>
+        </ol>
+        <p class="resultado"></p>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 16: Así que… ¿Cuál es el orden de las salidas? ================= -->
+    <section class="slide contenido" id="d16">
+      <h2 class="titulo">Así que… ¿Cuál es el orden de las salidas?</h2>
+      <div class="cuerpo">
+        <p style="font-family: var(--fuente-codigo); font-size: 18pt; color: #0550ae">console<span style="color: #1f2328">.</span><span style="color: #8250df">log</span><span style="color: #1f2328">(</span><span style="color: #0a3069">'A'</span><span style="color: #1f2328">);</span></p>
+        <p style="font-family: var(--fuente-codigo); font-size: 18pt; color: #795e26">setTimeout<span style="color: #1f2328">(() </span><span style="color: #cf222e">=&gt;</span> <span style="color: #0550ae">console</span><span style="color: #1f2328">.</span><span style="color: #8250df">log</span><span style="color: #1f2328">(</span><span style="color: #0a3069">'B'</span><span style="color: #1f2328">), </span><span style="color: #098658">0</span><span style="color: #1f2328">);</span></p>
+        <p style="font-family: var(--fuente-codigo); font-size: 18pt; color: #8250df"><span style="color: #267f99">Promise</span><span style="color: #1f2328">.</span>resolve<span style="color: #1f2328">().</span>then<span style="color: #1f2328">(() </span><span style="color: #cf222e">=&gt;</span> <span style="color: #0550ae">console</span><span style="color: #1f2328">.</span>log<span style="color: #1f2328">(</span><span style="color: #0a3069">'C'</span><span style="color: #1f2328">));</span></p>
+        <p style="font-family: var(--fuente-codigo); font-size: 18pt; color: #0550ae">console<span style="color: #1f2328">.</span><span style="color: #8250df">log</span><span style="color: #1f2328">(</span><span style="color: #0a3069">'D'</span><span style="color: #1f2328">);</span></p>
+        <p style="font-family: var(--fuente-codigo); font-size: 18pt; color: #1f2328"><br></p>
+        <p style="font-size: 18pt; color: #1f2328">Código en ejecución: <a href="https://latentflip.com/loupe/?code=Y29uc29sZS5sb2coJ0EnKTsNCnNldFRpbWVvdXQoZnVuY3Rpb24gKCkgeyBjb25zb2xlLmxvZygnQicpIH0sIDApOw0KUHJvbWlzZS5yZXNvbHZlKCkudGhlbihmdW5jdGlvbiAoKSB7IGNvbnNvbGUubG9nKCdDJykgfSApOw0KY29uc29sZS5sb2coJ0QnKTs%3D!!!PGJ1dHRvbj5DbGljayBtZSE8L2J1dHRvbj4%3D" target="_blank" rel="noopener">Enlace</a></p>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 17: ¿Qué pasó con los 50 logins? ================= -->
+    <section class="slide contenido" id="d17">
+      <h2 class="titulo">¿Qué pasó con los 50 logins?</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 18pt">
+          <li>Cada login implica como trabajo para la aplicación enviar una consulta a <strong>PostgreSQL</strong> y esperar la respuesta.</li>
+          <li><strong>Node</strong> <strong class="rojo"><em>no se queda esperando</em></strong>: delega la espera y sigue atendiendo el siguiente request.</li>
+          <li>Cuando llega la respuesta, el <strong>event loop</strong> ejecuta el callback.</li>
+          <li>Por eso las 50 esperas se superponen en lugar de sumarse una detrás de otra.</li>
+          <li>Pero hay un límite: la base atiende <strong class="rojo">n</strong> consultas a la vez (el pool de conexiones).</li>
+          <li>Para la próxima clase:
+            <ul class="n2" style="font-size: 18pt">
+              <li>¿Por qué importa cuántas cosas pueden hacerse a la vez?</li>
+              <li>¿Y si esos 50 requests modifican el mismo dato?</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 18: Para ir cerrando... ================= -->
+    <section class="slide contenido" id="d18">
+      <h2 class="titulo">Para ir cerrando...</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li><strong class="naranja-claro">Node</strong> ejecuta tu código en un solo hilo; las esperas las delega (sistema operativo o thread pool).</li>
+          <li>El <strong class="naranja-claro">event loop</strong> decide cuándo corre cada callback:
+            <ul class="n2">
+              <li>Primero el código sincrónico</li>
+              <li>Después las microtareas</li>
+              <li>Por último las fases.</li>
+            </ul>
+          </li>
+          <li>Concurrente no significa más rápido: depende de si el cuello de botella es I/O o CPU.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Actividad 4: Orden de las salidas ================= -->
+    <section class="slide contenido actividad" id="actividad-4">
+      <h2 class="titulo">Actividad 4 · Orden de las salidas</h2>
+      <div class="cuestionario">
+        <p class="consigna">Respondé las 4 preguntas: al elegir una opción vas a ver si es correcta y por qué.</p>
+        <ol class="preguntas">
+          <li class="pregunta" data-correcta="1">
+            <p class="enunciado">¿En qué orden se imprime A, setTimeout(B, 0), Promise.then(C) y D?</p>
+            <ol class="opciones">
+              <li><button type="button">A, D, C, B</button></li>
+              <li><button type="button">A, B, C, D</button></li>
+              <li><button type="button">A, D, B, C</button></li>
+            </ol>
+            <p class="explicacion">Primero el código sincrónico (A, D), luego la microtarea de la promesa (C) y por último el timer (B).</p>
+          </li>
+          <li class="pregunta" data-correcta="2">
+            <p class="enunciado">¿Por qué las 50 esperas de los logins se superponen?</p>
+            <ol class="opciones">
+              <li><button type="button">Porque Node crea 50 hilos</button></li>
+              <li><button type="button">Porque Node delega la espera y sigue atendiendo otras solicitudes</button></li>
+              <li><button type="button">Porque PostgreSQL responde instantáneamente</button></li>
+            </ol>
+            <p class="explicacion">Node no se queda esperando: cuando llega la respuesta, el event loop ejecuta el callback.</p>
+          </li>
+          <li class="pregunta" data-correcta="1">
+            <p class="enunciado">¿Qué limita cuántas consultas atiende la base a la vez?</p>
+            <ol class="opciones">
+              <li><button type="button">El pool de conexiones</button></li>
+              <li><button type="button">El tamaño del heap</button></li>
+              <li><button type="button">El navegador</button></li>
+            </ol>
+            <p class="explicacion">La base atiende n consultas simultáneas, según el pool de conexiones.</p>
+          </li>
+          <li class="pregunta" data-correcta="3">
+            <p class="enunciado">¿Concurrente significa siempre más rápido?</p>
+            <ol class="opciones">
+              <li><button type="button">Sí, siempre</button></li>
+              <li><button type="button">Solo en el navegador</button></li>
+              <li><button type="button">No: depende de si el cuello de botella es I/O o CPU</button></li>
+            </ol>
+            <p class="explicacion">La concurrencia ayuda con esperas de I/O; con trabajo intenso de CPU no alcanza.</p>
+          </li>
+        </ol>
+        <p class="resultado"></p>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 19: Bibliografía ================= -->
+    <section class="slide contenido" id="d19">
+      <h2 class="titulo">Bibliografía</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.814cm; width: 25.199cm; height: 13.018cm">
+        <ul class="n1">
+          <li style="font-size: 22pt"><strong class="naranja">Libro:</strong> Randy Connolly, Ricardo Hoar. <strong><em>“Fundamentals of Web Development, Global Edition”</em></strong><em>. </em>3era Edition. Ed. Pearson. 2022.</li>
+          <li style="font-size: 22pt"><strong class="naranja">Libro:</strong> Mario Casciaro, Luciano Mammino<strong><em>. ”Node.js Design Patterns”</em></strong><em>. </em>3era Edition. Ed. Packt Pub. 2020.</li>
+          <li style="font-size: 16pt"><strong class="naranja" style="font-size: 22pt">Web:</strong><span style="font-size: 22pt"> Mozilla Developers Network. </span><strong style="font-size: 22pt"><em>“Introduction to the server side”</em></strong><span style="font-size: 22pt">. URL: </span><a href="https://developer.mozilla.org/en-US/docs/Learn/Server-side/First_steps/Introduction" target="_blank" rel="noopener">https://developer.mozilla.org/en-US/docs/Learn/Server-side/First_steps/Introduction</a></li>
+          <li style="font-size: 22pt"><strong class="naranja">Web:</strong> Builder.io. <strong><em>“A Complete Visual Guide to Understanding the Node.js Event Loop”</em></strong>. URL: <a href="https://www.builder.io/blog/visual-guide-to-nodejs-event-loop" target="_blank" rel="noopener">https://www.builder.io/blog/visual-guide-to-nodejs-event-loop</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>U2-04 - Formularios</title>
+  <link rel="stylesheet" href="../assets/css/presentacion.css">
+  <script src="../assets/js/presentacion.js" defer></script>
+</head>
+<body data-pie="2026 – Segundo Cuatrimestre" data-curso="Programación IV">
+  <main class="presentacion">
+
+    <!-- ================= Diapositiva 1: Formularios ================= -->
+    <section class="slide portada" id="d1">
+      <h1 class="titulo">Formularios</h1>
+      <div class="subtitulo">
+        <p style="font-weight: bold; font-size: 20pt"><br></p>
+        <p style="font-weight: bold; font-size: 20pt">Unidad 2: Programación del lado del cliente</p>
+        <p>Programación IV - Licenciatura en Sistemas</p>
+        <p>Facultad de Ciencias de la Administración - Universidad Nacional de Entre Ríos</p>
+        <p style="font-size: 20pt"><br></p>
+      </div>
+      <img class="imagen" src="../assets/img/logo-uner.png" alt="" style="left: 0.762cm; top: 0.641cm; width: 12.786cm; height: 4.068cm">
+      <img class="imagen logo-prog4" src="../assets/img/logo-prog4.png" alt="Programación IV" style="left: 20.62cm; top: 0.641cm; width: 6.481cm; height: 3.903cm">
+    </section>
+
+    <!-- ================= Diapositiva 2: Objetivos de la clase ================= -->
+    <section class="slide contenido" id="d2">
+      <h2 class="titulo">Objetivos de la clase</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.514cm; width: 25.016cm; height: 13.145cm">
+        <ul class="n1" style="font-weight: bold; font-size: 24pt">
+          <li>Objetivos
+            <ul class="n2" style="font-size: 18pt">
+              <li>Conocer el lenguaje de programación y sus características fundamentales.</li>
+              <li>Establecer asociaciones entre elementos y manejadores de eventos.</li>
+              <li>Acceder y modificar contenido y atributos a través de DOM.</li>
+              <li>Construir formularios.</li>
+              <li>Conectarse con un servidor web y transferir información entre este y la web.</li>
+            </ul>
+          </li>
+          <li>Temas a desarrollar:
+            <ul class="n2" style="font-size: 16pt">
+              <li class="naranja">JavaScript. Sintaxis y construcciones básicas.</li>
+              <li class="naranja">Funciones y Manejo de Eventos.</li>
+              <li class="naranja">APIs JavaScript: DOM, Fetch, etc.</li>
+              <li class="naranja">Definición y procesamiento de Formularios.</li>
+              <li>Comunicación asíncrona e intercambio de datos en formato JSON.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 3: Introducción ================= -->
+    <section class="slide contenido" id="d3">
+      <div class="forma" style="left: 1.191cm; top: 6.018cm; width: 25.794cm; height: 2.939cm; background: rgba(221, 221, 221, 0.80); border: 1px solid #1c1c1c"></div>
+      <h2 class="titulo">Introducción</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 20pt">
+          <li>Todos los <span style="color: #f58220">elementos HTML</span> que hemos utilizado tienen por finalidad mostrar contenido al usuario, siendo los enlaces el único mecanismo del que hasta ahora disponemos para establecer una comunicación con el servidor.
+            <ul class="n2">
+              <li style="font-size: 20pt">Los <strong class="rojo"><em>formularios</em></strong> constituyen una alternativa para que el usuario interactúe con el servidor web.</li>
+            </ul>
+          </li>
+          <li>Un <strong class="naranja">formulario</strong> es un conjunto de campos de entrada agrupados todos dentro de un único elemento <strong class="azul-puro"><code>form</code></strong>, cuyo propósito es recopilar la información ingresada por el usuario.</li>
+          <li>A través de un formulario el usuario puede ingresar texto, seleccionar ítems de una lista y apretar botones.</li>
+          <li>Los programas corriendo en el servidor tomarán la información desde los formularios HTML y llevarán a cabo alguna acción con ella, como guardarla en una base de datos, interactuar con un web service externo o tomar esas entradas para personalizar código HTML que será mostrado posteriormente.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 4: Estructura de un formulario ================= -->
+    <section class="slide contenido" id="d4">
+      <h2 class="titulo">Estructura de un formulario</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 16pt">
+          <li>En <span class="naranja-claro">HTML</span> construimos un formulario combinando <span class="naranja-claro">elementos HTML</span> especiales.</li>
+          <li>El elemento <strong class="azul-puro"><code>form</code></strong> será el contenedor de otros elementos que representan diversos controles de entrada, de texto y otros <span class="naranja-claro">elementos HTML</span> (excepto otro elemento <strong class="azul-puro"><code>form</code></strong>).</li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d04-imagen1.png" alt="" style="left: 3.893cm; top: 4.724cm; width: 20.215cm; height: 9.975cm">
+    </section>
+
+    <!-- ================= Diapositiva 5: ¿Cómo funcionan los formularios? ================= -->
+    <section class="slide contenido" id="d5">
+      <h2 class="titulo">¿Cómo funcionan los formularios?</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 18pt">
+          <li>Tradicionalmente, si bien los formularios se construyen con <span class="naranja-claro">elementos HTML</span>, un formulario también requiere algún <strong class="rojo"><em>recurso del lado del servidor</em></strong> que procese los datos enviados desde el formulario.</li>
+          <li>Los pasos que se siguen para este proceso son:
+            <ul class="n2" style="font-size: 18pt">
+              <li style="margin-bottom: 0.374cm">Primero, el usuario solicita visualizar una <span class="naranja-claro">página HTML</span> que contiene algún tipo de formulario.</li>
+              <li>Una vez que el usuario completa el formulario, debe existir un mecanismo para enviar los datos del formulario al servidor.
+                <ul class="n3">
+                  <li>Esto se logra a través de un botón <strong><code>submit</code></strong> o usando <span class="naranja">JavaScript</span>.</li>
+                </ul>
+              </li>
+              <li>Debido a que la interacción entre el navegador y el servidor web se rige por el protocolo HTTP, los datos del formulario deben enviarse al servidor a través de una solicitud HTTP estándar.</li>
+              <li>Esta solicitud suele estar dirigida a algún tipo de programa en el servidor que procesará los datos del formulario de alguna manera; esto podría incluir verificar su validez, almacenarlos en una base de datos o enviarlo por correo electrónico.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 6: ¿Cómo funcionan los formularios? (2) ================= -->
+    <section class="slide contenido" id="d6">
+      <h2 class="titulo">¿Cómo funcionan los formularios? (2)</h2>
+      <img class="imagen" src="img/d06-imagen1.png" alt="" style="left: 4.342cm; top: 3.616cm; width: 19.316cm; height: 8.519cm">
+    </section>
+
+    <!-- ================= Diapositiva 7: Elementos de Formularios ================= -->
+    <section class="slide contenido" id="d7">
+      <h2 class="titulo">Elementos de Formularios</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li style="font-size: 16pt">Existe un número relativamente pequeño de elementos de formulario. A continuación se detallan categorizados:
+            <ul class="n2" style="font-size: 16pt">
+              <li>Controles de Entrada de Texto:
+                <ul class="n3">
+                  <li style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt; color: #00a933">email, password, search, tel, text, textarea, url.</li>
+                </ul>
+              </li>
+              <li>Controles de elección:
+                <ul class="n3">
+                  <li class="azul-puro" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt">select, radio buttons, checkboxes</li>
+                </ul>
+              </li>
+              <li>Botones:
+                <ul class="n3">
+                  <li style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt; color: #00a933"><span class="azul-puro">input</span><span class="negro">: </span>submit, reset, image<span class="negro">.</span></li>
+                  <li style="font-size: 16pt"><strong class="azul-puro" style="font-size: 20pt"><code>button</code></strong><strong style="font-size: 20pt"><code>: </code></strong>se utiliza también como botón, con mayor flexibilidad.</li>
+                </ul>
+              </li>
+              <li>Fecha y hora:
+                <ul class="n3">
+                  <li style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt; color: #00a933">date, time, datetime, datetime-local, month, week.</li>
+                </ul>
+              </li>
+              <li>Otros controles:
+                <ul class="n3">
+                  <li style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt; color: #00a933">file, number, range</li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 8: Validación de datos de entrada ================= -->
+    <section class="slide contenido" id="d8">
+      <h2 class="titulo">Validación de datos de entrada</h2>
+      <img class="imagen" src="img/d08-imagen1.png" alt="" style="left: 4.489cm; top: 1.876cm; width: 19.022cm; height: 12.536cm">
+    </section>
+
+    <!-- ================= Diapositiva 9: Bibliografía ================= -->
+    <section class="slide contenido" id="d9">
+      <h2 class="titulo">Bibliografía</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.814cm; width: 25.199cm; height: 13.018cm">
+        <ul class="n1" style="font-size: 22pt">
+          <li style="margin-top: 0.2cm; margin-bottom: 0.574cm"><strong class="naranja">Libro:</strong> Randy Connolly, Ricardo Hoar. <strong><em>“Fundamentals of Web Development, Global Edition”</em></strong><em>. </em>3era Edición. Ed. Pearson. 2022.</li>
+          <li><strong class="naranja">Libro:</strong> Marijn Haverbeke. <strong><em>“Eloquent JavaScript”</em></strong>. 3era Edición. No Starch Press. 2018</li>
+          <li><strong class="naranja">Libro:</strong> Lenny Burdette. <strong><em>“The JavaScript Pocket Guide”</em></strong>. 1ra Edición. Peachpit Press. 2010.</li>
+          <li><strong class="naranja">Libro:</strong> John Pollock. <strong><em>“JavaScript: A Beginner’s Guide”</em></strong>. Ed. McGraw-Hill. 2013.</li>
+          <li><strong class="naranja">Web</strong><span class="naranja">:</span> MDN Web Docs. <strong><em>“Symbol”</em></strong>. URL: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Symbol" target="_blank" rel="noopener">https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Symbol</a></li>
+          <li><strong class="naranja">Web</strong><span class="naranja">:</span> Medium. Latte and Code. <strong><em>“JavaScript. ¿Conoces el tipo Symbol?”</em></strong> URL: <a href="https://latteandcode.medium.com/javascript-conoces-el-tipo-symbol-197c8338924a" target="_blank" rel="noopener">https://latteandcode.medium.com/javascript-conoces-el-tipo-symbol-197c8338924a</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>U4-00 - Fundamentos de multitasking</title>
+  <link rel="stylesheet" href="../assets/css/presentacion.css">
+  <script src="../assets/js/presentacion.js" defer></script>
+</head>
+<body data-pie="2026 – Primer Cuatrimestre" data-curso="Programación IV">
+  <main class="presentacion">
+
+    <!-- ================= Diapositiva 1: Fundamentos de multitasking ================= -->
+    <section class="slide portada" id="d1">
+      <h1 class="titulo">Fundamentos de multitasking</h1>
+      <div class="subtitulo">
+        <p style="font-weight: bold; font-size: 20pt"><br></p>
+        <p style="font-weight: bold; font-size: 20pt">Unidad 4: Concurrencia y programación paralela</p>
+        <p>Programación IV - Licenciatura en Sistemas</p>
+        <p>Facultad de Ciencias de la Administración - Universidad Nacional de Entre Ríos</p>
+        <p style="font-size: 20pt"><br></p>
+      </div>
+      <img class="imagen" src="../assets/img/logo-uner.png" alt="" style="left: 0.762cm; top: 0.641cm; width: 12.786cm; height: 4.068cm">
+      <img class="imagen logo-prog4" src="../assets/img/logo-prog4.png" alt="Programación IV" style="left: 20.62cm; top: 0.641cm; width: 6.481cm; height: 3.903cm">
+    </section>
+
+    <!-- ================= Diapositiva 2: Objetivos de la clase ================= -->
+    <section class="slide contenido" id="d2">
+      <h2 class="titulo">Objetivos de la clase</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.514cm; width: 25.016cm; height: 13.145cm">
+        <ul class="n1" style="font-weight: bold; font-size: 24pt">
+          <li>Objetivos
+            <ul class="n2" style="font-size: 20pt">
+              <li>Diferenciar concurrencia y paralelismo, y procesos e hilos.</li>
+              <li>Reconocer problemas de concurrencia: condiciones de carrera, interbloqueos e inanición.</li>
+              <li>Aplicar mecanismos de sincronización y comunicación entre procesos.</li>
+              <li>Implementar y evaluar soluciones paralelas en distintos lenguajes.</li>
+            </ul>
+          </li>
+          <li>Temas a desarrollar:
+            <ul class="n2" style="font-size: 16pt">
+              <li class="naranja" style="margin-bottom: 0.3cm">Fundamentos de concurrencia.</li>
+              <li class="naranja" style="margin-bottom: 0.3cm">Mecanismos de sincronización.</li>
+              <li class="naranja" style="margin-bottom: 0.3cm">Comunicación entre procesos.</li>
+              <li style="margin-bottom: 0.3cm">Paralelización de Tareas.</li>
+              <li style="margin-bottom: 0.3cm">Implementaciones en lenguajes de programación.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 3: El tiempo y la ejecución en sistemas modernos. ================= -->
+    <section class="slide contenido" id="d3">
+      <h2 class="titulo">El tiempo y la ejecución en sistemas modernos.</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 20pt">
+          <li style="margin-top: 0.1cm; margin-bottom: 0.474cm">¿Qué significa realmente que un servidor maneje miles de usuarios en simultáneo o que una aplicación web no se congele al cargar datos?</li>
+          <li style="margin-top: 0.1cm; margin-bottom: 0.474cm">En el desarrollo web moderno, optimizar el uso de los recursos del sistema es crucial.
+            <ul class="n2" style="margin-top: 0.474cm">
+              <li style="font-size: 20pt">No todo el software se ejecuta de forma lineal.</li>
+            </ul>
+          </li>
+          <li style="margin-top: 0.1cm; margin-bottom: 0.474cm">Comprender la diferencia entre hacer varias cosas a la vez y alternar rápidamente entre ellas transformará la manera en que escriben y depuran código.
+            <ul class="n2" style="margin-top: 0.474cm">
+              <li style="font-size: 20pt">Pasaremos de la ejecución secuencial a un modelo distribuido y eficiente.</li>
+            </ul>
+          </li>
+          <li class="gris">Ejemplo típico: la interfaz no responde mientras se ejecuta una operación.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 4: Concurrencia vs. Paralelismo ================= -->
+    <section class="slide contenido" id="d4">
+      <h2 class="titulo">Concurrencia vs. Paralelismo</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 18pt">
+          <li>Aunque suelen usarse como sinónimos, representan conceptos estructuralmente diferentes en la arquitectura de software.
+            <ul class="n2" style="font-size: 18pt">
+              <li><strong class="naranja-claro">Concurrencia:</strong> Es la habilidad de un sistema para gestionar y progresar en múltiples tareas de forma alternada en un mismo período de tiempo.
+                <ul class="n3">
+                  <li>Se trata de la estructura del programa. Un solo núcleo de CPU puede ser concurrente mediante multiprogamación, intercalando tareas tan rápido que parece simultáneo.</li>
+                </ul>
+              </li>
+              <li><strong class="naranja-claro">Paralelismo:</strong> Es la ejecución estrictamente simultánea de múltiples tareas en el mismo instante físico.
+                <ul class="n3">
+                  <li>Requiere obligatoriamente hardware con múltiples núcleos o procesadores.</li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+          <li>Concurrencia es lidiar con muchas cosas a la vez (diseño).</li>
+          <li>Paralelismo es hacer muchas cosas a la vez (ejecución).</li>
+          <li class="gris">Ejemplo, concurrencia es un solo cocinero picando cebolla y vigilando el horno alternadamente. Paralelismo son dos cocineros trabajando en paralelo.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 5: Procesos vs. Hilos ================= -->
+    <section class="slide contenido" id="d5">
+      <h2 class="titulo">Procesos vs. Hilos</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 18pt">
+          <li>Para entender cómo se ejecuta el código, debemos mirar al Sistema Operativo y sus dos unidades principales:
+            <ul class="n2" style="font-size: 18pt">
+              <li><strong class="naranja-claro">Proceso:</strong> Es un programa en ejecución.
+                <ul class="n3">
+                  <li>Cada proceso cuenta con su propio espacio de memoria aislado e independiente, sus propios recursos y variables.</li>
+                  <li>Si un proceso falla, no afecta directamente a los demás.</li>
+                </ul>
+              </li>
+              <li><strong class="naranja-claro">Hilo</strong> <span class="naranja-claro">(Thread):</span> Es la unidad más pequeña de ejecución que el sistema operativo puede planificar. Vive dentro de un proceso.
+                <ul class="n3">
+                  <li>Un único proceso puede levantar múltiples hilos (Multi-threading).</li>
+                  <li>La característica clave es que todos los hilos de un proceso comparten el mismo espacio de memoria.</li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+          <li>Esto los hace extremadamente rápidos para comunicarse entre sí, pero introduce un gran peligro: si un hilo modifica una variable compartida de forma inesperada, puede corromper el estado de todo el proceso.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 6: Ejecución Síncrona y Asíncrona ================= -->
+    <section class="slide contenido" id="d6">
+      <h2 class="titulo">Ejecución Síncrona y Asíncrona</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 20pt">
+          <li>Estos conceptos definen cómo el código responde a las esperas.
+            <ul class="n2" style="font-size: 20pt">
+              <li><strong class="naranja-claro">Modelo Síncrono (Bloqueante):</strong> Las tareas se ejecutan en estricto orden secuencial.
+                <ul class="n3" style="font-size: 20pt">
+                  <li>Cada línea de código debe esperar a que la anterior termine.</li>
+                  <li>Si una tarea tarda (como una consulta a la base de datos), todo el hilo de ejecución se "bloquea". El programa se detiene visual y funcionalmente.</li>
+                </ul>
+              </li>
+              <li><strong class="naranja-claro">Modelo Asíncrono (No Bloqueante):</strong> Permite iniciar una tarea de larga duración y, en lugar de esperar inmóvil, el flujo continúa con la siguiente instrucción.
+                <ul class="n3">
+                  <li style="font-size: 20pt">El programa define un mecanismo (un callback, una promesa) para ser notificado cuando la tarea larga finalmente termine.</li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+          <li>En la web, la asincronía evita que el navegador web se congele mientras espera una API o que el servidor rechace conexiones entrantes.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 7: Analizando la Carga: I/O-Bound y CPU-Bound ================= -->
+    <section class="slide contenido" id="d7">
+      <h2 class="titulo">Analizando la Carga: I/O-Bound y CPU-Bound</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 20pt">
+          <li style="margin-top: 0.2cm; margin-bottom: 0.574cm">No todas las tareas exigen lo mismo del hardware. Saber clasificarlas determina la arquitectura que debemos elegir.
+            <ul class="n2" style="margin-top: 0.574cm; font-size: 20pt">
+              <li style="margin-top: 0.2cm; margin-bottom: 0.499cm"><strong class="naranja-claro">Operaciones I/O-Bound (Límite de Entrada/Salida):</strong> El cuello de botella es el tiempo de espera por recursos externos.
+                <ul class="n3" style="margin-top: 0.499cm; font-size: 16pt">
+                  <li style="margin-top: 0.2cm; margin-bottom: 0.424cm">Ejemplos: consultar una base de datos, leer un archivo del disco, hacer una petición de red. El procesador pasa la mayor parte del tiempo libre, esperando.</li>
+                  <li style="margin-top: 0.2cm; margin-bottom: 0.424cm">Entornos como <span class="naranja">Node.js</span> se destacan en este ámbito porque delegan la espera de forma asíncrona.</li>
+                </ul>
+              </li>
+              <li style="margin-top: 0.2cm; margin-bottom: 0.499cm"><strong class="naranja-claro">Operaciones CPU-Bound (Límite de Procesador)</strong>: El cuello de botella es la capacidad de cálculo matemático de la CPU.
+                <ul class="n3" style="margin-top: 0.499cm">
+                  <li style="font-size: 16pt; margin-top: 0.2cm; margin-bottom: 0.424cm">Ejemplos: compresión de video, encriptación, procesamiento de imágenes, machine learning. Aquí, el hilo se satura calculando.</li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+          <li style="margin-top: 0.2cm; margin-bottom: 0.574cm">Si ejecutamos una tarea CPU-bound intensa en el Event Loop de <span class="naranja">Node.js</span>, se congelará el servidor entero para todos los usuarios.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 8: Condiciones de Carrera ================= -->
+    <section class="slide contenido" id="d8">
+      <div class="forma" style="left: 1.116cm; top: 1.524cm; width: 26.038cm; height: 3.556cm; background: #dddddd; border: 1px solid #666666"></div>
+      <h2 class="titulo">Condiciones de Carrera</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 20pt">
+          <li style="font-style: italic; margin-top: 0.1cm; margin-bottom: 0.474cm">Cuando múltiples hilos o tareas asíncronas intentan leer y escribir en un recurso compartido (como una variable o una base de datos) al mismo tiempo, el resultado final depende crucialmente del orden exacto de llegada de las ejecuciones. Esto es una <strong class="rojo">Condición de Carrera</strong>.
+            <ul class="n2" style="margin-top: 0.474cm; font-size: 20pt">
+              <li style="margin-top: 0.1cm; margin-bottom: 0.399cm">Si la <strong>Tarea A</strong> y la <strong>Tarea B</strong> leen que el <strong>stock</strong> de un producto es <strong>1</strong>, y ambas venden el producto asíncronamente en paralelo, ambas creerán que hay stock disponible.</li>
+              <li style="margin-top: 0.1cm; margin-bottom: 0.399cm">Ambas restarán <strong>1</strong>, dejando el stock en <strong>0</strong>, pero habiendo vendido dos unidades. El sistema queda en un estado inconsistente y corrupto.</li>
+            </ul>
+          </li>
+          <li style="margin-top: 0.1cm; margin-bottom: 0.474cm">Son errores críticos porque son intermitentes, difíciles de reproducir y dependen de la velocidad de la red o la carga de la CPU.</li>
+          <li style="margin-top: 0.1cm; margin-bottom: 0.474cm">Se solucionan mediante mecanismos de sincronización, exclusión mutua o transacciones atómicas.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 9: Condiciones de Carrera. Ejemplo ================= -->
+    <section class="slide contenido" id="d9">
+      <h2 class="titulo">Condiciones de Carrera. Ejemplo</h2>
+      <img class="imagen" src="img/d09-imagen1.png" alt="" style="left: 8.416cm; top: 1.431cm; width: 11.168cm; height: 13.402cm">
+    </section>
+
+    <!-- ================= Diapositiva 10: Mecanismos de sincronización ================= -->
+    <section class="slide contenido" id="d10">
+      <h2 class="titulo">Mecanismos de sincronización</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 18pt">
+          <li>En el desarrollo web del lado del servidor, la concurrencia es la norma y no la excepción.</li>
+          <li>Cuando múltiples usuarios realizan peticiones simultáneas, el servidor suele manejar estas solicitudes mediante diferentes hilos (threads) o procesos que se ejecutan al mismo tiempo.</li>
+          <li>Si dos o más de estos hilos intentan leer y, sobre todo, modificar el mismo recurso compartido como una variable en memoria, un archivo en el servidor o un registro en una base de datos sin ningún tipo de control, se produce lo que conocemos como una <strong class="rojo"><em>"condición de carrera" (race condition)</em></strong>.
+            <ul class="n2">
+              <li style="font-size: 18pt">En este escenario, el resultado final depende de un orden de ejecución impredecible, lo que genera corrupción de datos, estados inconsistentes y comportamientos erráticos difíciles de depurar.</li>
+            </ul>
+          </li>
+          <li>Para evitar estos casos, los mecanismos de sincronización actúan como reguladores de tránsito, asegurando que el acceso a los recursos críticos se realice de manera ordenada y segura.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 11: Secciones Críticas y Atomicidad ================= -->
+    <section class="slide contenido" id="d11">
+      <div class="forma" style="left: 1.016cm; top: 6.858cm; width: 26.038cm; height: 2.54cm; background: #dddddd; border: 1px solid #666666"></div>
+      <div class="forma" style="left: 1.016cm; top: 2.54cm; width: 26.038cm; height: 2.604cm; background: #dddddd; border: 1px solid #666666"></div>
+      <h2 class="titulo">Secciones Críticas y Atomicidad</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 18pt">
+          <li>Para abordar la sincronización, primero debemos identificar la <strong class="rojo"><em>Sección Crítica</em></strong>.</li>
+          <li style="font-style: italic">Se denomina <strong class="rojo">Sección Crítica</strong> a cualquier fragmento de código que accede a un recurso compartido y donde la ejecución simultánea por parte de múltiples hilos puede causar inconsistencias.</li>
+          <li>Nuestro objetivo principal es proteger este bloque de código. Íntimamente ligado a esto se encuentra el concepto de <strong class="rojo">Atomicidad</strong>.
+            <ul class="n2">
+              <li style="font-style: italic; font-size: 18pt">Una operación es <strong class="rojo">atómica</strong> cuando se ejecuta como una única unidad indivisible de trabajo: <strong>o se realiza por completo o no se realiza en absoluto</strong>, sin que ningún otro proceso pueda ver un estado intermedio.</li>
+            </ul>
+          </li>
+          <li>Muchas acciones que parecen simples (como actualizar un saldo) en realidad involucran tres pasos: leer el valor, modificarlo y guardarlo.
+            <ul class="n2">
+              <li style="font-size: 18pt">Si esta secuencia no se vuelve atómica mediante software o hardware, el sistema es vulnerable a fallos de concurrencia.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 12: Exclusión Mutua (Mutex) y Locks ================= -->
+    <section class="slide contenido" id="d12">
+      <h2 class="titulo">Exclusión Mutua (Mutex) y Locks</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 18pt">
+          <li>La <strong class="rojo"><em>Exclusión Mutua</em></strong>, comúnmente conocida como <strong class="rojo"><em>Mutex</em></strong>, es el mecanismo fundamental para resolver el problema de la sección crítica.</li>
+          <li>Funciona esencialmente como un candado. Cuando un hilo de ejecución necesita entrar en una sección crítica, primero debe <strong class="rojo"><em>adquirir</em></strong> o <strong class="rojo"><em>cerrar</em></strong> el <strong class="naranja">Mutex</strong>.</li>
+          <li>Si el <strong class="naranja">Mutex</strong> está libre, el hilo toma posesión de él y ejecuta su código de forma segura.</li>
+          <li>Si otro hilo intenta acceder a esa misma sección mientras el <strong class="naranja">Mutex</strong> está ocupado, quedará <strong class="rojo"><em>bloqueado o en espera</em></strong> hasta que el primer hilo termine su tarea y explícitamente <strong class="rojo"><em>libere</em></strong> el candado.</li>
+          <li>Este principio de <strong class="rojo"><em>uno a la vez </em></strong>garantiza la integridad de los datos.</li>
+          <li>En entornos de backend como <strong class="naranja">Node.js</strong> (con su naturaleza de hilo único pero operaciones asíncronas) o lenguajes multihilo como Java o C#, la implementación correcta de locks previene que peticiones paralelas arruinen el estado de la aplicación.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 13: Exclusión Mutua (Mutex) y Locks (2) ================= -->
+    <section class="slide contenido" id="d13">
+      <h2 class="titulo">Exclusión Mutua (Mutex) y Locks (2)</h2>
+      <img class="imagen" src="img/d13-imagen1.png" alt="" style="left: 3.194cm; top: 3.134cm; width: 21.166cm; height: 10.582cm">
+    </section>
+
+    <!-- ================= Diapositiva 14: Semáforos ================= -->
+    <section class="slide contenido" id="d14">
+      <h2 class="titulo">Semáforos</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 18pt">
+          <li>A diferencia de un <strong class="naranja">Mutex</strong>, que es estrictamente binario (está abierto o cerrado y solo permite un único hilo a la vez), un <strong class="rojo"><em>Semáforo</em></strong> es un mecanismo de sincronización más flexible basado en un contador.</li>
+          <li>Un <strong class="naranja">semáforo</strong> se inicializa con un número determinado de <strong class="rojo">permisos</strong>.
+            <ul class="n2" style="font-size: 18pt">
+              <li>Cada vez que un hilo desea acceder a un recurso protegido, solicita un permiso (operación conocida históricamente como <strong class="rojo">wait</strong>), lo que decrementa el contador.</li>
+              <li>Si el contador llega a cero, los siguientes hilos deben esperar.</li>
+              <li>Cuando un hilo termina su trabajo, devuelve el permiso (operación <strong class="rojo">signal</strong>), incrementando el contador y permitiendo que un hilo en espera avance.</li>
+            </ul>
+          </li>
+          <li>En el desarrollo web, los semáforos son ideales para gestionar la limitación de recursos finitos.</li>
+          <li>Ejemplo, el control de un pool de conexiones a una base de datos o la restricción de llamadas concurrentes a una API de terceros para no superar los límites de <strong class="rojo">rate limiting</strong>.</li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d14-imagen1.png" alt="" style="left: 24.764cm; top: 1.778cm; width: 1.713cm; height: 3.236cm; transform-origin: 0 0; transform: rotate(-90.00deg)">
+    </section>
+
+    <!-- ================= Diapositiva 15: Semáforos (2) ================= -->
+    <section class="slide contenido" id="d15">
+      <h2 class="titulo">Semáforos (2)</h2>
+      <img class="imagen" src="img/d15-imagen1.png" alt="" style="left: 3.417cm; top: 2.584cm; width: 21.166cm; height: 10.582cm">
+    </section>
+
+    <!-- ================= Diapositiva 16: Transacciones de base de datos ================= -->
+    <section class="slide contenido" id="d16">
+      <h2 class="titulo">Transacciones de base de datos</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 18pt">
+          <li>Mientras que los <strong class="naranja">Mutex</strong> y <strong class="naranja">Semáforos</strong> controlan la concurrencia en la memoria del servidor de aplicaciones, las <strong class="rojo">transacciones</strong> manejan la sincronización en la capa de persistencia de datos.</li>
+          <li>Una <strong class="rojo">transacción</strong> es un conjunto de operaciones que se ejecutan como una sola unidad lógica. Para garantizar la consistencia, las transacciones deben cumplir con las propiedades <strong class="rojo">ACID</strong> (Atomicidad, Consistencia, Aislamiento y Durabilidad).</li>
+          <li>El <strong class="rojo">"Aislamiento" (Isolation)</strong> es el componente clave de sincronización: determina cómo y cuándo los cambios realizados por una transacción son visibles para otras operaciones concurrentes.</li>
+          <li>Los motores de bases de datos utilizan internamente <strong class="rojo">locks</strong> para evitar que dos usuarios compren el último producto del stock al mismo tiempo. Como desarrolladores web, delegar la lógica de sincronización compleja a las transacciones de la base de datos es una de las estrategias más robustas y comunes para mantener la verdad de los datos del negocio.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 17: Transacciones con pg ================= -->
+    <section class="slide contenido" id="d17">
+      <img class="imagen" src="img/d17-imagen1.png" alt="" style="left: 14.211cm; top: 1.714cm; width: 12.967cm; height: 5.906cm">
+      <h2 class="titulo">Transacciones con pg</h2>
+      <div class="cuerpo">
+        <p class="azul-puro" style="font-weight: bold; font-family: var(--fuente-codigo)">import<span class="negro"> { pool } </span>from <span class="naranja-claro">'../db.js'</span></p>
+        <p class="azul-puro" style="font-weight: bold; font-family: var(--fuente-codigo)">export async function<span class="negro"> transfer(req, res) {</span></p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo)">&nbsp;&nbsp;<span class="azul-puro">const</span> { fromId, toId, amount } = req.body</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo)">&nbsp;&nbsp;<span class="azul-puro">const</span> client = <span class="azul-puro">await</span> pool.connect()</p>
+        <p class="azul-puro" style="font-weight: bold; font-family: var(--fuente-codigo)">&nbsp;&nbsp;try<span class="negro"> {</span></p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo)">&nbsp;&nbsp;&nbsp;&nbsp;<span class="azul-puro">await</span> client.query(<span class="naranja-claro">'BEGIN'</span>);</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo)"><br></p>
+        <p class="naranja-claro" style="font-weight: bold; font-family: var(--fuente-codigo)">&nbsp;&nbsp;&nbsp;&nbsp;<span class="azul-puro">await</span><span class="negro"> client.query(</span>'UPDATE accounts SET balance = balance - $1 WHERE id = $2'<span class="negro">,[amount, fromId])</span></p>
+        <p class="naranja-claro" style="font-weight: bold; font-family: var(--fuente-codigo)">&nbsp;&nbsp;&nbsp;&nbsp;<span class="azul-puro">await</span><span class="negro"> client.query(</span>'UPDATE accounts SET balance = balance + $1 WHERE id = $2'<span class="negro">, [amount, toId]);</span></p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo)"><br></p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo)">&nbsp;&nbsp;&nbsp;&nbsp;<span class="azul-puro">await</span> client.query(<span class="naranja-claro">'COMMIT'</span>);</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo)">&nbsp;&nbsp;&nbsp;&nbsp;res.json({ ok: <span class="azul-puro">true</span> });</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo)">&nbsp;&nbsp;} <span class="azul-puro">catch</span> (err) {</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo)">&nbsp;&nbsp;&nbsp;&nbsp;<span class="azul-puro">await</span> client.query(<span class="naranja-claro">'ROLLBACK'</span>);</p>
+        <p class="gris" style="font-weight: bold; font-family: var(--fuente-codigo)">&nbsp;&nbsp;&nbsp;&nbsp;<span class="azul-puro">throw</span><span class="negro"> err; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>// lo captura el error handler de express</p>
+        <p class="azul-puro" style="font-weight: bold; font-family: var(--fuente-codigo)">&nbsp;&nbsp;<span class="negro">} </span>finally<span class="negro"> {</span></p>
+        <p class="gris" style="font-weight: bold; font-family: var(--fuente-codigo)">&nbsp;&nbsp;&nbsp;&nbsp;<span class="negro">client.release(); &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>// siempre devolver al pool</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo)">&nbsp;&nbsp;}</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo)">}</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

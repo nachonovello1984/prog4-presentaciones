@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>U2-05 - JavaScript Asíncrono (con actividades)</title>
+  <link rel="stylesheet" href="../assets/css/presentacion.css">
+  <link rel="stylesheet" href="../assets/css/actividades.css">
+  <script src="../assets/js/actividades.js" defer></script>
+  <script src="../assets/js/presentacion.js" defer></script>
+</head>
+<body data-pie="2026 – Segundo Cuatrimestre" data-curso="Programación IV">
+  <main class="presentacion">
+
+    <!-- ================= Diapositiva 1: JavaScript Asíncrono ================= -->
+    <section class="slide portada" id="d1">
+      <h1 class="titulo">JavaScript Asíncrono</h1>
+      <div class="subtitulo">
+        <p style="font-weight: bold; font-size: 20pt"><br></p>
+        <p style="font-weight: bold; font-size: 20pt">Unidad 2: Programación del lado del cliente</p>
+        <p>Programación IV - Licenciatura en Sistemas</p>
+        <p>Facultad de Ciencias de la Administración - Universidad Nacional de Entre Ríos</p>
+        <p style="font-size: 20pt"><br></p>
+      </div>
+      <img class="imagen" src="../assets/img/logo-uner.png" alt="" style="left: 0.762cm; top: 0.641cm; width: 12.786cm; height: 4.068cm">
+      <img class="imagen logo-prog4" src="../assets/img/logo-prog4.png" alt="Programación IV" style="left: 20.62cm; top: 0.641cm; width: 6.481cm; height: 3.903cm">
+    </section>
+
+    <!-- ================= Diapositiva 2: Objetivos de la clase ================= -->
+    <section class="slide contenido" id="d2">
+      <h2 class="titulo">Objetivos de la clase</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.514cm; width: 25.016cm; height: 13.145cm">
+        <ul class="n1" style="font-weight: bold; font-size: 24pt">
+          <li>Objetivos
+            <ul class="n2" style="font-size: 18pt">
+              <li>Conocer el lenguaje de programación y sus características fundamentales.</li>
+              <li>Establecer asociaciones entre elementos y manejadores de eventos.</li>
+              <li>Acceder y modificar contenido y atributos a través de DOM.</li>
+              <li>Construir formularios.</li>
+              <li>Conectarse con un servidor web y transferir información entre este y la web.</li>
+            </ul>
+          </li>
+          <li>Temas a desarrollar:
+            <ul class="n2 naranja" style="font-size: 16pt">
+              <li>JavaScript. Sintaxis y construcciones básicas.</li>
+              <li>Funciones y Manejo de Eventos.</li>
+              <li>APIs JavaScript: DOM, Fetch, etc.</li>
+              <li>Definición y procesamiento de Formularios.</li>
+              <li>Comunicación asíncrona e intercambio de datos en formato JSON.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 3: Programación Asíncrona ================= -->
+    <section class="slide contenido" id="d3">
+      <div class="forma" style="left: 1.242cm; top: 1.518cm; width: 25.443cm; height: 2.724cm; background: rgba(221, 221, 221, 0.80); border: 1px solid #333333"></div>
+      <h2 class="titulo">Programación Asíncrona</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.016cm; height: 13.145cm">
+        <ul class="n1" style="font-size: 20pt">
+          <li style="font-style: italic">El término <strong class="rojo">asíncrono</strong> se refiere al concepto que más de una cosa ocurre al mismo tiempo, o múltiples cosas relacionadas ocurren <span class="rojo">sin esperar</span> a que la previa se haya completado.</li>
+          <li>Cuando se ejecuta dentro del navegador <span class="naranja">JavaScript</span> es principalmente <strong class="rojo"><em>single-threaded</em></strong>. ¿Cómo se logra entonces la asincronía?
+            <ul class="n2">
+              <li style="font-size: 16pt; margin-bottom: 0.374cm"><strong style="color: #00a933">Single-threaded</strong> significa que <span class="naranja-claro">JavaScript</span> en sí corre en un único hilo, pero puede delegar tareas al entorno del navegador (event loop y Web APIs).</li>
+            </ul>
+          </li>
+          <li>El navegador administra múltiples hilos:
+            <ul class="n2" style="font-size: 20pt">
+              <li>Uno de estos es para la ejecución del <span class="naranja">JavaScript</span> de la página.</li>
+              <li>Otros hilos son el para el temporizador (timer), trabajar con archivos, acceder a una cámara web u obtener datos de la red.</li>
+            </ul>
+          </li>
+          <li>El código <span class="naranja">JavaScript</span> interactúa con estos hilos a través de <strong style="color: #00a933">funciones callback</strong>.</li>
+          <li>Por lo tanto, ya hemos programado código asíncrono:
+            <ul class="n2">
+              <li style="font-size: 18pt">Al establecer los <strong style="color: #00a933">manejadores de eventos</strong> programamos una <strong style="color: #00a933">función callback</strong> que se invocaría cuando se disparen.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 4: Programación Asíncrona (2) ================= -->
+    <section class="slide contenido" id="d4">
+      <h2 class="titulo">Programación Asíncrona (2)</h2>
+      <img class="imagen" src="img/d04-imagen1.png" alt="" style="left: 6.235cm; top: 3.444cm; width: 15.53cm; height: 8.863cm">
+    </section>
+
+    <!-- ================= Diapositiva 5: Funcionamiento de Web APIs ================= -->
+    <section class="slide contenido" id="d5">
+      <h2 class="titulo">Funcionamiento de Web APIs</h2>
+      <img class="imagen" src="img/d05-imagen1.png" alt="" style="left: 9.744cm; top: 2.902cm; width: 17.513cm; height: 11.357cm">
+      <div class="forma con-texto" style="left: 1.356cm; top: 1.552cm; width: 8.336cm; height: 1.734cm; background: #dddddd; border: 1px solid #666666; font-family: &#x27;Liberation Serif&#x27;, &#x27;Times New Roman&#x27;, serif">
+        <p style="font-family: var(--fuente-texto); font-size: 16pt; text-align: center">Cómo veníamos trabajando. <br>Formato: <strong><code>text/html</code></strong></p>
+      </div>
+      <div class="forma con-texto" style="left: 1.44cm; top: 12.235cm; width: 8.252cm; height: 2.067cm; background: #dddddd; border: 1px solid #666666; font-family: &#x27;Liberation Serif&#x27;, &#x27;Times New Roman&#x27;, serif">
+        <p style="font-family: var(--fuente-texto); font-size: 16pt; text-align: center">Solicitud de Datos.</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 16pt; text-align: center"><span style="font-weight: normal; font-family: var(--fuente-texto)">Formato: </span>application/json</p>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 6: Funcionamiento de Web APIs (2) ================= -->
+    <section class="slide contenido" id="d6">
+      <h2 class="titulo">Funcionamiento de Web APIs (2)</h2>
+      <img class="imagen" src="img/d06-imagen1.png" alt="" style="left: 8.506cm; top: 2.949cm; width: 17.913cm; height: 11.033cm">
+      <div class="forma con-texto" style="left: 1.44cm; top: 5.235cm; width: 8.141cm; height: 2.646cm; background: #dddddd; border: 1px solid #666666; font-family: &#x27;Liberation Serif&#x27;, &#x27;Times New Roman&#x27;, serif">
+        <p style="font-family: var(--fuente-texto); font-size: 16pt; text-align: center">Esquema de trabajo</p>
+        <p style="font-family: var(--fuente-texto); font-size: 16pt; text-align: center">utilizando Web APIs</p>
+      </div>
+    </section>
+
+    <!-- ================= Actividad 1: Programación asíncrona y Web APIs ================= -->
+    <section class="slide contenido actividad" id="actividad-1">
+      <h2 class="titulo">Actividad 1 · Programación asíncrona y Web APIs</h2>
+      <div class="cuestionario">
+        <p class="consigna">Respondé las 4 preguntas: al elegir una opción vas a ver si es correcta y por qué.</p>
+        <ol class="preguntas">
+          <li class="pregunta" data-correcta="1">
+            <p class="enunciado">¿Qué significa que una operación sea asíncrona?</p>
+            <ol class="opciones">
+              <li><button type="button">Que el programa sigue ejecutándose sin esperar a que termine</button></li>
+              <li><button type="button">Que se ejecuta dos veces</button></li>
+              <li><button type="button">Que bloquea el navegador hasta terminar</button></li>
+            </ol>
+            <p class="explicacion">Una operación asíncrona no bloquea: el programa continúa y el resultado se procesa cuando llega.</p>
+          </li>
+          <li class="pregunta" data-correcta="2">
+            <p class="enunciado">¿Cuántos hilos de ejecución tiene JavaScript?</p>
+            <ol class="opciones">
+              <li><button type="button">Uno por cada función</button></li>
+              <li><button type="button">Uno solo (single-threaded)</button></li>
+              <li><button type="button">Tantos como núcleos tenga el procesador</button></li>
+            </ol>
+            <p class="explicacion">JavaScript es single-threaded; el navegador delega las tareas lentas en sus Web APIs y avisa mediante callbacks.</p>
+          </li>
+          <li class="pregunta" data-correcta="3">
+            <p class="enunciado">¿Qué tipo de contenido suele devolver una Web API?</p>
+            <ol class="opciones">
+              <li><button type="button">text/css</button></li>
+              <li><button type="button">image/png</button></li>
+              <li><button type="button">application/json</button></li>
+            </ol>
+            <p class="explicacion">Una Web API normalmente responde datos en JSON, mientras que una página web responde text/html.</p>
+          </li>
+          <li class="pregunta" data-correcta="1">
+            <p class="enunciado">¿Qué se usa para procesar el resultado cuando el navegador termina una tarea asíncrona?</p>
+            <ol class="opciones">
+              <li><button type="button">Una función callback</button></li>
+              <li><button type="button">Un bucle while</button></li>
+              <li><button type="button">Un document.write()</button></li>
+            </ol>
+            <p class="explicacion">El navegador ejecuta la función callback cuando la tarea delegada termina.</p>
+          </li>
+        </ol>
+        <p class="resultado"></p>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 7: Fetch API ================= -->
+    <section class="slide contenido" id="d7">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">Fetch API</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 16pt">
+          <li>Originalmente las solicitudes asíncronas en <span class="naranja">JavaScript</span> requerían programas complejos que utilicen el objeto <strong style="font-size: 18pt"><code>XMLHttpRequest</code></strong>.</li>
+          <li>La librería <strong class="rojo"><em>jQuery</em></strong> creció en popularidad porque permitía, independientemente del navegador, hacer  solicitudes a <strong style="color: #00a933">Web APIs</strong> ocultando detalles de implementación a los programadores.</li>
+          <li class="rojo" style="font-weight: bold; font-style: italic"><span class="negro" style="font-weight: normal; font-style: normal">Los navegadores actuales tienen la </span>función fetch<span class="negro" style="font-weight: normal; font-style: normal">. Lo que significa que </span>no se necesitan más librerías externas para hacer solicitudes asíncronas<span class="negro" style="font-weight: normal; font-style: normal">.</span></li>
+          <li>Puede ser que el recurso solicitado no esté disponible, por tanto, la <strong style="color: #00a933">función fetch</strong> en vez de devolvernos datos, nos devuelve un <strong class="rojo"><em>Promise</em></strong>.</li>
+          <li>Una <strong class="rojo"><em>Promise</em></strong> es un objeto especial <span class="naranja">JavaScript</span> que analizaremos en profundidad más adelante pero podemos pensarlo como el lugar donde eventualmente arribarán los datos.</li>
+          <li>Las <strong class="rojo"><em>Promises</em></strong> se trabajan invocando dos métodos:
+            <ul class="n2" style="font-size: 16pt">
+              <li><strong><code>then()</code></strong>: cuando la solicitud finaliza correctamente y se nos suministran los datos.</li>
+              <li><strong><code>catch()</code></strong>: cuando no se pudo completar de manera exitosa la solicitud.</li>
+            </ul>
+          </li>
+          <li>Cada uno de estos métodos necesita una <strong style="color: #00a933">función callback</strong> como parámetro que es invocada cuando uno de estos eventos ocurre.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 8: Fetch API (2) ================= -->
+    <section class="slide contenido" id="d8">
+      <h2 class="titulo">Fetch API (2)</h2>
+      <div class="cuerpo">
+        <p class="naranja-claro" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 21pt"><span class="azul-puro">const</span><span class="negro"> prom = fetch(</span>'/api/cities.php?country=italy'<span class="negro">);</span></p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 21pt">prom.then(response =&gt; {</p>
+        <p class="naranja-claro" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 21pt"><span class="azul-puro"><span class="tab">	</span>if</span><span class="negro"> (!response.ok) </span><span class="azul-puro">throw</span><span class="negro"> Error(</span>'Error consultando los datos'<span class="negro">);</span></p>
+        <p class="gris" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 21pt"><span class="azul-puro"><span class="tab">	</span></span><span class="negro">response.json() </span>// devuelve otra promise</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 21pt">&nbsp;&nbsp;&nbsp;<span class="tab">		</span>.then(data =&gt; console.log(data))</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 21pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.catch(error =&gt; console.error(error));</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 21pt">}).catch (error =&gt; console.error(error) );</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 18pt"><br></p>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 9: Fetch API (3) ================= -->
+    <section class="slide contenido" id="d9">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">Fetch API (3)</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 20pt">
+          <li><span class="naranja">Response.ok:</span> Puede pasar que una llamada <strong><code>fetch</code></strong> no sea exitosa. El método <strong><code>catch</code></strong><code> </code>capturará los errores de red o <strong class="rojo">CORS</strong>. Sin embargo, si el servidor nos retorna un error <span class="tab">	</span>404, no se disparará <strong><code>catch</code></strong>. Porque no hubo un error de red.
+            <ul class="n2">
+              <li style="font-size: 18pt">Esta situación nos obliga a siempre controlar si la propiedad <strong><code>response.ok</code></strong> es <strong class="azul-puro"><code>true</code></strong>.</li>
+            </ul>
+          </li>
+          <li><span class="naranja">Cross-Origin Resource Sharing (CORS):</span> es un error común con el que nos solemos encontrar al querer consumir datos de una <strong style="color: #00a933">Web API</strong> que no tiene el mismo dominio que la aplicación que estamos construyendo.
+            <ul class="n2">
+              <li style="font-size: 20pt">Es un mecanismo de seguridad implementado por los navegadores para prevenir cross-site scripting y así no permitir que código malicioso obtenga acceso al contenido de otra web.</li>
+            </ul>
+          </li>
+        </ul>
+        <ul class="n1" style="font-size: 20pt">
+          <li><span class="naranja">Indicadores:</span> Los browsers no informan al usuario que se está ejecutando una solicitud <strong><code>fetch</code></strong>. Por ello debemos utilizar algún indicador para que el usuario sepa que algo está sucediendo. Ejemplo: <a href="https://loading.io/" target="_blank" rel="noopener">https://loading.io/</a></li>
+          <li><span class="naranja">Botones atrás y marcadores:</span> Las solicitudes <strong><code>fetch</code></strong> no permiten cambiar la URL en la barra de direcciones del browser. Por tanto: El usuario no puede agregar a marcadores o compartir la URL que corresponde al estado actual de la página y los botones adelante y atrás del browser ya no son útiles.</li>
+          <li><span class="naranja">Accesibilidad y motores de búsqueda:</span> Los motores de búsqueda y los usuarios sin <span class="naranja-claro">JavaScript</span> no podrán ver los comportamientos “<strong class="naranja">AJAXtizados</strong><strong class="violeta"><em>”</em></strong>. Siempre es una buena idea estructurar el contenido de nuestros documentos de manera que las páginas puedan ser visualizadas aún si los scripts no funcionan.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Actividad 2: Fetch API ================= -->
+    <section class="slide contenido actividad" id="actividad-2">
+      <h2 class="titulo">Actividad 2 · Fetch API</h2>
+      <div class="cuestionario">
+        <p class="consigna">Respondé las 4 preguntas: al elegir una opción vas a ver si es correcta y por qué.</p>
+        <ol class="preguntas">
+          <li class="pregunta" data-correcta="2">
+            <p class="enunciado">¿Qué devuelve fetch()?</p>
+            <ol class="opciones">
+              <li><button type="button">Directamente el JSON de la respuesta</button></li>
+              <li><button type="button">Una Promise</button></li>
+              <li><button type="button">Un string con el HTML</button></li>
+            </ol>
+            <p class="explicacion">fetch() devuelve una Promise que se resuelve con un objeto Response.</p>
+          </li>
+          <li class="pregunta" data-correcta="1">
+            <p class="enunciado">¿Qué se usaba antes de fetch para hacer peticiones?</p>
+            <ol class="opciones">
+              <li><button type="button">XMLHttpRequest</button></li>
+              <li><button type="button">WebSocket</button></li>
+              <li><button type="button">localStorage</button></li>
+            </ol>
+            <p class="explicacion">Antes se usaba XMLHttpRequest (o librerías como jQuery que lo envolvían).</p>
+          </li>
+          <li class="pregunta" data-correcta="3">
+            <p class="enunciado">Si el servidor responde 404, ¿se ejecuta el catch de fetch?</p>
+            <ol class="opciones">
+              <li><button type="button">Sí, siempre</button></li>
+              <li><button type="button">Solo si la respuesta es JSON</button></li>
+              <li><button type="button">No, catch solo captura errores de red; hay que revisar response.ok</button></li>
+            </ol>
+            <p class="explicacion">Un 404 es una respuesta válida: hay que verificar response.ok; catch solo se dispara ante fallos de red.</p>
+          </li>
+          <li class="pregunta" data-correcta="1">
+            <p class="enunciado">¿Qué mecanismo controla si un sitio puede pedir datos a otro dominio?</p>
+            <ol class="opciones">
+              <li><button type="button">CORS</button></li>
+              <li><button type="button">DNS</button></li>
+              <li><button type="button">SSL</button></li>
+            </ol>
+            <p class="explicacion">CORS (Cross-Origin Resource Sharing) define qué orígenes pueden acceder a un recurso.</p>
+          </li>
+        </ol>
+        <p class="resultado"></p>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 10: Promises (Promesas) ================= -->
+    <section class="slide contenido" id="d10">
+      <h2 class="titulo">Promises (Promesas)</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 18pt">
+          <li>Uno de los problemas clave con las invocaciones de <strong style="color: #00a933">funciones callback </strong>en <span class="naranja">JavaScript</span> es cuando tenemos que anidar llamadas callback.</li>
+          <li>Este esquema rápidamente pueden volverse bastante complicado de entender y depurar en especial con la programación asincrónica, en la que parte del código no se puede ejecutar hasta que primero se produzca otra devolución de llamada.</li>
+          <li>Las <strong class="rojo"><em>promesas</em></strong> proporcionan un mecanismo del lenguaje para hacer la programación de callbacks menos complicada. Como sugiere el nombre, una <strong class="rojo"><em>Promise </em></strong>es un lugar reservado para recibir <strong class="rojo"><em>un valor que ahora no tenemos </em></strong>pero que<strong class="rojo"><em> llegará más tarde</em></strong> (es decir, está pendiente).</li>
+          <li>Eventualmente, esa <strong style="color: #00a933">promesa</strong> se completará (es decir, se resuelve o se cumple), y recibiremos los datos, o no, y en su lugar obtendremos un error (es decir, se rechaza).</li>
+          <li>Ya vimos que el método <strong><code>fetch()</code></strong> para realizar solicitudes asincrónicas de datos utiliza objetos <strong><code>Promise</code></strong>.
+            <ul class="n2" style="font-size: 18pt">
+              <li><strong><code>fetch()</code></strong> devuelve un objeto <strong><code>Promise</code></strong> que tiene los métodos <strong><code>then()</code></strong> y <strong><code>catch() </code></strong>a los que se les pasa una <strong style="color: #00a933">función callback </strong>que se invoca cuando se resuelve la promesa o se rechaza.</li>
+              <li>Nunca lo usamos pero también hay un método <strong><code>finally()</code></strong> que se puede llamar después de todos los métodos <strong><code>then()</code></strong> y <strong><code>catch()</code></strong> hayan sido invocados.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 11: Promises (2) ================= -->
+    <section class="slide contenido" id="d11">
+      <h2 class="titulo">Promises (2)</h2>
+      <img class="imagen" src="img/d11-imagen1.png" alt="" style="left: 16.233cm; top: 9.707cm; width: 11.786cm; height: 6.062cm">
+      <img class="imagen" src="img/d11-imagen2.jpg" alt="" style="left: 1.4cm; top: 1.714cm; width: 15.824cm; height: 8.638cm">
+    </section>
+
+    <!-- ================= Diapositiva 12: Promesas - Creación ================= -->
+    <section class="slide contenido" id="d12">
+      <h2 class="titulo">Promesas - Creación</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li>Las promesas pueden ser utilizadas fuera de <strong><code>fetch()</code></strong>. De hecho podemos crear nuestras propias promesas para evitar anidar <strong style="color: #00a933">callbacks</strong>.</li>
+          <li>La complejidad de crear una promesa reside en comprender que el manejador pasado por parámetro a su constructor debe tener dos funciones: <strong><code>resolve() </code></strong>y <strong><code>reject()</code></strong>.</li>
+        </ul>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 18pt"><span class="azul-puro">const</span> promiseObj = <span class="azul-puro">new</span> Promise( (resolve, reject) =&gt; {</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 18pt"><span class="tab">	</span><span class="azul-puro">if</span> (someCondition)</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 18pt"><span class="tab">	</span> <span class="tab">	</span>resolve(someValue);</p>
+        <p class="azul-puro" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 18pt"><span class="negro"><span class="tab">	</span></span>else</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 18pt"><span class="tab">	</span> <span class="tab">	</span>reject(someMessage);</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 18pt">});</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 18pt">promiseObj</p>
+        <p class="gris" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 18pt"><span class="negro"><span class="tab">	</span>.then( someValue =&gt; {<span class="tab">	</span></span>/* Éxito, se ejecutó la promesa */ <span class="negro">})</span></p>
+        <p class="gris" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 18pt"><span class="negro"><span class="tab">	</span>.catch( someMessage =&gt; { </span>/* Fallo. La promesa no fue satisfecha.*/<span class="negro">});</span></p>
+        <ul class="n1">
+          <li>Las funciones <strong><code>resolve()</code></strong> y <strong><code>reject()</code></strong> no deben invocarse simultáneamente ni múltiples veces.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 13: Async y Await ================= -->
+    <section class="slide contenido" id="d13">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">Async y Await</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li><span class="naranja-claro">ES7</span> introdujo las palabras reservadas <strong class="azul-puro"><code>async</code></strong> y <strong class="azul-puro"><code>await</code></strong> ambas pueden simplificar e incluso eliminar los típicos anidamientos de la programación asíncrona.</li>
+          <li>En algunas situaciones necesitamos que nuestro código espere a que los datos retornen desde el servidor y estén disponibles para continuar con una tarea, disminuyendo también la cantidad de callbacks.</li>
+          <li class="rojo" style="font-weight: bold; font-style: italic"><span class="negro" style="font-weight: normal; font-style: normal">La palabra reservada </span><code class="azul-puro" style="font-style: normal">await</code><span class="negro" style="font-weight: normal; font-style: normal"> (en inglés esperar) nos permite exactamente eso, esperar. </span>Es decir, trata una llamada asíncrona que retorna un objeto <code>Promise</code> como si fuera sincrónica<span class="negro" style="font-weight: normal; font-style: normal">.</span></li>
+          <li>Una limitación importante de <strong class="azul-puro"><code>await</code></strong> es que debe usarse dentro de una función que tenga como prefijo la palabra clave <strong class="azul-puro"><code>async</code></strong>.  Por ejemplo:</li>
+        </ul>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 14pt; margin-left: 1cm"><span class="azul-puro">async</span> <span class="azul-puro">function</span> getData(url) {</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 14pt; margin-left: 2cm"><span class="azul-puro">let</span> response = <span class="azul-puro">await</span> fetch(url);</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 14pt; margin-left: 2cm"><span class="azul-puro">let</span> data = <span class="azul-puro">await</span> response.json();</p>
+        <p class="azul-puro" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 14pt; margin-left: 2cm">return<span class="negro"> data;</span></p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 14pt; margin-left: 1cm">}</p>
+        <ul class="n1">
+          <li>La razón por la que necesitamos <strong class="azul-puro"><code>async</code></strong> como prefijo de una función es para indicar que la función sigue siendo asíncrona y la espera solo tendrá lugar dentro de una función <strong class="azul-puro"><code>async</code></strong>.</li>
+          <li>Las palabras <strong class="azul-puro"><code>async</code></strong> y <strong class="azul-puro"><code>await</code></strong> pueden utilizarse en cualquier función que retorne una <strong><code>Promise</code></strong>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Actividad 3: Promesas y async/await ================= -->
+    <section class="slide contenido actividad" id="actividad-3">
+      <h2 class="titulo">Actividad 3 · Promesas y async/await</h2>
+      <div class="cuestionario">
+        <p class="consigna">Respondé las 4 preguntas: al elegir una opción vas a ver si es correcta y por qué.</p>
+        <ol class="preguntas">
+          <li class="pregunta" data-correcta="2">
+            <p class="enunciado">¿En qué estado está una promesa que todavía no terminó?</p>
+            <ol class="opciones">
+              <li><button type="button">Rechazada (rejected)</button></li>
+              <li><button type="button">Pendiente (pending)</button></li>
+              <li><button type="button">Resuelta (fulfilled)</button></li>
+            </ol>
+            <p class="explicacion">Una promesa empieza pendiente y luego pasa a resuelta o rechazada.</p>
+          </li>
+          <li class="pregunta" data-correcta="1">
+            <p class="enunciado">¿Qué bloque se ejecuta tanto si la promesa se resuelve como si se rechaza?</p>
+            <ol class="opciones">
+              <li><button type="button">finally</button></li>
+              <li><button type="button">then</button></li>
+              <li><button type="button">catch</button></li>
+            </ol>
+            <p class="explicacion">then maneja el éxito, catch el error y finally se ejecuta en ambos casos.</p>
+          </li>
+          <li class="pregunta" data-correcta="3">
+            <p class="enunciado">Al crear una Promise, ¿qué recibe la función ejecutora?</p>
+            <ol class="opciones">
+              <li><button type="button">then y catch</button></li>
+              <li><button type="button">request y response</button></li>
+              <li><button type="button">resolve y reject</button></li>
+            </ol>
+            <p class="explicacion">new Promise((resolve, reject) =&gt; { ... }); se debe llamar a una sola de las dos.</p>
+          </li>
+          <li class="pregunta" data-correcta="2">
+            <p class="enunciado">¿Dónde se puede usar await?</p>
+            <ol class="opciones">
+              <li><button type="button">En cualquier parte del código</button></li>
+              <li><button type="button">Dentro de una función async</button></li>
+              <li><button type="button">Solo dentro de un then</button></li>
+            </ol>
+            <p class="explicacion">await solo puede usarse dentro de funciones async (salvo en módulos), y una función async siempre devuelve una Promise.</p>
+          </li>
+        </ol>
+        <p class="resultado"></p>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 14: Bibliografía ================= -->
+    <section class="slide contenido" id="d14">
+      <h2 class="titulo">Bibliografía</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.814cm; width: 25.199cm; height: 13.018cm">
+        <ul class="n1" style="font-size: 22pt">
+          <li style="margin-top: 0.2cm; margin-bottom: 0.574cm"><strong class="naranja">Libro:</strong> Randy Connolly, Ricardo Hoar. <strong><em>“Fundamentals of Web Development, Global Edition”</em></strong><em>. </em>3era Edition. Ed. Pearson. 2022.</li>
+          <li><strong class="naranja">Libro:</strong> Lenny Burdette. <strong><em>“The JavaScript Pocket Guide”</em></strong>. 1st Ed. Peachpit Press. 2010.</li>
+          <li><strong class="naranja">Libro:</strong> John Pollock. <strong><em>“JavaScript: A Beginner’s Guide”</em></strong>. Ed. McGraw Hill. 2013.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

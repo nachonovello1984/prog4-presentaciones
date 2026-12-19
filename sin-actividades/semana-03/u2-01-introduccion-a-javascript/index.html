@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>U2-01 - Introduccion a JavaScript</title>
+  <link rel="stylesheet" href="../assets/css/presentacion.css">
+  <script src="../assets/js/presentacion.js" defer></script>
+</head>
+<body data-pie="2026 – Primer Cuatrimestre" data-curso="Programación IV">
+  <main class="presentacion">
+
+    <!-- ================= Diapositiva 1: Introducción a JavaScript ================= -->
+    <section class="slide portada" id="d1">
+      <h1 class="titulo">Introducción a JavaScript</h1>
+      <div class="subtitulo">
+        <p style="font-weight: bold; font-size: 20pt"><br></p>
+        <p style="font-weight: bold; font-size: 20pt">Unidad 2: Programación del lado del cliente</p>
+        <p>Programación IV - Licenciatura en Sistemas</p>
+        <p>Facultad de Ciencias de la Administración - Universidad Nacional de Entre Ríos</p>
+        <p style="font-size: 20pt"><br></p>
+      </div>
+      <img class="imagen" src="../assets/img/logo-uner.png" alt="" style="left: 0.762cm; top: 0.641cm; width: 12.786cm; height: 4.068cm">
+      <img class="imagen logo-prog4" src="../assets/img/logo-prog4.png" alt="Programación IV" style="left: 20.62cm; top: 0.641cm; width: 6.481cm; height: 3.903cm">
+    </section>
+
+    <!-- ================= Diapositiva 2: Objetivos de la clase ================= -->
+    <section class="slide contenido" id="d2">
+      <h2 class="titulo">Objetivos de la clase</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.514cm; width: 25.016cm; height: 13.145cm">
+        <ul class="n1" style="font-weight: bold; font-size: 24pt">
+          <li>Objetivos
+            <ul class="n2" style="font-size: 18pt">
+              <li>Conocer el lenguaje de programación y sus características fundamentales.</li>
+              <li>Establecer asociaciones entre elementos y manejadores de eventos.</li>
+              <li>Acceder y modificar contenido y atributos a través de DOM.</li>
+              <li>Construir formularios.</li>
+              <li>Conectarse con un servidor web y transferir información entre este y la web.</li>
+            </ul>
+          </li>
+          <li>Temas a desarrollar:
+            <ul class="n2" style="font-size: 16pt">
+              <li class="naranja">JavaScript. Sintaxis y construcciones básicas.</li>
+              <li><span class="naranja">Funciones </span>y Manejo de Eventos.</li>
+              <li>APIs JavaScript: DOM, Fetch, etc.</li>
+              <li>Definición y procesamiento de Formularios.</li>
+              <li>Comunicación asíncrona e intercambio de datos en formato JSON.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 3: JavaScript - Historia ================= -->
+    <section class="slide contenido" id="d3">
+      <h2 class="titulo">JavaScript - Historia</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.335cm">
+        <ul class="n1" style="font-size: 18pt">
+          <li style="text-align: left"><span class="naranja" style="font-size: 20pt">JavaScript</span> fue desarrollado en 1995  por Brendan Eich para funcionar <br>en el navegador <span style="color: #008080">Netscape</span>.</li>
+          <li style="text-align: left">Su nombre original era <span class="naranja">Mocha</span>, luego fue renombrado como <span class="naranja">LiveScript</span> <br>para tomar finalmente el nombre por el que hoy es reconocido.
+            <ul class="n2">
+              <li style="font-size: 16pt">A pesar de estar su nombre formado por la palabra <span class="rojo">Java</span>, las semejanzas con este lenguaje de programación son superficiales.</li>
+            </ul>
+          </li>
+          <li>En 1997, <span class="naranja">ECMA (European Computer Manufacturers Association)</span> elaboró un estándar basado en el desarrollo de <span style="color: #008080">Netscape </span>con el objetivo que otros navegadores lo implementen.</li>
+          <li>El estándar se llama <span class="naranja">ECMAScript</span> y es una de las implementaciones más conocidas es <span class="naranja">JavaScript</span>.</li>
+          <li>Ha pasado por varias versiones. La versión 5 se publicó en 2009. En 2015 la versión <span class="naranja">ECMAScript</span> <span class="naranja">6</span><span style="color: #4b1f6f">. </span>En 2016 <span class="naranja">ES7</span><span style="color: #4b1f6f">. </span>Las versiones siguientes llevan el número de año de publicación<span style="color: #4b1f6f">.</span></li>
+          <li style="color: #4b1f6f"><span class="negro">Características: </span>https://www.w3schools.com/js/js_versions.asp</li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d03-imagen1.png" alt="" style="left: 22.645cm; top: 0.279cm; width: 3.847cm; height: 3.847cm">
+    </section>
+
+    <!-- ================= Diapositiva 4: JavaScript - Características ================= -->
+    <section class="slide contenido" id="d4">
+      <div class="forma" style="left: 1.118cm; top: 1.574cm; width: 26.116cm; height: 2.897cm; background: #eeeeee; border: 1px solid #808080"></div>
+      <h2 class="titulo">JavaScript - Características</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.335cm">
+        <ul class="n1" style="font-size: 22pt">
+          <li><span class="naranja">JavaScript</span> es un lenguaje de programación de alto nivel, dinámico y multiparadigma, utilizado para el desarrollo de aplicaciones web interactivas tanto en el cliente como en el servidor.</li>
+          <li>El entorno de ejecución puede ser una <span class="naranja">página web</span> por tanto los resultados se visualizan en un <span class="naranja">navegador web</span><span style="color: #780373">.</span></li>
+          <li>Podemos utilizar <span class="naranja">JavaScript</span> para programar respuestas a eventos del mouse y teclado, crear y animar elementos  en la página, comunicarse con servidores, entre otras operaciones.</li>
+          <li>Algunas de sus características son:
+            <ul class="n2" style="font-size: 20pt">
+              <li><span class="naranja">Basado en prototipos:</span> es orientado a objetos pero los objetos son creados a partir de otros objetos.</li>
+              <li><span class="naranja">Lado del Cliente:</span> los scripts corren en el software de visualización del usuario y no en el servidor donde el sitio está alojado.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 5: JavaScript – Características (2) ================= -->
+    <section class="slide contenido" id="d5">
+      <h2 class="titulo">JavaScript – Características (2)</h2>
+      <div class="cuerpo" style="left: 1.27cm; top: 1.714cm; width: 19.536cm; height: 13.335cm">
+        <ul class="n1">
+          <li class="sin-vineta">
+            <ul class="n2" style="font-size: 22pt">
+              <li><span class="naranja">Lenguaje de scripting: </span>los programas son interpretados y ejecutados por el navegador u otro intérprete.</li>
+              <li><span class="naranja">Requerimientos mínimos Hardware-Software:</span> Podemos programar utilizando un editor de textos y un navegador web.</li>
+              <li><span class="naranja">Fácil puesta en funcionamiento:</span> necesitamos subir nuestros código al servidor e incluir el tag <strong class="azul-puro"><code>&lt;script&gt;</code></strong><code> </code>en nuestras páginas web.</li>
+              <li><span class="naranja">La comunidad:</span> Podemos encontrar gran cantidad de videos, manuales, tutoriales y ejemplos de código <span class="naranja">JavaScript</span> disponibles gratis en la web.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d05-imagen1.jpg" alt="" style="left: 21.202cm; top: 1.655cm; width: 6.634cm; height: 4.976cm">
+      <img class="imagen" src="img/d05-imagen2.png" alt="" style="left: 21.198cm; top: 9.941cm; width: 6.616cm; height: 4.521cm">
+    </section>
+
+    <!-- ================= Diapositiva 6: JavaScript – Primer script ================= -->
+    <section class="slide contenido" id="d6">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">JavaScript – Primer script</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.145cm">
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt; color: #99ccff; text-align: left"><span style="font-weight: normal; color: #0084d1"><span class="tab">	</span></span>&lt;!DOCTYPE html&gt;</p>
+        <p class="azul-puro" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt; text-align: left"><span style="color: #0084d1"><span class="tab">	</span></span>&lt;html <span style="color: #008000">lang=</span><span style="color: #ff950e">"es"</span>&gt;</p>
+        <p class="azul-puro" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt; text-align: left"><span style="color: #0084d1"><span class="tab">	</span></span> <span style="color: #0084d1"><span class="tab">	</span></span>&lt;head&gt;</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt; text-align: left"><span style="color: #0084d1"><span class="tab">	</span></span> <span style="color: #0084d1"><span class="tab">	</span></span> <span style="color: #0084d1"><span class="tab">	</span></span><span class="azul-puro">&lt;title&gt;</span>Mi Primer JavaScript<span class="azul-puro">&lt;/title&gt;</span></p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt; color: #008000; text-align: left"><span style="color: #0084d1"><span class="tab">	</span></span> <span style="color: #0084d1"><span class="tab">	</span></span> <span style="color: #0084d1"><span class="tab">	</span></span><span class="azul-puro">&lt;meta </span>charset=<span style="color: #ff950e">"UTF-8"</span><span class="azul-puro">&gt;</span></p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt; color: #ff950e; margin-bottom: 0.5cm"><span style="color: #0084d1"><span class="tab">	</span></span> <span style="color: #0084d1"><span class="tab">	</span></span> <span style="color: #0084d1"><span class="tab">	</span></span><span class="azul-puro">&lt;meta </span><span style="color: #008000">http-equiv=</span>"X-UA-Compatible" <span style="color: #008000">content</span><span class="azul-puro">=</span>"IE=edge"<span class="azul-puro">&gt;</span></p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt; color: #ff950e; text-align: left; margin-bottom: 0.5cm"><span style="color: #0084d1"><span class="tab">	</span></span> <span style="color: #0084d1"><span class="tab">	</span></span> <span style="color: #0084d1"><span class="tab">	</span></span><span class="azul-puro">&lt;meta </span><span style="color: #008000">name=</span>"viewport" <span style="color: #008000">content=</span>"width=device-width, initial-scale=1.0"<span class="azul-puro">&gt;</span></p>
+        <p class="azul-puro" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt; text-align: left"><span style="color: #0084d1"><span class="tab">	</span></span> <span style="color: #0084d1"><span class="tab">	</span></span> <span style="color: #0084d1"><span class="tab">	</span></span>&lt;script <span style="color: #008000">defer</span>&gt;</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt; color: #ff950e; text-align: left"><span style="color: #0084d1"><span class="tab">	</span></span> <span style="color: #0084d1"><span class="tab">	</span></span> <span style="color: #0084d1"><span class="tab">	</span></span> <span style="color: #0084d1"><span class="tab">	</span></span><span style="color: #330099">document</span><span class="negro">.write(</span>“Hola Mundo!!!”<span class="negro">);</span></p>
+        <p class="azul-puro" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt; text-align: left"><span style="color: #0084d1"><span class="tab">	</span></span> <span style="color: #0084d1"><span class="tab">	</span></span> <span style="color: #0084d1"><span class="tab">	</span></span>&lt;/script&gt;</p>
+        <p class="azul-puro" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt; text-align: left"><span style="color: #0084d1"><span class="tab">	</span></span> <span style="color: #0084d1"><span class="tab">	</span></span>&lt;/head&gt;</p>
+        <p class="azul-puro" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt; text-align: left"><span style="color: #0084d1"><span class="tab">	</span></span> <span style="color: #0084d1"><span class="tab">	</span></span>&lt;body&gt;</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt; text-align: left"><span style="color: #0084d1"><span class="tab">	</span></span> <span style="color: #0084d1"><span class="tab">	</span></span> <span style="color: #0084d1"><span class="tab">	</span></span>...</p>
+        <p class="azul-puro" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt; text-align: left"><span style="color: #0084d1"><span class="tab">	</span></span> <span style="color: #0084d1"><span class="tab">	</span></span>&lt;/body&gt;</p>
+        <p class="azul-puro" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt; text-align: left"><span style="color: #0084d1"><span class="tab">	</span></span>&lt;/html&gt;</p>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 7: Programación del lado del cliente ================= -->
+    <section class="slide contenido" id="d7">
+      <h2 class="titulo">Programación del lado del cliente</h2>
+      <img class="imagen" src="img/d07-imagen1.png" alt="" style="left: 4.728cm; top: 1.617cm; width: 19.342cm; height: 13.415cm">
+    </section>
+
+    <!-- ================= Diapositiva 8: Sintaxis del lenguaje - Características Generales ================= -->
+    <section class="slide contenido" id="d8">
+      <h2 class="titulo">Sintaxis del lenguaje - Características Generales</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.335cm">
+        <ul class="n1" style="font-size: 21pt">
+          <li><span class="naranja">Case sensitive:</span> debemos prestar atención a la hora de nombrar variables, funciones y objetos incorporados.</li>
+          <li><span class="naranja">Comentarios: </span>De línea: <strong class="gris"><code>//</code></strong> y de bloque: <strong class="gris"><code>/**/</code></strong></li>
+          <li><span class="naranja">Punto y Coma: </span>es el delimitador de sentencias en <span class="naranja">JavaScript</span><strong>.</strong>
+            <ul class="n2">
+              <li style="font-size: 18pt">Técnicamente su inclusión es opcional pero sólo porque la mayoría de los intérpretes lo agregan automáticamente. <em class="rojo">No incluirlos puede dar lugar a extraños efectos secundarios</em>.</li>
+            </ul>
+          </li>
+          <li><span class="naranja">Espacios en Blanco: </span>el lenguaje ignora el carácter de espaciado, las tabulaciones y las líneas en blanco, su uso tiene como finalidad aumentar la legibilidad del programa resultante.
+            <ul class="n2" style="font-size: 18pt">
+              <li>En la producción de scripts a gran escala, se suelen quitar los espacios en blanco innecesarios para que los mismos puedan ser descargados más rápidamente.</li>
+              <li>Ver <a href="http://javascript-minifier.com/" target="_blank" rel="noopener">http://javascript-minifier.com/</a>
+                <p style="font-size: 20pt"><br></p>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 9: Variables ================= -->
+    <section class="slide contenido" id="d9">
+      <h2 class="titulo">Variables</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.335cm">
+        <ul class="n1" style="font-size: 26pt">
+          <li><span class="naranja">Variables: </span>sus nombres pueden ser cualquier identificador. Es decir, una palabra formada por letras, números, <strong style="font-size: 24pt"><code>$</code></strong> ó <strong style="font-size: 24pt"><code>_</code></strong> y que no comienza con un número.</li>
+          <li>Para declarar una variable en <span class="naranja">JavaScript</span> escribimos la palabra reservada <strong class="azul-puro" style="font-size: 24pt"><code>let</code></strong> seguido del nombre de la variable y opcionalmente podemos inicializarla asignándole un valor.</li>
+          <li>Declaración de una variable en <span class="naranja">JavaScript</span>:</li>
+        </ul>
+        <p class="gris" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 24pt"><span class="azul-puro"><span class="tab">	</span>let </span><span class="negro">miVariable; </span>//Declaración.</p>
+        <p class="gris" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 24pt"><span class="azul-puro"><span class="tab">	</span>let</span><span class="negro"> miVariable = 42; </span>//Declaración y asignación.</p>
+        <ul class="n1">
+          <li style="font-size: 26pt">Todas las variables declaradas fuera de una función tienen alcance global.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 10: Variables (2) – Formas de definir variables ================= -->
+    <section class="slide contenido" id="d10">
+      <h2 class="titulo">Variables (2) – Formas de definir variables</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 20pt">
+          <li>Sin palabra reservada: si no anteponemos al nombre de una variable alguna de las palabras reservadas <strong class="azul-puro"><code>var</code></strong>, <strong class="azul-puro"><code>let</code></strong>, ó <strong class="azul-puro"><code>const</code></strong> se creará una variable global (no importa donde se la defina).
+            <ul class="n2">
+              <li class="rojo" style="font-weight: bold; font-style: italic; font-size: 18pt">Evitar su uso! Es la forma más fácil de crear un bug!!!. <span style="font-style: normal; font-size: 16pt">👎</span></li>
+            </ul>
+          </li>
+          <li><strong class="azul-puro"><code>var</code></strong>: Antes de ES6, la palabra clave <strong class="azul-puro"><code>var</code></strong> era la única forma de declarar una variable en <span class="naranja">JavaScript</span>.
+            <ul class="n2" style="font-size: 18pt">
+              <li><strong class="azul-puro"><code>var</code></strong> crea una variable que tiene un ámbito de función o un ámbito global.</li>
+              <li>Las variables definidas con <strong class="azul-puro"><code>var</code></strong> se elevan a la parte superior de su bloque.</li>
+              <li>En general, <strong class="rojo"><em>evitar su uso</em></strong>, excepto por la compatibilidad con versiones anteriores de navegadores más antiguos. Algunos desarrolladores todavía usan <strong class="azul-puro" style="font-size: 20pt"><code>var</code></strong> para una variable de alcance global. 👎</li>
+            </ul>
+          </li>
+          <li><strong class="azul-puro"><code>let</code></strong>: Crea una variable de ámbito de bloque que se puede reasignar a un valor diferente. <strong style="font-size: 18pt; color: #00a933"><em>Usar cuando se necesite reasignar el valor de una variable</em></strong><span style="font-size: 18pt">. 👍</span></li>
+          <li><strong class="azul-puro"><code>const</code></strong>: Crea una variable de ámbito de bloque cuyo valor no se puede reasignar.
+            <ul class="n2" style="font-size: 18pt">
+              <li>Esto no crea una variable inmutable (como la palabra clave final en Java). Si se asigna a un objeto o array, puede cambiar los valores de las propiedades o los valores de los elementos.</li>
+              <li style="font-weight: bold; font-style: italic; color: #00a933">Usar cuando no necesite reasignar el valor de una variable y desee que el navegador detecte y evite las reasignaciones.<span class="negro" style="font-weight: normal; font-style: normal"> 👍</span></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 11: Tipos de datos ================= -->
+    <section class="slide contenido" id="d11">
+      <h2 class="titulo">Tipos de datos</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 22pt">
+          <li><span class="naranja">JavaScript</span> tiene dos categorías de tipos de datos:
+            <ul class="n2" style="font-size: 20pt">
+              <li><span class="naranja">Tipos Referencia: </span>generalmente denominados objetos</li>
+              <li><span class="naranja">Tipos Primitivos: </span>tipos atómicos o simples que no son objetos.</li>
+            </ul>
+          </li>
+          <li>Lo que hace que las cosas sean un poco confusas es que el lenguaje permite usar tipos primitivos como si fueran objetos.
+            <ul class="n2" style="font-size: 20pt">
+              <li>Esto tiene origen en que los objetos en <span class="naranja">JavaScript</span> son fundamentales.</li>
+              <li>Casi todo dentro del lenguaje es un objeto, por lo que el lenguaje proporciona formas fáciles de usar primitivas como si fueran objetos.</li>
+            </ul>
+          </li>
+          <li class="rojo" style="font-weight: bold; font-style: italic"><span class="negro" style="font-weight: normal; font-style: normal">Los </span><span style="color: #00a933">tipos primitivos</span><span class="negro" style="font-weight: normal; font-style: normal"> representan </span>formas simples de datos<span class="negro" style="font-weight: normal; font-style: normal">.</span></li>
+          <li class="violeta"><span class="negro">ES2015 define seis tipos primitivos: </span>Boolean, Number, String, Null, Undefined y Symbol.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 12: Tipos de datos simples ================= -->
+    <section class="slide contenido" id="d12">
+      <h2 class="titulo">Tipos de datos simples</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 20pt">
+          <li>Los tipos de datos atómicos con los que cuenta el lenguaje son:</li>
+          <li class="naranja">Número (number):
+            <ul class="n2" style="font-size: 18pt">
+              <li>Permite almacenar valores enteros y reales. Ejemplo: <strong class="rojo"><code>571</code></strong>, <strong class="rojo"><code>2.998e8</code></strong> y <strong class="rojo"><code>66.4</code></strong>.</li>
+              <li>Existen valores especiales <strong class="azul-puro"><code>Infinity</code></strong>, <strong class="azul-puro"><code>-Infinity</code></strong><strong class="rojo"><code> </code></strong><code>y </code><strong class="azul-puro"><code>NaN</code></strong><code>.</code></li>
+              <li>Soporta las operaciones aritméticas: negación, adición, sustracción, multiplicación, división, módulo. Para alterar el orden de evaluación de las operaciones podemos utilizar <strong><code>()</code></strong>. Ejemplos: <strong class="rojo"><code>-6</code></strong>,<code> </code><strong class="rojo"><code>4 + 3</code></strong>, <strong class="rojo"><code>23 – 14</code></strong>, <strong class="rojo"><code>6* 21</code></strong>, <strong class="rojo"><code>57 % 10</code></strong>.</li>
+              <li>Si el número entero es demasiado grande usar BigInt (disponible a partir de JS 2020).</li>
+            </ul>
+          </li>
+          <li class="naranja">Cadenas de caracteres (string):
+            <ul class="n2" style="font-size: 18pt">
+              <li>Se delimitan con <strong class="rojo"><code>''</code></strong> (comillas simples), <strong class="rojo"><code>""</code></strong> (comillas dobles) o <strong class="rojo"><code>``</code></strong> (doble acento grave).</li>
+              <li>Los strings no pueden ser divididos, multiplicados o sustraídos pero el operador <strong class="rojo"><code>+</code></strong> permite concatenarlos.</li>
+              <li>Los strings delimitados <strong class="rojo"><code>`` </code></strong>(doble acento grave) se conocen con el nombre de <strong class="naranja">template literals </strong>y permiten strings multilínea y embeber otros valores utilizando el símbolo<strong class="rojo"><code> ${ }</code></strong>. Ejemplo: <strong class="rojo"><code>`la mitad de 100 is ${100 / 2}`</code></strong> <span style="color: #158466">→</span> <span style="color: #158466">la mitad de 100 es 50.</span></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 13: Tipos de datos Simples (2) ================= -->
+    <section class="slide contenido" id="d13">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">Tipos de datos Simples (2)</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li class="naranja" style="font-size: 22pt">Booleanos (boolean):
+            <ul class="n2" style="font-size: 20pt">
+              <li>Tiene dos posibles valores: <strong class="azul-puro"><code>true</code></strong> y <strong class="azul-puro"><code>false.</code></strong></li>
+              <li>Los operadores lógicos son: <strong><code>!</code></strong> (negación), <strong><code>&amp;&amp;</code></strong> (and / y / conjunción), <strong><code>||</code></strong> (or, ó, disyunción).</li>
+            </ul>
+          </li>
+          <li class="naranja" style="font-size: 22pt">Valores vacíos:
+            <ul class="n2" style="font-size: 20pt">
+              <li>Los valores <strong class="azul-puro"><code>null</code></strong> y <strong class="azul-puro"><code>undefined</code></strong>  son utilizados para denotar la ausencia de un valor representativo. Si bien son valores, no brindan ninguna información.</li>
+              <li>Muchas operaciones del lenguaje no tienen como resultado ningún valor representativo y se limitan simplemente a devolver <strong class="azul-puro"><code>null</code></strong> o <strong class="azul-puro"><code>undefined</code></strong> para devolver un valor.</li>
+              <li>La diferencia entre <strong class="azul-puro"><code>null</code></strong> y <strong class="azul-puro"><code>undefined</code></strong> es un accidente en el diseño del lenguaje y la mayoría de las veces no hay que preocuparse por cuál de ellos se trata. Deberíamos considerarlos como intercambiables.</li>
+            </ul>
+          </li>
+          <li style="font-size: 20pt"><span class="violeta" style="font-size: 22pt">Symbol: </span>Permite obtener valores que no pueden volver a ser creados, es decir, son identificadores únicos e inmutables.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 14: Coerción de tipos ================= -->
+    <section class="slide contenido" id="d14">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">Coerción de tipos</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li style="font-size: 20pt">Es la conversión de tipos que realiza automáticamente el lenguaje cuando aplicamos un operador a variables o valores de tipos incorrectos.</li>
+          <li style="font-size: 20pt">Todos los valores tienen asociado una noción de verdad y falsedad. Es decir, pueden ser tratados como <strong class="azul-puro"><code>true</code></strong> o <strong class="azul-puro"><code>false</code></strong> sin realmente ser booleanos.</li>
+          <li style="font-size: 20pt"><strong class="rojo"><code>0</code></strong> (cero), <strong class="azul-puro"><code>null</code></strong>, <strong class="azul-puro"><code>undefined</code></strong> y el string vacío son <strong class="rojo"><em>"falsos"</em></strong> y todo los demás <strong class="rojo"><em>“verdaderos”</em></strong>.
+            <ul class="n2" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 18pt">
+              <li>console.log(<span class="rojo">8</span> * <span class="azul-puro">null</span>) <span style="color: #00a933">→ 0</span></li>
+              <li>console.log(<span class="naranja-claro">"5"</span> - 1) <span style="color: #00a933">→ 4</span></li>
+              <li>console.log(<span class="naranja-claro">"5"</span> + 1) <span style="color: #00a933">→ 51</span></li>
+              <li>console.log(<span class="naranja-claro">"five"</span> * 2) <span style="color: #00a933">→ NaN</span></li>
+              <li>console.log(<span class="azul-puro">false</span> == 0) <span style="color: #00a933">→ true</span></li>
+            </ul>
+          </li>
+          <li style="font-size: 18pt">Expresiones como <strong class="rojo"><code>0</code></strong><strong><code> == </code></strong><strong class="azul-puro"><code>false</code></strong><strong><code> &amp;&amp; </code></strong><strong class="naranja-claro"><code>""</code></strong><strong><code> == </code></strong><strong class="azul-puro"><code>false</code></strong> resultan en <strong class="azul-puro"><code>true</code></strong> por la conversión automática de tipos. Por tanto en muchas operaciones de comparación en vez de usar <strong><code>==</code></strong> ó <strong><code>!=</code></strong> tenemos que usar <strong><code>===</code></strong> y <strong><code>!==</code></strong>.</li>
+          <li style="font-size: 18pt">Estos operadores no realizan conversión de tipos para verificar igualdad. Por tanto <strong class="naranja-claro"><code>""</code></strong> <strong><code>=== </code></strong><strong class="azul-puro"><code>false</code></strong> resulta en <strong class="azul-puro"><code>false</code></strong>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 15: Valores, tipos de datos y operadores (4) ================= -->
+    <section class="slide contenido" id="d15">
+      <h2 class="titulo">Valores, tipos de datos y operadores (4)</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.335cm">
+        <ul class="n1" style="font-size: 20pt">
+          <li>Como <strong class="rojo">no se trata</strong> de un lenguaje fuertemente tipado podemos asignar a una variable valores de diferentes tipos de datos durante su ciclo de vida.</li>
+          <li>El tipo de datos de una variable se determina utilizando el operador <strong class="azul-puro"><code>typeof</code></strong>.</li>
+        </ul>
+        <p class="gris" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 18pt"><span class="azul-puro" style="font-size: 16pt"><span class="tab">	</span></span><span class="azul-puro">typeof</span><span class="negro"> miNumero; </span>//Resultado: "number"</p>
+        <p class="gris" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 18pt"><span class="azul-puro"><span class="tab">	</span>typeof</span><span class="negro"> miString; </span>//Resultado: "string"</p>
+        <p class="gris" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 18pt"><span class="azul-puro"><span class="tab">	</span>typeof</span><span class="negro"> miBoolean; </span>//Resultado: "boolean"</p>
+        <p class="gris" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 18pt"><span class="azul-puro"><span class="tab">	</span>typeof</span><span class="negro"> miArray; </span>//Resultado: "object"</p>
+        <ul class="n1">
+          <li style="font-size: 20pt">Los arrays <strong class="rojo">no son tipos de datos primitivos</strong> por ello <strong class="azul-puro"><code>typeof</code></strong> nos devuelve como resultado <strong><code>object</code></strong>. La forma de determinar si una variable es un <strong><code>Array</code></strong> es mediante <strong class="azul-puro"><code>instanceof</code></strong>.</li>
+        </ul>
+        <p class="gris" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 16pt"><span class="azul-puro"><span class="tab">				</span></span><span class="negro">miArray </span><span class="azul-puro">instanceof </span><span class="negro">Array; </span>//Resultado: true</p>
+        <ul class="n1">
+          <li style="font-size: 20pt">Si aplicamos <strong class="azul-puro"><code>typeof</code></strong> a una variable a la que aún no se le ha asignado un valor obtenemos como resultado: <strong class="azul-puro"><code>undefined</code></strong><strong class="azul-puro" style="font-size: 16pt"><code>.</code></strong></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 16: JavaScript en el navegador - Salidas ================= -->
+    <section class="slide contenido" id="d16">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">JavaScript en el navegador - Salidas</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 20pt">
+          <li>Una de las primeras operaciones que aprendemos cuando estudiamos un nuevo lenguaje mostrar información.</li>
+          <li>Si <span class="naranja">JavaScript</span> se ejecuta en el navegador hay varias opciones:
+            <ul class="n2">
+              <li style="font-size: 20pt"><span class="naranja">Alertas</span><code class="naranja">:</code>  le indica al navegador que muestre una ventana emergente o cuadro de diálogo modal mostrando el string pasado a la función.
+                <ul class="n3">
+                  <li>El usuario no puede hacer ninguna acción hasta que se descarte la ventana emergente.</li>
+                  <li>Las alertas generalmente no se utilizan en producción, pero proporcionan una forma rápida de mostrar o recopilar información simple temporalmente.</li>
+                  <li>Usar ventanas emergentes puede volverse tedioso rápidamente. El usuario tiene que hacer clic en <strong>Aceptar</strong> para descartar la ventana emergente y, si la usa en un bucle, puede pasar más tiempo haciendo click en <strong>Aceptar</strong> que haciendo una depuración significativa.</li>
+                  <li>Para mostrar información podemos usar la función<strong><code> alert()</code></strong> y para solicitar el ingreso de datos <strong><code>prompt() </code></strong>y <strong><code>confirm()</code></strong>.</li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 17: JavaScript en el navegador - Salidas ================= -->
+    <section class="slide contenido" id="d17">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">JavaScript en el navegador - Salidas</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li style="font-size: 22pt"><span class="naranja">Consola:</span> La mayoría de los sistemas <span class="naranja">JavaScript</span> (browsers y Node.js) incluyen la función <strong><code>console.log</code></strong> que escribe los argumentos en algún dispositivo de salida.
+            <ul class="n2" style="font-size: 21pt">
+              <li>En los navegadores la salida aparece en la consola de <span class="naranja">JavaScript</span>.</li>
+              <li>La abrimos apretando <strong class="rojo"><em>F12 </em></strong>o accediendo al menú <strong class="rojo"><em>Developer Tools</em></strong><strong> </strong>o similar.</li>
+              <li>La expresión <strong><code>console.log</code></strong> hace referencia a la función <strong><code>log</code></strong> que es mantenida por la variable a la que hace referencia <strong><code>console</code></strong>.</li>
+              <li style="font-weight: bold; font-family: var(--fuente-codigo)"><span style="font-weight: normal; font-family: var(--fuente-texto)">Algunas alternativas a </span>console.log<span style="font-weight: normal; font-family: var(--fuente-texto)"> son: </span>console.info()<span style="font-weight: normal; font-family: var(--fuente-texto)">, </span>console.warn()<span style="font-weight: normal; font-family: var(--fuente-texto)">, </span>console.error()<span style="font-weight: normal; font-family: var(--fuente-texto)">, </span>console.table()<span style="font-weight: normal; font-family: var(--fuente-texto)">, </span>console.group()<span style="font-weight: normal; font-family: var(--fuente-texto)">, </span>console.groupEnd()<span style="font-weight: normal; font-family: var(--fuente-texto)">.</span></li>
+            </ul>
+          </li>
+          <li style="font-size: 20pt"><span class="naranja">document.write(): </span>es una forma útil de generar contenido en formato <span class="naranja-claro">HTML</span> desde JavaScript. Este método se usa a menudo para generar elementos <span class="naranja-claro">HTML</span> o para combinar elementos <span class="naranja-claro">HTML</span> con variables <span class="naranja">JavaScript</span><span class="violeta">.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 18: Estructuras de Control ================= -->
+    <section class="slide contenido" id="d18">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">Estructuras de Control</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.145cm">
+        <ul class="n1">
+          <li style="font-size: 20pt">En <span class="naranja">JavaScript</span> tenemos las siguientes estructuras de control:
+            <ul class="n2 naranja" style="font-size: 20pt">
+              <li>Repetitivas:
+                <ul class="n3 azul-puro" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt">
+                  <li>while</li>
+                  <li>for <span class="negro">/ </span>for–in <span class="negro">/ </span>for-of<span class="negro"> / </span>forEach<span class="negro">()</span></li>
+                  <li>break <span class="negro" style="font-weight: normal">y</span> continue</li>
+                </ul>
+              </li>
+              <li>Condicionales:
+                <ul class="n3" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt">
+                  <li class="azul-puro">if <span class="negro">/ </span>if-else <span class="negro">/ </span>else</li>
+                  <li class="azul-puro">switch <span class="negro">/ </span>case</li>
+                  <li>Operador ternario: ( ) ? :</li>
+                  <li>Operador Coalescencia nula (Nullish Coalescing): ?? (JS 2020)</li>
+                </ul>
+              </li>
+              <li>Manejo de Excepciones:
+                <ul class="n3 azul-puro" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt">
+                  <li>try <span class="negro">/ </span>catch <span class="negro">/ </span>finally</li>
+                  <li>throw</li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 19: Funciones ================= -->
+    <section class="slide contenido" id="d19">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">Funciones</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.145cm">
+        <ul class="n1" style="font-size: 22pt">
+          <li>Las funciones en <span class="naranja">JavaScript</span> son muy flexibles, nos permiten realizar muchas operaciones. Sin embargo, esta flexibilidad suele generar confusiones en lo que respecta a la interacción entre funciones, variables y objetos.</li>
+          <li class="naranja">Declaración:
+            <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt"><span class="azul-puro">function</span> nombreFuncion(arg1, arg2, argN) {</p>
+            <ul class="n2">
+              <li class="gris sin-vineta" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt">//Sentencias</li>
+            </ul>
+            <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt">}</p>
+            <ul class="n2">
+              <li style="font-size: 20pt">Los intérpretes de <span class="naranja" style="font-size: 22pt">JavaScript</span>, antes que cualquier otra cosa, buscan declaraciones de funciones. Por lo que se las puede invocar antes de declararlas.</li>
+            </ul>
+          </li>
+          <li class="naranja">Funciones anónimas:
+            <ul class="n2" style="font-size: 20pt">
+              <li>No es necesario especificar un nombre para una función.</li>
+              <li>Las funciones que no tienen nombre se denominan expresiones función o <strong class="rojo"><em>funciones anónimas</em></strong>.</li>
+              <li>Se puede almacenar una expresión función en una variable o establecerla como el resultado de otra función.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 20: Funciones (2) ================= -->
+    <section class="slide contenido" id="d20">
+      <h2 class="titulo">Funciones (2)</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.335cm">
+        <ul class="n1">
+          <li class="naranja" style="font-size: 22pt">Funciones anónimas (cont.):</li>
+        </ul>
+        <p class="gris" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt"><span class="negro"><span class="tab">	</span>(</span><span class="azul-puro">function</span><span class="negro">() { </span>// Sentencias <span class="negro">});</span></p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt"><br></p>
+        <p class="gris" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt"><span class="negro"><span class="tab">	</span>(</span><span class="azul-puro">function</span><span class="negro">() { </span>//Se ejecuta de manera inmediata <span class="negro">})();</span></p>
+        <p class="gris" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt"><span class="tab">	</span>// Esta función devuelve una función anónima</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt"><span class="azul-puro"><span class="tab">	</span>function</span> funcionExterior() {</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt; color: #ff950e"><span class="negro"><span class="tab">	</span></span> <span class="negro"><span class="tab">	</span></span><span class="azul-puro">return</span> <span class="azul-puro">function</span><span class="negro">() { </span><span class="violeta">console</span><span class="negro">.log(</span>"Función interior"<span class="negro">); };</span></p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt"><span class="tab">	</span>}</p>
+        <ul class="n1">
+          <li class="naranja" style="font-size: 22pt">Funciones expresión:</li>
+        </ul>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt"><span class="azul-puro"><span class="tab">	</span>const</span> nombreFuncion = <span class="azul-puro">function</span>(arg1, arg2, argN) { <span class="gris">// Sentencias </span>};</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt"><span class="tab">	</span>nombreFuncion(); <span class="gris">//Invocación</span></p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt"><span class="tab">	</span>nombreFuncion.call(); <span class="gris">//Invocación</span></p>
+        <p class="gris" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt"><br></p>
+        <p class="gris" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt"><br></p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt"><br></p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt"><br></p>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 21: Funciones (3) – Funciones Flecha o Arrow Functions ================= -->
+    <section class="slide contenido" id="d21">
+      <h2 class="titulo">Funciones (3) – Funciones Flecha o Arrow Functions</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li style="font-size: 20pt">En vez de usar la palabra reservada <strong class="azul-puro"><code>function</code></strong> usamos una flecha (<strong><code>=&gt;</code></strong>) se compone por los caracteres <strong><code>=</code></strong> (igual) y <strong><code>&gt;</code></strong> (signo mayor) no confundir con <strong><code>&gt;=</code></strong> (mayor o igual)</li>
+        </ul>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt"><span class="tab">	</span><span class="azul-puro">const</span> power = (base, exponent) =&gt; {</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt"><span class="tab">	</span> <span class="tab">	</span><span class="azul-puro">let</span> result = 1;</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt"><span class="tab">	</span> <span class="tab">	</span><span class="azul-puro">for</span> (<span class="azul-puro">let</span> count = 0; count &lt; exponent; count++){</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt"><span class="tab">	</span> <span class="tab">	</span> <span class="tab">	</span>result *= base;</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt"><span class="tab">	</span> <span class="tab">	</span>}</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt"><span class="tab">	</span> <span class="tab">	</span><span class="azul-puro">return</span> result;</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt"><span class="tab">	</span>}</p>
+        <ul class="n1" style="font-size: 20pt">
+          <li>Después de la lista de parámetros viene la flecha.</li>
+          <li>Cuando tenemos un único parámetro podemos omitir los paréntesis.</li>
+          <li>Si el cuerpo de la función es una única sentencia podemos omitir las llaves.</li>
+        </ul>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt"><span class="tab">	</span><span class="azul-puro">const</span> square1 = (x) =&gt; { <span class="azul-puro">return</span> x * x };</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt"><span class="tab">	</span><span class="azul-puro">const</span> square2 = x =&gt; <span class="azul-puro">return</span> x * x;</p>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 22: Funciones (3) - Argumentos ================= -->
+    <section class="slide contenido" id="d22">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">Funciones (3) - Argumentos</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.335cm">
+        <ul class="n1" style="font-size: 20pt">
+          <li>Los argumentos de las funciones en <span class="naranja">JavaScript</span> son muy flexibles.</li>
+          <li>Los parámetros (o argumentos nominados) que aparecen en la signatura de la función son más que nada una convención.</li>
+          <li>No es necesario proveer un valor para cada argumento.
+            <ul class="n2">
+              <li class="sin-vineta" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 22pt"><br></li>
+            </ul>
+          </li>
+        </ul>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 22pt"><br></p>
+        <ul class="n1">
+          <li class="sin-vineta">
+            <ul class="n2">
+              <li class="sin-vineta" style="font-size: 22pt"><br>
+                <p style="font-size: 20pt"><br></p>
+              </li>
+            </ul>
+          </li>
+          <li style="font-size: 20pt">También se puede proveer más argumentos de los que están definidos en la signatura de la función. Los argumentos son almacenados en una variable local llamada <strong><code>arguments</code></strong> para su fácil acceso.</li>
+        </ul>
+      </div>
+      <div class="marco tabla-nativa sin-formato" style="left: 2.032cm; top: 6.388cm; width: 26.027cm; height: 3.861cm">
+        <table>
+          <colgroup>
+            <col style="width: 14.192cm">
+            <col style="width: 11.836cm">
+          </colgroup>
+          <tbody>
+            <tr style="height: 3.862cm">
+              <td style="font-weight: bold; font-family: var(--fuente-codigo)">
+                <p style="text-align: justify"><span class="azul-puro">function</span> miFunc(arg0, arg1, arg2) {</p>
+                <p style="text-align: justify"><span class="tab">	</span><span class="violeta">console</span>.log(arg0);</p>
+                <p style="text-align: justify"><span class="tab">	</span><span class="violeta">console</span>.log(arg1);</p>
+                <p style="text-align: justify"><span class="tab">	</span><span class="violeta">console</span>.log(arg2);</p>
+                <p style="text-align: justify">}</p>
+              </td>
+              <td style="font-weight: bold; font-family: var(--fuente-codigo)">
+                <p><span class="tab">	</span>miFunc<span style="font-size: 13.5pt">(</span><span style="font-size: 13.5pt; color: #ff950e">"a"</span><span style="font-size: 13.5pt">, </span><span style="font-size: 13.5pt; color: #ff950e">"b"</span><span style="font-size: 13.5pt">);</span></p>
+                <p class="rojo" style="font-size: 13.5pt"><span class="negro" style="font-size: 18pt"><span class="tab">	</span></span>"a"</p>
+                <p class="rojo" style="font-size: 13.5pt"><span class="negro" style="font-size: 18pt"><span class="tab">	</span></span>"b"</p>
+                <p class="rojo" style="font-size: 13.5pt"><span class="negro" style="font-size: 18pt"><span class="tab">	</span></span>undefined</p>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 23: Funciones (4) – Argumentos (cont.) ================= -->
+    <section class="slide contenido" id="d23">
+      <h2 class="titulo">Funciones (4) – Argumentos (cont.)</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.335cm">
+        <ul class="n1">
+          <li class="violeta sin-vineta" style="font-size: 22pt"><br>
+            <p style="font-size: 22pt; color: #0084d1"><br></p>
+            <ul class="n2">
+              <li class="sin-vineta"><br>
+                <p><br></p>
+              </li>
+            </ul>
+          </li>
+          <li style="font-size: 20pt">La variables <strong><code>arguments</code></strong> es un objeto tipo array. Sin embargo, no se trata realmente de un array.</li>
+          <li style="font-size: 20pt">Los objetos tipo array <span class="naranja">JavaScript</span> son comúnmente llamados <strong class="rojo"><em>colecciones</em></strong>.</li>
+          <li style="font-size: 20pt">Se accede a los elementos de las <strong class="rojo"><em>colecciones</em></strong> a través de índices numéricos (<strong><code>arguments[0]</code></strong>) y tienen la propiedad <strong><code>length</code></strong> pero no tienen ninguna de las propiedades restantes con las que cuentan los arrays.</li>
+        </ul>
+      </div>
+      <div class="marco tabla-nativa sin-formato" style="left: 2.518cm; top: 1.931cm; width: 25.464cm; height: 3.863cm">
+        <table>
+          <colgroup>
+            <col style="width: 13.888cm">
+            <col style="width: 11.577cm">
+          </colgroup>
+          <tbody>
+            <tr style="height: 3.864cm">
+              <td style="font-weight: bold; font-family: var(--fuente-codigo)">
+                <p style="text-align: justify"><span class="azul-puro">function</span> miFunc(arg0) {</p>
+                <p style="text-align: justify"><span class="tab">	</span><span class="violeta">console</span>.log(arg0);</p>
+                <p style="text-align: justify"><span class="tab">	</span><span class="violeta">console</span>.log(arguments[1]);</p>
+                <p style="text-align: justify"><span class="tab">	</span><span class="violeta">console</span>.log(arguments[2]);</p>
+                <p style="text-align: justify">}</p>
+              </td>
+              <td style="font-weight: bold; font-family: var(--fuente-codigo)">
+                <p>miFunc(<span style="color: #ff950e">"a"</span>, <span style="color: #ff950e">"b"</span>, <span style="color: #ff950e">"c"</span>);</p>
+                <p class="rojo">"a"</p>
+                <p class="rojo">"b"</p>
+                <p class="rojo">"c"</p>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 24: Strings ================= -->
+    <section class="slide contenido" id="d24">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">Strings</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.145cm">
+        <ul class="n1" style="font-size: 18pt">
+          <li><span class="naranja">Caracteres de Escape: </span> Secuencias como: <strong style="color: #ff950e"><code>\'</code></strong><strong><code>, </code></strong><strong style="color: #ff950e"><code>\"</code></strong><strong><code>, </code></strong><strong style="color: #ff950e"><code>\n</code></strong><strong><code>, </code></strong><strong style="color: #ff950e"><code>\t</code></strong><strong><code> </code></strong>nos permiten escapar caracteres especiales.</li>
+          <li style="font-weight: bold; font-family: var(--fuente-codigo)"><span class="naranja" style="font-weight: normal; font-family: var(--fuente-texto)">Template Strings: </span><span class="azul-puro">let</span> nombre = <span class="naranja-claro">"Nacho"</span>; console.log(<span class="naranja-claro">`Hola soy ${</span>nombre<span class="naranja-claro">}`</span>);</li>
+          <li class="naranja">Operadores:
+            <ul class="n2" style="font-size: 18pt">
+              <li>Concatenación: <strong><code>+ y +=</code></strong></li>
+              <li>Comparación: <strong><code>&gt;, &lt;, &gt;=, &lt;=</code></strong></li>
+            </ul>
+          </li>
+          <li><span class="naranja">Propiedades: </span><strong><code>length</code></strong> es la única propiedad de los strings.</li>
+          <li class="naranja">Métodos comunes:
+            <ul class="n2" style="font-size: 18pt">
+              <li style="font-weight: bold; font-family: var(--fuente-codigo)"><span style="font-weight: normal; font-family: var(--fuente-texto)">Cambio de mayúsculas: </span>toUpperCase(), toLowerCase(),</li>
+              <li style="font-weight: bold; font-family: var(--fuente-codigo)"><span style="font-weight: normal; font-family: var(--fuente-texto)">Extracción de secciones: </span>charAt(), slice(), substring(),</li>
+              <li>Conversión a array: <strong><code>split().</code></strong></li>
+              <li style="font-weight: bold; font-family: var(--fuente-codigo)"><span style="font-weight: normal; font-family: var(--fuente-texto)">Búsqueda y reemplazo: </span>indexOf(), lastIndex(), search(), match(), replace().</li>
+              <li style="font-weight: bold; font-family: var(--fuente-codigo)"><span style="font-weight: normal; font-family: var(--fuente-texto)">Conversión</span>: parseInt(), parseFloat().</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 25: Arrays ================= -->
+    <section class="slide contenido" id="d25">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">Arrays</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.335cm">
+        <ul class="n1">
+          <li>Los arrays <span class="naranja">JavaScript</span> pueden almacenar elementos de cualquier tipo de datos, en cualquier orden.</li>
+          <li class="naranja">Creación:</li>
+        </ul>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo)"><span class="azul-puro"><span class="tab">	</span>let</span> miArray = [1, 2, 3, 4];</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); color: #999999"><span class="azul-puro"><span class="tab">	</span>let</span><span class="negro"> miArrayLlenado = </span><span class="azul-puro">new</span><span class="negro"> Array(4); </span>//Nuevo array de cuatro posiciones con valor undefined</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo)"><span class="tab">	</span>console.log(miArrayLlenado); <span style="color: #00a933">-&gt; [ &lt;4 empty items&gt; ]</span></p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo)"><span class="tab">	</span>console.log(miArrayLlenado[0]); → <span class="rojo">undefined</span></p>
+        <ul class="n1">
+          <li><span class="naranja">Propiedades:</span> <strong><code>length</code></strong><code> </code>es la única propiedad de los arrays en <span class="violeta">JavaScript</span><span style="color: #4b1f6f">.</span></li>
+          <li><span class="naranja">Recorridos:</span> podemos utilizar un bucles <strong class="azul-puro"><code>for</code></strong> o el método <strong><code>forEach()</code></strong>.</li>
+          <li class="naranja">Métodos:
+            <ul class="n2">
+              <li style="font-weight: bold; font-family: var(--fuente-codigo); margin-bottom: 0.374cm"><span style="font-weight: normal; font-family: var(--fuente-texto)">Adición: </span>concat(), push(), unshift().</li>
+              <li style="font-weight: bold; font-family: var(--fuente-codigo); margin-bottom: 0.374cm"><span style="font-weight: normal; font-family: var(--fuente-texto)">Remoción: </span>pop(), shift().</li>
+              <li style="font-weight: bold; font-family: var(--fuente-codigo); margin-bottom: 0.374cm"><span style="font-weight: normal; font-family: var(--fuente-texto)">Extracción: </span>slice(), splice().</li>
+              <li style="font-weight: bold; font-family: var(--fuente-codigo); margin-bottom: 0.374cm"><span style="font-weight: normal; font-family: var(--fuente-texto)">Ordenación: </span>reverse(), sort().</li>
+              <li style="margin-bottom: 0.374cm">Conversión a String: <strong><code>toString().</code></strong></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 26: Desestructuración de arrays ================= -->
+    <section class="slide contenido" id="d26">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">Desestructuración de arrays</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 14pt">
+          <li>Una característica del lenguaje agregada en <span class="naranja">ES6</span> es la posibilidad de <strong class="rojo"><em>desestructurar arrays</em></strong>. Con una sintaxis simple permite extraer múltiples escalares desde un array.</li>
+          <li class="naranja-claro" style="font-weight: bold; font-family: var(--fuente-codigo)"><span class="negro" style="font-weight: normal; font-family: var(--fuente-texto)">Si tenemos el array: </span><span class="azul-puro">const</span><span class="negro"> league = [</span>"Liverpool"<span class="negro">, </span>"Man City"<span class="negro">, </span>"Arsenal"<span class="negro">,</span> "Chelsea"<span class="negro">];</span></li>
+          <li>Y queremos tener cada uno de esos elementos en una variable. Con lo que sabemos hasta el momento haríamos:
+            <ul class="n2" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 14pt">
+              <li style="margin-bottom: 0.374cm"><span class="azul-puro">let</span> first = league[0];</li>
+              <li style="margin-bottom: 0.374cm"><span class="azul-puro">let</span> second = league[1];</li>
+              <li style="margin-bottom: 0.374cm"><span class="azul-puro">let</span> third = league[2];</li>
+            </ul>
+          </li>
+          <li>Lo mismo con desestructuración de arrays lo podemos hacer en una sola línea:
+            <ul class="n2">
+              <li style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 14pt"><span class="azul-puro">let</span> [first, second, third] = league;</li>
+            </ul>
+          </li>
+          <li>Podemos omitir elementos también haciendo lo siguiente:
+            <ul class="n2">
+              <li style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 14pt"><span class="azul-puro">let</span> [first,,,fourth] = league;</li>
+            </ul>
+          </li>
+          <li>Podemos utilizar la sintaxis para llenar un array con el contenido de otro:
+            <ul class="n2">
+              <li style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 14pt"><span class="azul-puro">let</span> [first, ...everyoneElse] = league;</li>
+            </ul>
+          </li>
+          <li>Que es lo mismo que hacer:
+            <ul class="n2">
+              <li style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 14pt"><span class="azul-puro">let</span> first = league[0]; <span class="azul-puro">const</span> everyoneElse = [league[1], league[2], league[3]];</li>
+            </ul>
+          </li>
+          <li>La desestructuración de arrays nos permite intercambiar los valores de dos variables en una única línea: <br><strong><code>[second, first] = [first, second];</code></strong></li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d26-imagen1.png" alt="" style="left: 17.377cm; top: 5.291cm; width: 9.332cm; height: 6.687cm">
+    </section>
+
+    <!-- ================= Diapositiva 27: Objetos ================= -->
+    <section class="slide contenido" id="d27">
+      <h2 class="titulo">Objetos</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.145cm">
+        <ul class="n1" style="font-size: 18pt">
+          <li>En <span class="naranja">JavaScript</span> un <strong class="rojo"><em>objeto</em></strong> es una colección de valores llamados <strong class="rojo"><em>propiedades</em></strong>.</li>
+          <li>Podemos agregar a un <strong style="color: #00a933">objeto</strong> la cantidad de <strong style="color: #00a933">propiedades</strong> que queramos. Pueden tratarse de valores, objetos y otras funciones.</li>
+          <li>En <span class="naranja">JavaScript</span> hay varias formas de definir/crear objetos: objetos literales, usando el constructor <strong><code>Object</code></strong> ó funciones constructoras.</li>
+          <li class="naranja">Objetos literales:</li>
+        </ul>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 16pt"><span class="azul-puro">const</span> persona = {</p>
+        <p class="naranja-claro" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 16pt"><span class="negro"><span class="tab">	</span></span><span style="color: #00a933">nombre</span><span class="negro">: </span>"Lionel Andrés"<span class="negro">,</span></p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 16pt; color: #00a933"><span class="negro"><span class="tab">	</span></span>apellido<span class="negro">: </span><span class="naranja-claro">"Messi"</span><span class="negro">,</span></p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 16pt; color: #00a933"><span class="negro"><span class="tab">	</span></span>goles<span class="negro">: </span><span class="rojo">700</span><span class="negro">,</span></p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 16pt; color: #00a933"><span class="negro"><span class="tab">	</span></span>altura<span class="negro">: </span><span class="rojo">1.70</span><span class="negro">,</span></p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 16pt; color: #00a933"><span class="negro"><span class="tab">	</span></span>pieHabilDerecho<span class="negro">: </span><span class="azul-puro">false</span><span class="negro">,</span></p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 16pt; color: #00a933"><span class="azul-puro"><span class="tab">	</span></span>agregarGol<span class="negro">:</span><span class="azul-puro"> function</span><span class="negro">() { </span><span class="azul-puro">this.</span>goles<span class="negro">++; } };</span></p>
+        <ul class="n1">
+          <li style="font-size: 16pt">Cuando la <strong style="color: #00a933"><code>propiedad</code></strong> es una <strong>función</strong> nos referimos a ella con el nombre de <strong class="rojo"><em>método</em></strong>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 28: Objetos (2) – Acceso / Modificación / Eliminación de propiedades ================= -->
+    <section class="slide contenido" id="d28">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">Objetos (2) – Acceso / Modificación / Eliminación de propiedades</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 20pt">
+          <li>Usualmente se accede a una propiedad a través del operador <strong><code>.</code></strong> (punto) seguido del nombre de la propiedad. Ejemplo: <strong><code>persona.</code></strong><strong style="color: #00a933"><code>apellido</code></strong></li>
+          <li>También podemos acceder las propiedades utilizando <strong><code>[ ]</code></strong>. Ejemplo:<code> </code><strong class="violeta"><code>persona</code></strong><strong><code>[</code></strong><strong style="color: #ff950e"><code>“</code></strong><strong class="naranja-claro"><code>apellido</code></strong><strong style="color: #ff950e"><code>”</code></strong><strong><code>]</code></strong></li>
+          <li>Utilizamos <strong><code>= </code></strong>para asignar un nuevo valor a una propiedad de un objeto. Ejemplo: <strong><code>persona.</code></strong><strong style="color: #00a933"><code>edad</code></strong><strong><code> = </code></strong><strong class="rojo"><code>36</code></strong><strong><code>;</code></strong>
+            <ul class="n2">
+              <li class="sin-vineta">
+                <ul class="n3">
+                  <li>Si la propiedad no existe entonces se creará y se asignará el valor.</li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+          <li>Para quitar o eliminar una propiedad utilizamos el operador <strong class="azul-puro"><code>delete</code></strong><strong><code>.</code></strong> Ejemplo: <strong class="azul-puro"><code>delete</code></strong><strong><code> persona</code></strong><strong style="color: #00a933"><code>.pieHabilDerecho</code></strong><strong><code>;</code></strong></li>
+          <li>Utilizando la versión <strong class="azul-puro"><code>for</code></strong><strong><code>-</code></strong><strong class="azul-puro"><code>in</code></strong><strong><code> </code></strong>ó<strong><code> </code></strong><strong class="azul-puro"><code>for</code></strong><strong><code>-</code></strong><strong class="azul-puro"><code>of</code></strong><strong><code> </code></strong>del bucle <strong class="azul-puro"><code>for</code></strong> podemos iterar a través de las propiedades de un objeto.</li>
+          <li>Podemos saber si un objeto tiene o no una propiedad utilizando el método <strong><code>hasOwnProperty().</code></strong></li>
+          <li>Existen métodos comunes a todos los objetos como por ejemplo <strong><code>toString()</code></strong>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 29: JSON ================= -->
+    <section class="slide contenido" id="d29">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">JSON</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li>Una variante de la notación literal de objetos llamada es <span class="naranja">JSON</span> o <span class="naranja">JavaScript Object Notation</span> que se utiliza como un formato de intercambio de datos independiente del lenguaje similar al uso de <span class="naranja">XML</span><span class="violeta">.</span></li>
+          <li>La principal diferencia entre <span class="naranja">JSON</span> y la notación literal de objetos es que los nombres de las propiedades están entre comillas, como se muestra en el siguiente ejemplo.</li>
+        </ul>
+        <p class="gris" style="font-weight: bold; font-family: var(--fuente-codigo)"><span class="negro"><span class="tab">	</span></span>// Una cadena que luce como un objeto literal</p>
+        <p class="naranja-claro" style="font-weight: bold; font-family: var(--fuente-codigo)"><span class="negro"><span class="tab">	</span></span><span class="azul-puro">const</span><span class="negro"> text = </span>'{ "name1" : "value1",</p>
+        <p class="naranja-claro" style="font-weight: bold; font-family: var(--fuente-codigo)"><span class="tab">	</span> <span class="tab">	</span>"name2" : "value2",</p>
+        <p class="naranja-claro" style="font-weight: bold; font-family: var(--fuente-codigo)"><span class="tab">	</span> <span class="tab">	</span>"name3" : "value3"</p>
+        <p class="naranja-claro" style="font-weight: bold; font-family: var(--fuente-codigo)"><span class="tab">	</span>}'<span class="negro">;</span></p>
+        <ul class="n1">
+          <li>Debemos tener en cuenta que esta variable se asigna como un string que contiene una definición de objeto en formato <span class="naranja">JSON</span> (pero sigue siendo solo una cadena). Para convertir esta cadena en un objeto <span class="naranja">JavaScript</span> real, es necesario usar el objeto <span class="naranja">JSON</span> integrado.</li>
+        </ul>
+        <p class="gris" style="font-weight: bold; font-family: var(--fuente-codigo)"><span class="azul-puro"><span class="tab">	</span>const</span><span class="negro"> anObj = JSON.parse(text); </span>// Esto convierte el JSON en un objeto.</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo)"><span class="tab">	</span>console.log(anObj.name1); <span class="gris">// Muestra "value1"</span></p>
+        <p class="gris" style="font-weight: bold; font-family: var(--fuente-codigo)"><span class="azul-puro"><span class="tab">	</span>const</span><span class="negro"> strAgain = JSON.stringify(anObj);</span> // Esto convierte el objeto a un string que contiene un JSON.</p>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 30: Bibliografía ================= -->
+    <section class="slide contenido" id="d30">
+      <h2 class="titulo">Bibliografía</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.814cm; width: 25.199cm; height: 13.018cm">
+        <ul class="n1" style="font-size: 22pt">
+          <li style="margin-top: 0.2cm; margin-bottom: 0.574cm"><strong class="naranja">Libro:</strong> Randy Connolly, Ricardo Hoar. <strong><em>“Fundamentals of Web Development, Global Edition”</em></strong><em>. </em>3era Edition. Ed. Pearson. 2022.</li>
+          <li><strong class="naranja">Libro:</strong> Marijn Haverbeke. <strong><em>“Eloquent JavaScript”</em></strong>. 3Era Edición. No Starch Press. 2018</li>
+          <li><strong class="naranja">Libro:</strong> Lenny Burdette. <strong><em>“The JavaScript Pocket Guide”</em></strong>. 1st Ed. Peachpit Press. 2010.</li>
+          <li><strong class="naranja">Libro:</strong> John Pollock. <strong><em>“JavaScript: A Beginner’s Guide”</em></strong>. Ed. McGrall Hill. 2013.</li>
+          <li><strong class="naranja">Web</strong><span class="naranja">:</span> MDN Web Docs. <strong><em>“Symbol”</em></strong>. URL: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Symbol" target="_blank" rel="noopener">https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Symbol</a></li>
+          <li><strong class="naranja">Web</strong><span class="naranja">:</span> Medium. Latte and Code. <strong><em>“JavaScript. ¿Conoces el tipo Symbol?”</em></strong> URL: <a href="https://latteandcode.medium.com/javascript-conoces-el-tipo-symbol-197c8338924a" target="_blank" rel="noopener">https://latteandcode.medium.com/javascript-conoces-el-tipo-symbol-197c8338924a</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

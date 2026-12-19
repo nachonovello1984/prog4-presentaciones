@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>U1-08 - Layouts (con actividades)</title>
+  <link rel="stylesheet" href="../assets/css/presentacion.css">
+  <link rel="stylesheet" href="../assets/css/actividades.css">
+  <script src="../assets/js/actividades.js" defer></script>
+  <script src="../assets/js/presentacion.js" defer></script>
+</head>
+<body data-pie="2026 – Segundo Cuatrimestre" data-curso="Programación IV">
+  <main class="presentacion">
+
+    <!-- ================= Diapositiva 1: Disposición de elementos ================= -->
+    <section class="slide portada" id="d1">
+      <h1 class="titulo">Disposición de elementos</h1>
+      <div class="subtitulo">
+        <p><br></p>
+        <p style="font-weight: bold; font-size: 20pt">Unidad N.º 1 – Fundamentos de la Web</p>
+        <p>Programación IV - Licenciatura en Sistemas</p>
+        <p>Facultad de Ciencias de la Administración - Universidad Nacional de Entre Ríos</p>
+        <p><br></p>
+      </div>
+      <img class="imagen" src="../assets/img/logo-uner.png" alt="" style="left: 0.762cm; top: 0.641cm; width: 12.786cm; height: 4.068cm">
+      <img class="imagen logo-prog4" src="../assets/img/logo-prog4.png" alt="Programación IV" style="left: 20.62cm; top: 0.641cm; width: 6.481cm; height: 3.903cm">
+    </section>
+
+    <!-- ================= Diapositiva 2: Objetivos de la clase ================= -->
+    <section class="slide contenido" id="d2">
+      <h2 class="titulo">Objetivos de la clase</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.514cm; width: 25.016cm; height: 13.145cm">
+        <ul class="n1" style="font-weight: bold; font-size: 24pt">
+          <li>Objetivos
+            <ul class="n2" style="font-size: 20pt">
+              <li>Comprender el modelo de funcionamiento de la Web.</li>
+              <li>Identificar los componentes involucrados y sus responsabilidades.</li>
+              <li>Estructurar y estilizar documentos.</li>
+            </ul>
+          </li>
+          <li>Temas a desarrollar:
+            <ul class="n2" style="font-size: 16pt">
+              <li class="naranja">Internet y World Wide Web.</li>
+              <li class="naranja">Modelo Cliente/Servidor en la Web.</li>
+              <li class="naranja">Componentes de la Web. Protocolo HTTP.</li>
+              <li class="naranja">Patrón de comunicación, concepto de mensajes, métodos.</li>
+              <li class="naranja">Estructuración de documentos HTML. Elementos básicos <span class="naranja-claro">y semánticos</span><span class="negro">.</span></li>
+              <li class="naranja">Estilos con CSS. Disposición de elementos. Frameworks CSS.</li>
+              <li>Técnicas de Diseño Responsivo.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 3: Flujo de documentos Web ================= -->
+    <section class="slide contenido" id="d3">
+      <h2 class="titulo">Flujo de documentos Web</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 18pt">
+          <li style="margin-bottom: 0.5cm">Si no utilizamos <strong class="naranja-claro">CSS</strong> en nuestros documentos <strong class="naranja-claro">HTML</strong> los elementos se disponen:
+            <ul class="n2" style="margin-top: 0.5cm; font-size: 16pt">
+              <li>En orden de arriba hacia abajo y de izquierda a derecha.</li>
+              <li>Los elementos de nivel de bloque toman el ancho completo del documento y se siguen unos a otros con su contenido en línea dentro de ellos.</li>
+            </ul>
+          </li>
+          <li style="margin-bottom: 0.5cm">Mediante las propiedades <strong class="naranja-claro">CSS</strong> <strong class="azul-puro"><code>margin</code></strong> y <strong class="azul-puro"><code>padding</code></strong> podemos alterar la visualización y el espaciado de los elementos. Sin embargo, estas propiedades no permiten alterar el posicionamiento de los mismos.</li>
+          <li style="margin-bottom: 0.5cm">Existen varias formas de definir posicionamiento y establecer relación entre los elementos:
+            <ul class="n2" style="margin-top: 0.5cm; font-size: 16pt">
+              <li>Forzar los elementos para que se comporten como si fueran de un tipo diferente (nivel de bloque o nivel de línea).</li>
+              <li>Quitar los elementos completamente fuera del flujo normal del documento.</li>
+              <li>Establecer que un ítem se ubique a un lado de su contenedor y que los demás lo rodeen.</li>
+              <li style="font-weight: bold"><span style="font-weight: normal">Utilizar </span>flexbox<span style="font-weight: normal"> o </span>grid layout.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 4: CSS – Propiedad float y clear ================= -->
+    <section class="slide contenido" id="d4">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">CSS – Propiedad float y clear</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 14.923cm; height: 13.335cm">
+        <ul class="n1" style="font-size: 22pt">
+          <li>La propiedad <strong class="azul-puro"><code>float</code></strong> se utiliza para definir la posición de los elementos dentro de las páginas web.</li>
+          <li>A través de la propiedad podemos establecer que el texto fluya alrededor de las imágenes como sucede en el diseño de las publicaciones impresas.</li>
+          <li>Los valores más comunes de <strong class="azul-puro"><code>float</code></strong> son: <strong><code>none, right, left</code></strong>.</li>
+          <li class="rojo" style="font-weight: bold; font-style: italic"><span class="negro" style="font-weight: normal; font-style: normal">Los elementos “flotantes” </span>continúan siendo parte del flujo de la página web<span class="negro" style="font-weight: normal; font-style: normal">.</span>
+            <p><br></p>
+          </li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d04-imagen1.png" alt="" style="left: 16.811cm; top: 1.547cm; width: 10.457cm; height: 4.869cm">
+      <img class="imagen" src="img/d04-imagen2.png" alt="" style="left: 16.96cm; top: 9.73cm; width: 10.31cm; height: 4.801cm">
+    </section>
+
+    <!-- ================= Diapositiva 5: CSS – Propiedad display ================= -->
+    <section class="slide contenido" id="d5">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">CSS – Propiedad display</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 20pt">
+          <li style="margin-bottom: 0.5cm">La propiedad <strong class="azul-puro"><code>display</code></strong> es clave en lo que se refiere a posicionamiento y disposición de elementos en la Web.</li>
+          <li style="margin-bottom: 0.5cm">Algunos de sus valores posibles:
+            <ul class="n2" style="margin-top: 0.5cm">
+              <li style="font-size: 20pt"><strong class="naranja-claro"><code>block</code>: </strong>el elemento al que se aplica toma nivel de bloque (como la presentación por defecto de <strong class="azul-puro"><code>&lt;div&gt;</code></strong><strong>, </strong><strong class="azul-puro"><code>&lt;p&gt;</code></strong><strong>, </strong><strong class="azul-puro"><code>&lt;h1&gt;</code></strong>, etc.).</li>
+              <li style="font-size: 20pt"><strong class="naranja-claro"><code>inline:</code></strong> establece que el elemento tiene nivel de línea (como la presentación por defecto de <strong class="azul-puro"><code>&lt;span&gt;</code></strong><strong>, </strong><strong class="azul-puro"><code>&lt;a&gt;</code></strong>, etc.).</li>
+              <li style="font-size: 20pt"><strong class="naranja-claro"><code>inline-block:</code></strong> se comporta como un elemento en línea, pero permite definir ancho y alto como un bloque (por ejemplo, imágenes u otros elementos).</li>
+              <li style="font-size: 20pt"><strong class="naranja-claro"><code>flex:</code></strong> el elemento tiene nivel de bloque y es contenedor <strong>flex</strong>.</li>
+              <li style="font-size: 20pt"><strong class="naranja-claro"><code>grid:</code></strong> el elemento tiene nivel de bloque y es contenedor <strong>grid</strong>.</li>
+              <li style="font-size: 20pt"><strong class="naranja-claro"><code>none:</code></strong> quita el elemento de la presentación de manera completa. No se dibuja nada en pantalla. A diferencia de la propiedad <strong style="color: #dc143c"><code>visibility</code></strong> ni siquiera permanece el espacio donde estaba ubicado el elemento.</li>
+              <li><br></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Actividad 1: Flujo del documento, float y display ================= -->
+    <section class="slide contenido actividad" id="actividad-1">
+      <h2 class="titulo">Actividad 1 · Flujo del documento, float y display</h2>
+      <div class="cuestionario">
+        <p class="consigna">Respondé las 4 preguntas: al elegir una opción vas a ver si es correcta y por qué.</p>
+        <ol class="preguntas">
+          <li class="pregunta" data-correcta="1">
+            <p class="enunciado">Sin CSS, ¿cómo se disponen los elementos de un documento?</p>
+            <ol class="opciones">
+              <li><button type="button">De arriba hacia abajo y de izquierda a derecha.</button></li>
+              <li><button type="button">En una grilla de 12 columnas.</button></li>
+              <li><button type="button">Centrados en la pantalla.</button></li>
+            </ol>
+            <p class="explicacion">Es el flujo normal: los elementos de bloque ocupan todo el ancho y se siguen uno debajo del otro.</p>
+          </li>
+          <li class="pregunta" data-correcta="2">
+            <p class="enunciado">¿Qué permite la propiedad float?</p>
+            <ol class="opciones">
+              <li><button type="button">Fijar un elemento al hacer scroll.</button></li>
+              <li><button type="button">Que el texto fluya alrededor de un elemento, como en las publicaciones impresas.</button></li>
+              <li><button type="button">Quitar el elemento de la presentación.</button></li>
+            </ol>
+            <p class="explicacion">Con float (none, left, right) el texto fluye alrededor. Los elementos flotantes siguen siendo parte del flujo.</p>
+          </li>
+          <li class="pregunta" data-correcta="3">
+            <p class="enunciado">¿Qué valor de display se comporta como en línea pero permite definir ancho y alto?</p>
+            <ol class="opciones">
+              <li><button type="button">inline</button></li>
+              <li><button type="button">block</button></li>
+              <li><button type="button">inline-block</button></li>
+            </ol>
+            <p class="explicacion">inline-block se comporta como un elemento en línea, pero acepta ancho y alto como un bloque.</p>
+          </li>
+          <li class="pregunta" data-correcta="2">
+            <p class="enunciado">¿Qué diferencia hay entre display: none y visibility: hidden?</p>
+            <ol class="opciones">
+              <li><button type="button">Ninguna, hacen lo mismo.</button></li>
+              <li><button type="button">display: none quita el elemento por completo; con visibility el espacio que ocupaba se mantiene.</button></li>
+              <li><button type="button">visibility: hidden quita el elemento y display: none lo hace transparente.</button></li>
+            </ol>
+            <p class="explicacion">display: none no dibuja nada ni reserva el espacio. visibility: hidden oculta el elemento pero deja su lugar.</p>
+          </li>
+        </ol>
+        <p class="resultado"></p>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 6: CSS – Propiedad position ================= -->
+    <section class="slide contenido" id="d6">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">CSS – Propiedad position</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.335cm">
+        <ul class="n1" style="font-size: 18pt">
+          <li style="margin-bottom: 0.299cm">La propiedad <strong class="azul-puro"><code>position</code></strong> nos permite establecer el tipo de posicionamiento que se utilizará para un elemento. Los valores posibles de esta propiedad son: <strong style="color: #dc143c"><code>static</code></strong><strong><code>, </code></strong><strong style="color: #dc143c"><code>relative</code></strong><strong><code>, </code></strong><strong style="color: #dc143c"><code>absolute</code></strong><strong><code> </code></strong>y<strong><code> </code></strong><strong style="color: #dc143c"><code>fixed.</code></strong></li>
+          <li style="margin-bottom: 0.299cm">Si bien el elemento puede ser ubicado dentro del documento utilizando las propiedades offset (desplazamiento): <strong class="azul-puro"><code>top, right, bottom</code></strong> y <strong class="azul-puro"><code>left</code></strong>, esto solo funcionará dependiendo del tipo de posicionamiento utilizado.</li>
+          <li class="naranja">Posicionamiento estático <span class="negro">(</span><strong class="azul-puro"><code>static</code></strong><span class="negro">) (valor por defecto):</span>
+            <ul class="n2" style="font-size: 16pt">
+              <li>Todos los <span style="color: #f58220">elementos HTML</span> utilizan por defecto posicionamiento estático.</li>
+              <li>Este tipo de posicionamiento ignora por las propiedades de desplazamiento (offset).</li>
+              <li>Un elemento que utiliza posicionamiento <strong class="rojo"><code>static</code></strong> no es ubicado de manera especial. Siempre se ubica de acuerdo al flujo normal de la página.</li>
+            </ul>
+          </li>
+          <li class="naranja">Posicionamiento relativo <span class="negro">(</span><strong class="azul-puro"><code>relative</code></strong><span class="negro">):</span>
+            <ul class="n2" style="font-size: 16pt">
+              <li>Cuando <strong class="azul-puro"><code>position</code></strong> tiene este valor el elemento es ubicado de manera relativa a su ubicación normal.</li>
+              <li>Utilizando <strong class="azul-puro"><code>top, right, bottom</code></strong> y <strong class="azul-puro"><code>left</code></strong> ajustaremos el elemento fuera de su posición normal.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 7: CSS – Propiedad position (2) ================= -->
+    <section class="slide contenido" id="d7">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">CSS – Propiedad position (2)</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.335cm">
+        <ul class="n1 naranja" style="font-size: 24pt">
+          <li>Posicionamiento absoluto <span class="negro">(</span><strong class="azul-puro"><code>absolute</code></strong><span class="negro">):</span>
+            <ul class="n2" style="font-size: 22pt">
+              <li>Un elemento con este tipo de posicionamiento es ubicado en relación a su contenedor más cercano.</li>
+              <li>Si no hay antecesores se utilizará el cuerpo del documento y el elemento se moverá cuando el usuario haga scroll.</li>
+            </ul>
+          </li>
+          <li>Posicionamiento fijo <span class="negro">(</span><strong class="azul-puro"><code>fixed</code></strong><span class="negro">):</span>
+            <ul class="n2" style="font-size: 22pt">
+              <li>Se trata de una variante del posicionamiento absoluto.</li>
+              <li>La posición inicial del elemento se calcula de la misma manera que con el valor <strong class="azul-puro"><code>absolute.</code></strong> Una vez posicionado, el elemento permanecerá fijo.</li>
+              <li>Aún cuando hagamos scroll el elemento siempre se mostrará en la misma posición de la pantalla.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 8: CSS – Propiedad position (2) ================= -->
+    <section class="slide contenido" id="d8">
+      <img class="imagen" src="img/d08-imagen1.png" alt="" style="left: 19.402cm; top: 1.749cm; width: 8.113cm; height: 7.644cm">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">CSS – Propiedad position (2)</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 17.749cm; height: 13.335cm">
+        <ul class="n1">
+          <li class="naranja" style="font-size: 24pt">Posicionamiento pegajoso <span class="negro">(</span><strong class="azul-puro"><code>sticky</code></strong><span class="negro">):</span>
+            <ul class="n2" style="font-size: 22pt">
+              <li>Es un híbrido entre <strong class="azul-puro"><code>relative</code></strong> y <strong class="azul-puro"><code>fixed</code></strong><strong><code>.</code></strong></li>
+              <li>Se comporta como <strong class="azul-puro"><code>relative</code></strong> hasta que alcanza un cierto umbral (definido por <strong class="azul-puro"><code>top</code></strong>, <strong class="azul-puro"><code>left</code></strong>, etc.), y a partir de ahí queda fijo en esa posición mientras el contenedor padre siga visible.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 9: CSS – Propiedad z-index ================= -->
+    <section class="slide contenido" id="d9">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">CSS – Propiedad z-index</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.335cm">
+        <ul class="n1" style="font-size: 20pt">
+          <li>Cuando los elementos son posicionados se pueden superponer.</li>
+          <li>La  propiedad <strong class="azul-puro"><code>z-index</code></strong> establece el orden en que deben ser apilados (quien va en el frente, detrás, al fondo).</li>
+          <li>Esta propiedad puede tener valores positivos o negativos.</li>
+        </ul>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt; color: #008000"><span class="tab">	</span>div.contenedor<span class="negro">{</span></p>
+        <p class="azul-puro" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt"><span class="negro"><span class="tab">		</span></span>position: <span class="negro">absolute;</span></p>
+        <p class="azul-puro" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt"><span class="negro"><span class="tab">		</span></span>left:<span class="negro"> 0;</span></p>
+        <p class="azul-puro" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt"><span class="negro"><span class="tab">		</span></span>top:<span class="negro"> 0;</span></p>
+        <p class="azul-puro" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt"><span class="negro"><span class="tab">		</span></span>z-index:<span class="negro"> -1;</span></p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt"><span class="tab">	</span>}</p>
+      </div>
+      <img class="imagen" src="img/d09-imagen1.png" alt="" style="left: 13.462cm; top: 7.75cm; width: 13.228cm; height: 7.063cm">
+    </section>
+
+    <!-- ================= Actividad 2: Posicionamiento y z-index ================= -->
+    <section class="slide contenido actividad" id="actividad-2">
+      <h2 class="titulo">Actividad 2 · Posicionamiento y z-index</h2>
+      <div class="cuestionario">
+        <p class="consigna">Respondé las 4 preguntas: al elegir una opción vas a ver si es correcta y por qué.</p>
+        <ol class="preguntas">
+          <li class="pregunta" data-correcta="1">
+            <p class="enunciado">¿Cuál es el valor por defecto de position?</p>
+            <ol class="opciones">
+              <li><button type="button">static</button></li>
+              <li><button type="button">relative</button></li>
+              <li><button type="button">absolute</button></li>
+            </ol>
+            <p class="explicacion">Todos los elementos son static por defecto, y ese posicionamiento ignora top, right, bottom y left.</p>
+          </li>
+          <li class="pregunta" data-correcta="3">
+            <p class="enunciado">Un elemento con position: absolute se ubica en relación a...</p>
+            <ol class="opciones">
+              <li><button type="button">la ventana del navegador, siempre.</button></li>
+              <li><button type="button">su posición normal en el flujo.</button></li>
+              <li><button type="button">su contenedor posicionado más cercano o, si no hay, el cuerpo del documento.</button></li>
+            </ol>
+            <p class="explicacion">Se ubica respecto de su contenedor más cercano. Si no hay antecesores, usa el body y se mueve con el scroll.</p>
+          </li>
+          <li class="pregunta" data-correcta="2">
+            <p class="enunciado">¿Qué valor de position mantiene el elemento en el mismo lugar de la pantalla aunque se haga scroll?</p>
+            <ol class="opciones">
+              <li><button type="button">relative</button></li>
+              <li><button type="button">fixed</button></li>
+              <li><button type="button">static</button></li>
+            </ol>
+            <p class="explicacion">fixed es una variante de absolute que queda fija en la pantalla. sticky combina relative y fixed.</p>
+          </li>
+          <li class="pregunta" data-correcta="1">
+            <p class="enunciado">¿Qué define la propiedad z-index?</p>
+            <ol class="opciones">
+              <li><button type="button">El orden de apilamiento de los elementos que se superponen.</button></li>
+              <li><button type="button">El nivel de zoom de la página.</button></li>
+              <li><button type="button">La transparencia del elemento.</button></li>
+            </ol>
+            <p class="explicacion">Indica quién va al frente y quién atrás. Admite valores positivos y negativos.</p>
+          </li>
+        </ol>
+        <p class="resultado"></p>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 10: CSS – Flexbox ================= -->
+    <section class="slide contenido" id="d10">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">CSS – Flexbox</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.335cm">
+        <ul class="n1" style="font-size: 21pt">
+          <li><strong class="naranja"><em>Flexible boxes o flexbox (cajas flexibles)</em></strong> es un módulo de <span class="naranja">CSS3</span> que tiene como objetivo proporcionar una forma más eficiente de diseñar, alinear y distribuir el espacio entre los elementos en un contenedor, incluso cuando su tamaño es desconocido y/o dinámico.</li>
+          <li><strong class="naranja">Flexbox</strong> le brinda al contenedor la capacidad de modificar el ancho/alto (y orden) de los elementos que contiene para llenar mejor el espacio disponible (adaptándose a diferentes tamaños de pantalla).
+            <ul class="n2">
+              <li style="font-size: 21pt">Un contenedor flexible expande los elementos para llenar el espacio libre disponible o los reduce para evitar el desbordamiento.</li>
+            </ul>
+          </li>
+          <li>Para muchas aplicaciones el modelo de <strong class="naranja">flexbox</strong> es mejor que el modelo de  bloques porque no utiliza la propiedad <strong class="azul-puro"><code>float</code></strong> ni hace que los márgenes del contenedor flexible interfieran con los márgenes de sus contenidos.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 11: CSS – Flexbox (3) ================= -->
+    <section class="slide contenido" id="d11">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">CSS – Flexbox (3)</h2>
+      <img class="imagen" src="img/d11-imagen1.png" alt="" style="left: 6.553cm; top: 1.709cm; width: 14.895cm; height: 12.752cm">
+    </section>
+
+    <!-- ================= Diapositiva 12: CSS – Flexbox (2) ================= -->
+    <section class="slide contenido" id="d12">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">CSS – Flexbox (2)</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.058cm; height: 13.018cm">
+        <ul class="n1" style="font-size: 20pt">
+          <li><strong class="naranja">Flexbox</strong> consiste de:
+            <ul class="n2" style="font-size: 18pt">
+              <li><strong class="rojo"><em>Flex-containers</em></strong>: se establece un elemento como contenedor flex cuando la propiedad <strong class="azul-puro" style="font-size: 20pt"><code>display</code></strong> toma el valor <strong style="font-size: 20pt"><code>flex.</code></strong></li>
+              <li><strong class="rojo"><em>Flex-items</em></strong>: puede haber uno o más <strong style="font-size: 20pt"><code>flex-items</code></strong> dentro de un <strong style="font-size: 20pt; color: #00a933"><code>contenedor flex</code></strong><strong style="font-size: 20pt"><code>.</code></strong></li>
+            </ul>
+          </li>
+          <li>Todo lo que está fuera de un contenedor <strong><code>flex</code></strong> o dentro de un<strong class="azul-puro"><code> </code></strong><strong><code>flex-item </code></strong>se muestra como lo hacía usualmente.</li>
+          <li style="text-align: left"><strong class="naranja">Flexbox</strong> define la manera en que los <br>items son ubicados dentro de un <br><strong style="color: #00a933"><code>contenedor flex</code></strong><strong><code>.</code></strong></li>
+          <li style="text-align: left">Los <strong style="color: #00a933">flex-items </strong>son mostrados en líneas <br>flex (por defecto una por contenedor).</li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d12-imagen1.png" alt="" style="left: 15.806cm; top: 7.48cm; width: 11.645cm; height: 6.888cm">
+    </section>
+
+    <!-- ================= Diapositiva 13: CSS Flexbox (4) – Propiedades Flex ================= -->
+    <section class="slide contenido" id="d13">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">CSS Flexbox (4) – Propiedades Flex</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 13.905cm; height: 13.018cm">
+        <ul class="n1 naranja" style="font-weight: bold">
+          <li>Contenedor Flex:
+            <ul class="n2">
+              <li class="azul-puro" style="font-weight: bold; font-family: var(--fuente-codigo)">justify-content</li>
+              <li class="azul-puro" style="font-weight: bold; font-family: var(--fuente-codigo)">flex-direction</li>
+              <li class="azul-puro" style="font-weight: bold; font-family: var(--fuente-codigo)">flex-wrap</li>
+              <li><strong class="azul-puro"><code>flex-flow</code></strong> (shorthand de flex-wrap y flex-direction)</li>
+              <li class="azul-puro" style="font-weight: bold; font-family: var(--fuente-codigo)">align-items</li>
+              <li class="azul-puro" style="font-weight: bold; font-family: var(--fuente-codigo)">align-content</li>
+              <li class="azul-puro" style="font-weight: bold; font-family: var(--fuente-codigo)">gap<span class="negro" style="font-weight: normal; font-family: var(--fuente-texto)">, </span> row-gap<span class="negro" style="font-weight: normal; font-family: var(--fuente-texto)">, </span>column-gap</li>
+            </ul>
+          </li>
+          <li>Flex items:
+            <ul class="n2">
+              <li class="azul-puro" style="font-weight: bold; font-family: var(--fuente-codigo)">order</li>
+              <li class="azul-puro" style="font-weight: bold; font-family: var(--fuente-codigo)">flex-grow</li>
+              <li class="azul-puro" style="font-weight: bold; font-family: var(--fuente-codigo)">flex-shrink</li>
+              <li class="azul-puro" style="font-weight: bold; font-family: var(--fuente-codigo)">flex-basis</li>
+              <li><strong class="azul-puro"><code>flex </code></strong>(shorthand de los anteriores)</li>
+              <li class="azul-puro" style="font-weight: bold; font-family: var(--fuente-codigo)">align-self</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d13-imagen1.jpg" alt="" style="left: 15.585cm; top: 1.387cm; width: 11.695cm; height: 13.706cm">
+    </section>
+
+    <!-- ================= Diapositiva 14: CSS Grid ================= -->
+    <section class="slide contenido" id="d14">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">CSS Grid</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 20pt">
+          <li><strong class="naranja"><em>CSS Grid Layout (o simplemente Grid) </em></strong>es un sistema de diseño bidimensional basado en cuadrículas que con unas pocas líneas de <strong class="naranja">CSS</strong> nos permite implementar diseños complejos.</li>
+          <li>Para trabajar con <strong class="naranja">CSS Grid Layout</strong> tenemos que definir:
+            <ul class="n2" style="font-size: 20pt">
+              <li>Un contenedor grid utilizando <strong class="azul-puro"><code>display: </code></strong><strong><code>grid</code></strong><strong class="azul-puro"><code>.</code></strong></li>
+              <li>Establecer los tamaños de columna y fila con <strong class="azul-puro"><code>grid-template-columns</code></strong> y <strong class="azul-puro"><code>grid-template-rows.</code></strong></li>
+              <li>Colocar los elementos secundarios en la cuadrícula con <strong class="azul-puro"><code>grid-column</code></strong> y <strong class="azul-puro"><code>grid-row.</code></strong></li>
+            </ul>
+          </li>
+          <li>Algunas consideraciones:
+            <ul class="n2">
+              <li style="font-size: 20pt">En los grid items no aplican las propiedades/valores: <strong class="azul-puro"><code>float</code></strong><strong><code>, </code></strong><strong class="azul-puro"><code>display</code></strong><strong><code>: inline-block, </code></strong><strong class="azul-puro"><code>display</code></strong><strong><code>: table-cell, vertical-align </code></strong>y<strong><code> column-*</code></strong></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Actividad 3: Flexbox y Grid ================= -->
+    <section class="slide contenido actividad" id="actividad-3">
+      <h2 class="titulo">Actividad 3 · Flexbox y Grid</h2>
+      <div class="cuestionario">
+        <p class="consigna">Respondé las 4 preguntas: al elegir una opción vas a ver si es correcta y por qué.</p>
+        <ol class="preguntas">
+          <li class="pregunta" data-correcta="2">
+            <p class="enunciado">¿Cómo se convierte un elemento en contenedor flex?</p>
+            <ol class="opciones">
+              <li><button type="button">Con position: flex</button></li>
+              <li><button type="button">Con display: flex</button></li>
+              <li><button type="button">Con float: flex</button></li>
+            </ol>
+            <p class="explicacion">Un elemento es flex-container cuando display toma el valor flex, y sus hijos pasan a ser flex-items.</p>
+          </li>
+          <li class="pregunta" data-correcta="3">
+            <p class="enunciado">¿Cuál de estas es una propiedad del contenedor flex (no de los ítems)?</p>
+            <ol class="opciones">
+              <li><button type="button">flex-grow</button></li>
+              <li><button type="button">align-self</button></li>
+              <li><button type="button">justify-content</button></li>
+            </ol>
+            <p class="explicacion">justify-content, flex-direction, flex-wrap y align-items son del contenedor. flex-grow, order y align-self son de los ítems.</p>
+          </li>
+          <li class="pregunta" data-correcta="1">
+            <p class="enunciado">¿Qué caracteriza a CSS Grid frente a Flexbox?</p>
+            <ol class="opciones">
+              <li><button type="button">Grid es un sistema bidimensional basado en cuadrículas (filas y columnas).</button></li>
+              <li><button type="button">Grid solo funciona en dispositivos móviles.</button></li>
+              <li><button type="button">Grid reemplaza al Box Model.</button></li>
+            </ol>
+            <p class="explicacion">Grid trabaja en dos dimensiones. Flexbox distribuye los ítems en líneas flex.</p>
+          </li>
+          <li class="pregunta" data-correcta="2">
+            <p class="enunciado">¿Con qué propiedades se definen los tamaños de las columnas y filas de un grid?</p>
+            <ol class="opciones">
+              <li><button type="button">grid-column y grid-row</button></li>
+              <li><button type="button">grid-template-columns y grid-template-rows</button></li>
+              <li><button type="button">column-gap y row-gap</button></li>
+            </ol>
+            <p class="explicacion">grid-template-columns/rows definen la cuadrícula. grid-column/row ubican a los elementos dentro de ella.</p>
+          </li>
+        </ol>
+        <p class="resultado"></p>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 15: Bibliografía ================= -->
+    <section class="slide contenido" id="d15">
+      <h2 class="titulo">Bibliografía</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.145cm">
+        <ul class="n1" style="font-size: 24pt">
+          <li style="font-weight: bold; font-style: italic; margin-top: 0.2cm; margin-bottom: 0.574cm"><span class="naranja-claro" style="font-style: normal">Libro:</span><span style="font-weight: normal; font-style: normal"> Luis Matos. </span>“Entrenamiento Práctico de CSS.”<span style="font-weight: normal">. </span><span style="font-weight: normal; font-style: normal">Ed. Digerati. 2007</span></li>
+          <li style="margin-top: 0.2cm; margin-bottom: 0.574cm"><strong class="naranja-claro">Libro:</strong> Philip Crowder, <strong><em>“David A. Crowder. Creating Web Sites Bible”</em></strong>. 3rd Ed. Wiley Publishing Inc. 2008.</li>
+          <li style="margin-top: 0.2cm; margin-bottom: 0.574cm"><strong class="naranja-claro">Web:</strong> W3schools. URL: <a href="http://www.w3schools.com/" target="_blank" rel="noopener">http://www.w3schools.com</a></li>
+          <li style="margin-top: 0.2cm; margin-bottom: 0.574cm; line-height: 1.1"><strong class="naranja-claro">Libro:</strong> Matt West. <strong><em>“HTML5 Foundations”</em></strong>. Ed. Wiley. 2013.</li>
+          <li style="margin-top: 0.2cm; margin-bottom: 0.574cm; line-height: 1.1"><strong class="naranja-claro">Libro:</strong> Ian Lunn. <strong><em>“CSS3 Foundations”</em></strong>. Ed. Wiley. 2013.</li>
+          <li style="font-weight: bold; font-style: italic; margin-top: 0.2cm; margin-bottom: 0.574cm"><span class="naranja-claro" style="font-style: normal">Libro:</span> <span style="font-weight: normal; font-style: normal">Randy Connolly, Ricardo Hoar. </span>“Fundamentals of Web Development, Global Edition”<span style="font-weight: normal">. </span><span style="font-weight: normal; font-style: normal">Ed. Pearson. 2022.</span></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

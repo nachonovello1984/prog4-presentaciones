@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>U2-03 - JavaScript Adicional</title>
+  <link rel="stylesheet" href="../assets/css/presentacion.css">
+  <script src="../assets/js/presentacion.js" defer></script>
+</head>
+<body data-pie="2026 – Primer Cuatrimestre" data-curso="Programación IV">
+  <main class="presentacion">
+
+    <!-- ================= Diapositiva 1: Arrays, Clases y Objetos ================= -->
+    <section class="slide portada" id="d1">
+      <h1 class="titulo">Arrays, Clases y Objetos</h1>
+      <div class="subtitulo">
+        <p style="font-weight: bold; font-size: 20pt"><br></p>
+        <p style="font-weight: bold; font-size: 20pt">Unidad 2: Programación del lado del cliente</p>
+        <p>Programación IV - Licenciatura en Sistemas</p>
+        <p>Facultad de Ciencias de la Administración - Universidad Nacional de Entre Ríos</p>
+        <p style="font-size: 20pt"><br></p>
+      </div>
+      <img class="imagen" src="../assets/img/logo-uner.png" alt="" style="left: 0.762cm; top: 0.641cm; width: 12.786cm; height: 4.068cm">
+      <img class="imagen logo-prog4" src="../assets/img/logo-prog4.png" alt="Programación IV" style="left: 20.62cm; top: 0.641cm; width: 6.481cm; height: 3.903cm">
+    </section>
+
+    <!-- ================= Diapositiva 2: Objetivos de la clase ================= -->
+    <section class="slide contenido" id="d2">
+      <h2 class="titulo">Objetivos de la clase</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.514cm; width: 25.016cm; height: 13.145cm">
+        <ul class="n1" style="font-weight: bold; font-size: 24pt">
+          <li>Objetivos
+            <ul class="n2" style="font-size: 18pt">
+              <li>Conocer el lenguaje de programación y sus características fundamentales.</li>
+              <li>Establecer asociaciones entre elementos y manejadores de eventos.</li>
+              <li>Acceder y modificar contenido y atributos a través de DOM.</li>
+              <li>Construir formularios.</li>
+              <li>Conectarse con un servidor web y transferir información entre este y la web.</li>
+            </ul>
+          </li>
+          <li>Temas a desarrollar:
+            <ul class="n2" style="font-size: 16pt">
+              <li class="naranja">JavaScript. Sintaxis y construcciones básicas.</li>
+              <li class="naranja">Funciones y Manejo de Eventos.</li>
+              <li class="naranja">APIs JavaScript: DOM, <span class="negro">Fetch, etc.</span></li>
+              <li>Definición y procesamiento de Formularios.</li>
+              <li>Comunicación asíncrona e intercambio de datos en formato JSON.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 3: Introducción ================= -->
+    <section class="slide contenido" id="d3">
+      <h2 class="titulo">Introducción</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.016cm; height: 13.145cm">
+        <ul class="n1" style="font-size: 24pt">
+          <li>Ya conocemos las características fundamentales del <span class="naranja">JavaScript</span>.</li>
+          <li>En la clase anterior vimos como aplicar esos conocimientos básicos en los <span class="naranja">navegadores web</span>. Esto exigió que conozcamos como:
+            <ul class="n2 naranja" style="font-size: 24pt">
+              <li>Manipular DOM<span class="negro"> y</span></li>
+              <li>Gestionar eventos<span class="negro"> con </span>JavaScript<span class="negro">.</span></li>
+            </ul>
+          </li>
+          <li>A continuación:
+            <ul class="n2" style="font-size: 24pt">
+              <li>Veremos programación orientada a objetos en <span class="naranja">JavaScript</span>.</li>
+              <li>Exploraremos nuevas características que aumentan nuestra productividad.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 4: Métodos de Array ================= -->
+    <section class="slide contenido" id="d4">
+      <h2 class="titulo">Métodos de Array</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.814cm; width: 25.199cm; height: 13.018cm">
+        <ul class="n1" style="font-size: 22pt">
+          <li style="margin-top: 0.2cm; margin-bottom: 0.574cm">Sabemos que los <span class="naranja">arrays</span> son un tipo especial de <span class="naranja">objetos</span> en <span class="naranja">JavaScript</span> que tienen varios atributos y métodos. En clases anteriores vimos como crear e iterar arrays.</li>
+          <li style="margin-top: 0.2cm; margin-bottom: 0.574cm">Es momento de revisar otros métodos poderosos que, por lo general, toman como parámetro <strong class="rojo"><em>una función que es invocada por cada elemento del array</em></strong>.
+            <ul class="n2" style="margin-top: 0.574cm; font-size: 22pt">
+              <li><strong><code>forEach</code></strong>: vista en presentaciones anteriores, nos brinda una manera alternativa de iterar un array.</li>
+              <li><strong><code>find</code></strong>: permite encontrar el primer elemento que cumple la condición pasada por parámetro.</li>
+              <li><strong><code>filter</code></strong>: devuelve un array formado por los elementos que cumplen con la condición pasada por parámetro.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 5: Métodos de Array (2) ================= -->
+    <section class="slide contenido" id="d5">
+      <h2 class="titulo">Métodos de Array (2)</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 20pt">
+          <li><strong><code>map</code></strong>: opera de manera similar a los anteriores excepto que crea un <strong class="rojo">nuevo</strong> <strong class="rojo">array</strong> del mismo tamaño pero cuyos valores han sido <strong class="rojo">transformados</strong> por la función pasada por parámetro.</li>
+          <li><strong><code>reduce</code></strong>: es utilizada para <strong class="rojo">reducir</strong> el array a un <strong class="rojo">único valor</strong>. La función pasada por parámetro puede que recibir 4 parámetros 2 de los cuales son obligatorios:
+            <ul class="n2" style="font-size: 20pt">
+              <li><span class="naranja">Total</span>: el valor que vamos acumulando (obligatorio)</li>
+              <li><span class="naranja">Valor actual</span>: el elemento actual del array que debe ser procesado (obligatorio).</li>
+              <li><span class="naranja">Índice actual</span>: Índice del elemento actual.</li>
+              <li><span class="naranja">Array</span>: array al que pertenece el elemento actual.</li>
+            </ul>
+          </li>
+          <li style="font-weight: bold; font-family: var(--fuente-codigo)">sort<span style="font-weight: normal; font-family: var(--fuente-texto)">:</span>
+            <ul class="n2" style="font-size: 18pt">
+              <li>Sin parámetros puede ordenar arrays unidimensionales de tipos primitivos.</li>
+              <li>Si necesitamos ordenar objetos entonces debemos pasar por parámetro una función que retorne <strong><code>-1, 0 ó 1.</code></strong></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 6: Prototipos, Clases y Módulos ================= -->
+    <section class="slide contenido" id="d6">
+      <h2 class="titulo">Prototipos, Clases y Módulos</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li style="font-size: 14pt">En presentaciones anteriores vimos que podemos <strong style="color: #00a933">definir objetos de manera literal</strong> y a través de <strong style="color: #00a933">funciones constructoras</strong>. Sin embargo, este enfoque es <strong class="rojo"><em>ineficiente</em></strong> si tenemos que tratar con gran cantidad de objetos. Existen otras alternativas más performantes:</li>
+        </ul>
+        <p class="naranja" style="font-size: 18pt">Prototipos</p>
+        <ul class="n1" style="font-size: 16pt">
+          <li>Son un mecanismo de sintaxis esencial de <span class="naranja">JavaScript</span> utilizado para que el lenguaje sea más orientado a objetos.
+            <ul class="n2">
+              <li style="font-size: 16pt">Cada objeto función tiene la propiedad <code style="font-size: 18pt">prototype</code> (inicialmente vacía).</li>
+            </ul>
+          </li>
+          <li>Lo que hace a <code style="font-size: 18pt">prototype</code> poderosa es que se define una vez para todas las instancias de objetos cuando se crea un objeto a través de la palabra reservada <strong class="azul-puro"><code>new</code></strong> desde una función constructora.</li>
+        </ul>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 16pt"><span style="font-weight: normal; font-family: var(--fuente-texto); font-size: 15pt"><span class="tab">	</span></span><span class="azul-puro">function</span> Persona(nombre, apellido) {</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 16pt"><span class="azul-puro"><span class="tab">	</span></span> <span class="azul-puro"><span class="tab">	</span>this</span>.nombre = nombre; <span class="azul-puro">this</span>.apellido = apellido;</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 16pt"><span class="tab">	</span>}</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 16pt"><span class="tab">	</span>Persona.prototype.saludar = () {</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 16pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="tab">	</span><span class="azul-puro">return</span><span style="color: #ffa500"> `Hola ${ </span><span class="azul-puro">this</span>.apellido<span style="color: #ffa500"> }, ${ </span><span class="azul-puro">this</span>.nombre<span style="color: #ffa500"> }!`</span>;</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 16pt"><span class="tab">	</span>}</p>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 7: Clases ================= -->
+    <section class="slide contenido" id="d7">
+      <h2 class="titulo">Clases</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 18pt">
+          <li>Los <strong style="color: #00a933">prototipos</strong> son utilizados para extender funcionalidades de objetos existentes. Esto, en lenguajes de programación orientados a objetos tradicionales, como Java o C# se llama <strong style="color: #00a933">herencia</strong>.</li>
+          <li><span class="naranja">ES6</span> agregó clases a <span class="naranja">JavaScript</span> pero en realidad son una forma más amigable de crear <strong style="color: #00a933">prototipos</strong>.</li>
+        </ul>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt"><span class="azul-puro" style="font-weight: normal"><span class="tab">	</span></span><span class="azul-puro">class</span> Persona {</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt"><span class="azul-puro"><span class="tab">	</span></span> <span class="azul-puro"><span class="tab">	</span>constructor</span> (nombre, apellido) {</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="azul-puro"><span class="tab">	</span></span> <span class="azul-puro"><span class="tab">	</span>this</span>.nombre = nombre;</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt"><span class="azul-puro"><span class="tab">	</span></span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="azul-puro"><span class="tab">	</span>this</span>.apellido = apellido;</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt"><span class="tab">	</span> <span class="tab">	</span>}</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt"><span class="tab">	</span> <span class="tab">	</span>saludar() {</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="tab">	</span>  <span class="tab">	</span><span class="azul-puro">return</span> <span class="naranja-claro">`Hola ${</span> <span class="azul-puro">this</span>.apellido <span class="naranja-claro">}, ${</span> <span class="azul-puro">this</span>.nombre <span class="naranja-claro">}!`</span>;</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt"><span class="tab">	</span> <span class="tab">	</span>}</p>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 8: Herencia en JavaScript ================= -->
+    <section class="slide contenido" id="d8">
+      <h2 class="titulo">Herencia en JavaScript</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 18pt">
+          <li>Una  de las características clave de los lenguajes de programación orientados a objetos es lograr la <strong class="rojo"><em>reutilización de código</em></strong> a través de <strong class="rojo"><em>heredar</em></strong> propiedades y métodos de una clase existente.</li>
+          <li>Las clases <span class="naranja">JavaScript</span> proveen una prestación similar a través de la palabra reservada <strong class="azul-puro" style="font-size: 20pt"><code>extends</code></strong>.</li>
+        </ul>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt"><span class="azul-puro" style="font-weight: normal"><span class="tab">	</span></span><span class="azul-puro">class</span> Alumno <span class="azul-puro">extends</span> Persona {</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt"><span class="azul-puro"><span class="tab">	</span></span> <span class="azul-puro"><span class="tab">	</span>constructor</span> (nombre, apellido) {</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="azul-puro"><span class="tab">	</span></span> <span class="azul-puro"><span class="tab">	</span>super</span>(nombre, apellido);</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt"><span class="azul-puro"><span class="tab">	</span></span> <span class="azul-puro"><span class="tab">	</span></span> <span class="azul-puro"><span class="tab">	</span>this</span>.materiasAprobadas =  <span class="rojo">4</span>;</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt"><span class="tab">	</span> <span class="tab">	</span>}</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt"><span class="tab">	</span> <span class="tab">	</span>saludar() {</p>
+        <p class="naranja-claro" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt; text-align: left"><span class="azul-puro"><span class="tab">	</span></span> <span class="azul-puro"><span class="tab">	</span>return </span>`Hola soy ${<span class="azul-puro">this</span><span class="negro">.apellido</span>}, ${<span class="azul-puro">this</span><span class="negro">.nombre</span>}.</p>
+        <p class="naranja-claro" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt; text-align: left"><span class="tab">	</span> <span class="tab">	</span>Aprobé $ <span class="tab">	</span>{<span class="azul-puro">this</span><span class="negro">.materiasAprobadas</span>} materias!`<span class="negro">;</span></p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt"><span class="tab">	</span>}</p>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 9: Módulos ================= -->
+    <section class="slide contenido" id="d9">
+      <h2 class="titulo">Módulos</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 16pt">
+          <li>Con lo visto hasta el momento en medida que crezca en <strong>complejidad</strong> nuestra aplicación tendremos más archivos con extensión <strong><code>.js</code></strong> con <strong class="rojo"><em>múltiples variables de alcance global</em></strong>.</li>
+          <li>Lo expuesto anteriormente, puede traer aparejado <strong class="rojo"><em>conflictos de nombres.</em></strong> Es decir, variables o funciones son <strong class="rojo"><em>sobrescritas</em></strong> por otras definidas en un archivo diferente.</li>
+          <li>Para solucionar esto <strong class="naranja">ES6</strong> nos permite definir módulos:
+            <ul class="n2">
+              <li style="font-size: 16pt">Es simplemente un <strong>archivo</strong> que contiene código <span class="naranja">JavaScript</span> cuyos literales tienen el <strong class="rojo"><em>alcance restringido a ese archivo</em></strong>. Digamos que las variables en un módulo son <strong class="rojo"><em>privadas a ese módulo</em></strong>.</li>
+            </ul>
+          </li>
+          <li>Si queremos que otros módulos accedan a las variables, funciones, objetos y clases que definimos en un módulo, debemos hacer lo siguiente:
+            <ul class="n2" style="font-size: 16pt">
+              <li>Exponer las variables, funciones, objetos o clases explícitamente utilizando la palabra reservada <strong class="azul-puro"><code>export</code></strong><strong><code>.</code></strong> Ejemplo: <strong class="azul-puro"><code>export function</code></strong><strong><code> saludar ()  { … }</code></strong></li>
+              <li>En otro módulo (no un script que no sea un módulo) importar el recurso que necesitamos a través de la palabra reservada <strong class="azul-puro"><code>import</code></strong><strong><code>.</code></strong> <span style="font-size: 18pt">Ejemplos:</span>
+                <ul class="n3 naranja-claro" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 16pt">
+                  <li style="margin-bottom: 0.299cm"><span class="azul-puro">import</span><span class="negro"> { saludar } </span><span class="azul-puro">from</span> “./funciones.js”<span class="negro">;</span></li>
+                  <li style="margin-bottom: 0.299cm"><span class="azul-puro">import</span><span class="negro"> * </span><span class="azul-puro">as</span><span class="negro"> funciones </span><span class="azul-puro">from</span> “./funciones.js”<span class="negro">;</span></li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 10: Bibliografía ================= -->
+    <section class="slide contenido" id="d10">
+      <h2 class="titulo">Bibliografía</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.814cm; width: 25.199cm; height: 13.018cm">
+        <ul class="n1" style="font-size: 22pt">
+          <li style="margin-top: 0.2cm; margin-bottom: 0.574cm"><strong class="naranja">Libro:</strong> Randy Connolly, Ricardo Hoar. <strong><em>“Fundamentals of Web Development, Global Edition”</em></strong><em>. </em>3era Edition. Ed. Pearson. 2022.</li>
+          <li><strong class="naranja">Libro:</strong> Lenny Burdette. <strong><em>“The JavaScript Pocket Guide”</em></strong>. 1st Ed. Peachpit Press. 2010.</li>
+          <li><strong class="naranja">Libro:</strong> John Pollock. <strong><em>“JavaScript: A Beginner’s Guide”</em></strong>. Ed. McGrall Hill. 2013.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

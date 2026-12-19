@@ -1,0 +1,433 @@
+/* =====================================================================
+   Programación IV - Plantilla de presentaciones
+   Colores tomados de "U3-04 - API Rest.odp".
+
+   Las diapositivas miden 28cm x 15.75cm (igual que en LibreOffice):
+   posiciones y tamaños se escriben en cm y las fuentes en pt, con los
+   mismos valores que se ven en Impress. El JavaScript escala todo para
+   que entre en la ventana.
+   ===================================================================== */
+
+:root {
+  /* Paleta de la plantilla */
+  --azul-1: #12304f;        /* degradé de la barra de título (inicio) */
+  --azul-2: #0b1f35;        /* degradé de la barra de título (fin) */
+  --azul-3: #0f2842;
+  --pie: #0d1520;           /* barra inferior */
+  --pie-texto: #9aa8b8;
+  --fondo-visor: #0a121c;
+
+  /* Colores de texto usados en el contenido */
+  --naranja: #ea7500;
+  --naranja-claro: #ff8000;
+  --naranja-oscuro: #b85c00;
+  --naranja-rojizo: #ed4c05;
+  --azul: #1778bd;
+  --azul-puro: #0000ff;
+  --azul-marino: #000080;
+  --rojo: #c9211e;
+  --rojo-claro: #ff3333;
+  --verde: #127622;
+  --verde-claro: #00ae00;
+  --violeta: #800080;
+  --violeta-oscuro: #5b277d;
+  --gris: #666666;
+
+  /* Tipografías */
+  --fuente-texto: 'Liberation Sans', Arial, Helvetica, sans-serif;
+  --fuente-titulos: 'Noto Sans', 'Segoe UI', 'Liberation Sans', Arial, sans-serif;
+  --fuente-codigo: 'Liberation Mono', 'Courier New', Consolas, monospace;
+  --fuente-vinetas: 'DejaVu Sans', 'Segoe UI Symbol', Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--fondo-visor);
+  overflow: hidden;
+}
+
+/* ---------------------------------------------------------------------
+   Escenario y diapositivas
+   --------------------------------------------------------------------- */
+.presentacion {
+  position: fixed;
+  left: 50%;
+  top: calc(50% - 22px);
+  width: 28cm;
+  height: 15.75cm;
+  transform: translate(-50%, -50%) scale(var(--escala, 1));
+  box-shadow: 0 10px 40px rgba(0, 0, 0, .55);
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #fff;
+  color: #000;
+  font-family: var(--fuente-texto);
+  font-size: 18pt;
+  line-height: 1.15;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity .25s ease;
+}
+.slide.activa { visibility: visible; opacity: 1; }
+
+/* Todo lo que está dentro de una diapositiva se ubica con left/top/width/height */
+.slide > * { position: absolute; margin: 0; }
+
+/* Barra de título (diapositivas de contenido) */
+.slide.contenido::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 28cm;
+  height: 1.333cm;
+  background: linear-gradient(165deg, var(--azul-1), var(--azul-2));
+  border-bottom: .053cm solid #000;
+}
+
+/* Portada */
+.slide.portada {
+  background: linear-gradient(160deg, var(--azul-1) 0%, var(--azul-3) 55%, var(--azul-2) 100%);
+  color: #fff;
+}
+
+/* Pie (lo agrega presentacion.js) */
+.pie {
+  left: 0;
+  top: 14.986cm;
+  width: 28cm;
+  height: .764cm;
+  background: var(--pie);
+  color: var(--pie-texto);
+  font-size: 10.5pt;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.45cm 0 1.397cm;
+}
+
+/* ---------------------------------------------------------------------
+   Marcos de texto
+   --------------------------------------------------------------------- */
+.titulo {
+  left: 1.27cm;
+  top: 0;
+  width: 26.202cm;
+  height: 1.334cm;
+  padding: .125cm .25cm;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font-family: var(--fuente-titulos);
+  font-size: 21pt;
+  font-weight: bold;
+  color: #fff;
+}
+
+.portada .titulo {
+  left: 0;
+  top: 5.922cm;
+  width: 28cm;
+  height: auto;
+  min-height: 3.177cm;
+  font-size: 33pt;
+  text-align: center;
+}
+
+.subtitulo {
+  left: 1.4cm;
+  top: 9.225cm;
+  width: 25.199cm;
+  height: 5.525cm;
+  padding: .125cm .25cm;
+  text-align: center;
+  font-size: 18pt;
+  color: #fff;
+}
+.subtitulo p { margin-bottom: .374cm; }
+
+/* Cuerpo principal (marco de esquema de Impress) */
+.cuerpo {
+  left: 1.4cm;
+  top: 1.714cm;
+  width: 25.199cm;
+  height: 13.018cm;
+  padding: .125cm .25cm;
+  font-size: 15pt;
+  text-align: justify;
+  display: flex;
+  flex-direction: column;
+}
+.cuerpo > p, .cuerpo > .ajuste > p { margin-bottom: .374cm; }   /* .ajuste: envoltorio del ajuste automático */
+
+/* Cuadros de texto libres */
+.texto {
+  padding: .125cm .25cm;
+  font-size: 18pt;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Formas (rectángulos de fondo, recuadros) */
+.forma.con-texto {
+  padding: .125cm .25cm;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font-size: 18pt;
+}
+
+/* Recuadro gris para definiciones */
+.destacado {
+  background: rgba(204, 204, 204, .65);
+  border: 1px solid #666;
+}
+
+.imagen { object-fit: fill; display: block; }
+
+.linea {
+  height: 0;
+  border-top: 1px solid #000;
+  transform-origin: 0 0;
+}
+
+:where(.slide) p { margin: 0; overflow-wrap: break-word; }
+.slide a { color: inherit; text-decoration: underline; }
+.slide a:hover { color: var(--naranja); }
+.slide code { font-family: var(--fuente-codigo); font-size: inherit; }
+.slide { tab-size: 1.25cm; }
+.slide .tab { white-space: pre; }   /* tabulación (paradas cada 1.25cm, como Impress) */
+
+/* ---------------------------------------------------------------------
+   Listas con viñetas (niveles de esquema de la plantilla)
+   Cada nivel define: carácter, color, tamaño relativo y sangría.
+   --------------------------------------------------------------------- */
+.slide ul, .slide ol { list-style: none; margin: 0; padding: 0; }
+/* --k es el factor de achique que aplica presentacion.js cuando el texto no entra:
+   como en Impress, se achica la letra pero no las sangrías. */
+.slide ul, .slide ol { margin-left: calc(var(--margen, 0cm) / var(--k, 1)); }
+.slide li { padding-left: calc(var(--sangria) / var(--k, 1)); }
+.slide li::before {
+  content: var(--vineta);
+  display: inline-block;
+  width: calc(var(--sangria) / var(--k, 1));
+  margin-left: calc(-1 * var(--sangria) / var(--k, 1));
+  color: var(--vineta-color);
+  font-size: var(--vineta-tam);
+  font-family: var(--fuente-vinetas);
+  font-weight: normal;
+  font-style: normal;
+  text-decoration: none;
+}
+.slide ol > li::before { font-family: inherit; }
+.slide li.sin-vineta::before { content: none; }
+
+.n1 { --vineta: "●"; --vineta-color: #ff4000; --vineta-tam: 75%; --sangria: .75cm; --margen: 0cm; }
+.n2 { --vineta: "–"; --vineta-color: #ff8000; --vineta-tam: 75%; --sangria: .75cm; --margen: .05cm; }
+.n3 { --vineta: "●"; --vineta-color: #ffdbb6; --vineta-tam: 75%; --sangria: .75cm; --margen: .05cm; }
+.n4 { --vineta: "–"; --vineta-color: #ff972f; --vineta-tam: 75%; --sangria: .75cm; --margen: .05cm; }
+.n5 { --vineta: "●"; --vineta-color: #b7b3ca; --vineta-tam: 75%; --sangria: .75cm; --margen: .05cm; }
+.n6, .n7, .n8, .n9 { --vineta: "●"; --vineta-color: #1778bd; --vineta-tam: 75%; --sangria: .75cm; --margen: .05cm; }
+
+/* Tamaño de letra y separación por nivel dentro del cuerpo */
+:where(.cuerpo ul, .cuerpo ol) { color: #000; font-weight: normal; font-style: normal; font-family: var(--fuente-texto); }
+:where(.cuerpo) .n1 { font-size: 15pt; }
+:where(.cuerpo) .n2 { font-size: 15pt; }
+:where(.cuerpo) .n3 { font-size: 18pt; }
+:where(.cuerpo) .n4 { font-size: 16.5pt; }
+:where(.cuerpo) :is(.n5, .n6, .n7, .n8, .n9) { font-size: 15pt; }
+.cuerpo .n1 > li { margin-bottom: .374cm; }
+.cuerpo .n2 > li { margin-bottom: .299cm; }
+.cuerpo .n3 > li { margin-bottom: .224cm; }
+.cuerpo .n4 > li { margin-bottom: .149cm; }
+.cuerpo :is(.n5, .n6, .n7, .n8, .n9) > li { margin-bottom: .074cm; }
+/* separación entre un ítem y su sublista (= separación del párrafo del ítem) */
+.cuerpo .n1 > li > :is(ul, ol) { margin-top: .374cm; }
+.cuerpo .n2 > li > :is(ul, ol) { margin-top: .299cm; }
+.cuerpo .n3 > li > :is(ul, ol) { margin-top: .224cm; }
+.cuerpo .n4 > li > :is(ul, ol) { margin-top: .149cm; }
+.cuerpo :is(.n5, .n6, .n7, .n8) > li > :is(ul, ol) { margin-top: .074cm; }
+
+/* ---------------------------------------------------------------------
+   Colores de texto
+   --------------------------------------------------------------------- */
+.naranja         { color: var(--naranja); }
+.naranja-claro   { color: var(--naranja-claro); }
+.naranja-oscuro  { color: var(--naranja-oscuro); }
+.naranja-rojizo  { color: var(--naranja-rojizo); }
+.azul            { color: var(--azul); }
+.azul-puro       { color: var(--azul-puro); }
+.azul-marino     { color: var(--azul-marino); }
+.rojo            { color: var(--rojo); }
+.rojo-claro      { color: var(--rojo-claro); }
+.verde           { color: var(--verde); }
+.verde-claro     { color: var(--verde-claro); }
+.violeta         { color: var(--violeta); }
+.violeta-oscuro  { color: var(--violeta-oscuro); }
+.gris            { color: var(--gris); }
+.blanco          { color: #fff; }
+.negro           { color: #000; }
+
+/* ---------------------------------------------------------------------
+   Tablas
+   --------------------------------------------------------------------- */
+.tabla { overflow: hidden; }
+.tabla table { border-collapse: collapse; width: 100%; font-size: 8pt; line-height: 1.2; }
+.tabla th {
+  background: linear-gradient(165deg, var(--azul-1), var(--azul-2));
+  color: #fff;
+  text-align: left;
+  padding: .1cm .15cm;
+}
+.tabla td { padding: .08cm .15cm; border-bottom: 1px solid #d8dee6; vertical-align: top; }
+.tabla tbody tr:nth-child(even) td { background: #f2f5f9; }
+.tabla td:first-child { font-weight: bold; color: var(--azul-1); }
+
+/* Líneas de código con sangría por tabulaciones: no se cortan (el ajuste achica el texto) */
+.slide p:has(.tab) { white-space: pre; text-align: left; }
+.slide .cortar-codigo p:has(.tab) { white-space: pre-wrap; }   /* lo pone presentacion.js si no hay otra opción */
+
+/* Tablas propias de Impress (encabezado con los colores de la plantilla) */
+.tabla-nativa { overflow: hidden; }
+.tabla-nativa table { border-collapse: collapse; table-layout: fixed; width: 100%; }
+.tabla-nativa th, .tabla-nativa td {
+  padding: .1cm .25cm;
+  border: 1px solid #c9d2dc;
+  vertical-align: top;
+  text-align: left;
+}
+.tabla-nativa th {
+  background: linear-gradient(165deg, var(--azul-1), var(--azul-2));
+  border-bottom: 2px solid var(--naranja);
+  color: #fff;
+  font-weight: bold;
+  vertical-align: middle;
+}
+.tabla-nativa td { background: #fff; }
+.tabla-nativa p { margin: 0; }
+.tabla-nativa.sin-formato :is(th, td) { border: 0; background: none; padding: .1cm .25cm; }
+
+/* ---------------------------------------------------------------------
+   Barra de navegación (la crea presentacion.js)
+   --------------------------------------------------------------------- */
+.barra {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px;
+  background: var(--pie);
+  color: #cfd8e3;
+  font: 14px var(--fuente-texto);
+  border-top: 1px solid #1d2b3d;
+  z-index: 50;
+}
+.barra button {
+  background: transparent;
+  border: 1px solid #2a3c52;
+  color: #e6edf5;
+  border-radius: 6px;
+  height: 30px;
+  min-width: 34px;
+  padding: 0 9px;
+  cursor: pointer;
+  font: inherit;
+}
+.barra button:hover { background: var(--azul-1); border-color: var(--naranja); }
+.barra .titulo-barra { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--pie-texto); padding: 0 8px; }
+.barra .titulo-barra b { color: #fff; }
+.barra input {
+  width: 38px;
+  background: var(--azul-1);
+  border: 1px solid #2a3c52;
+  color: #fff;
+  border-radius: 4px;
+  text-align: center;
+  font: inherit;
+  padding: 2px 0;
+}
+.progreso { position: fixed; left: 0; bottom: 44px; height: 3px; background: var(--naranja); z-index: 51; transition: width .25s; }
+.menu-indice {
+  position: fixed;
+  right: 12px;
+  bottom: 52px;
+  max-height: 70vh;
+  overflow: auto;
+  width: min(420px, 90vw);
+  background: #0f1c2b;
+  border: 1px solid #2a3c52;
+  border-radius: 8px;
+  padding: 6px;
+  display: none;
+  z-index: 60;
+}
+.menu-indice.abierto { display: block; }
+.menu-indice a { display: block; color: #dfe7f0; text-decoration: none; padding: 6px 8px; border-radius: 5px; font: 13px var(--fuente-texto); }
+.menu-indice a span { color: var(--naranja); display: inline-block; width: 28px; }
+.menu-indice a:hover, .menu-indice a.actual { background: var(--azul-1); }
+
+body.pantalla-completa .barra { opacity: 0; transition: opacity .3s; }
+body.pantalla-completa .barra:hover { opacity: 1; }
+body.pantalla-completa .presentacion { top: 50%; }
+body.pantalla-completa .progreso { bottom: 0; }
+
+/* ---------------------------------------------------------------------
+   Impresión / exportar a PDF: una diapositiva por hoja
+   --------------------------------------------------------------------- */
+@media print {
+  @page { size: 28cm 15.75cm; margin: 0; }
+  html, body { overflow: visible; height: auto; background: #fff; }
+  .barra, .progreso, .menu-indice { display: none !important; }
+  .presentacion { position: static; transform: none !important; box-shadow: none; width: auto; height: auto; }
+  .slide {
+    position: relative;
+    width: 28cm;
+    height: 15.75cm;
+    visibility: visible !important;
+    opacity: 1 !important;
+    transition: none;
+    break-after: page;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Página índice (index.html de la carpeta)
+   --------------------------------------------------------------------- */
+body.indice {
+  overflow: auto;
+  background: linear-gradient(160deg, var(--azul-1), var(--azul-2));
+  color: #fff;
+  font-family: var(--fuente-texto);
+  padding: 40px 6vw;
+}
+body.indice header { display: flex; align-items: center; gap: 24px; }
+body.indice header img { height: 90px; }
+body.indice h1 { font-family: var(--fuente-titulos); font-size: 28px; }
+body.indice ul { list-style: none; padding: 0; margin-top: 30px; }
+body.indice li { margin: 12px 0; }
+body.indice a {
+  display: inline-block;
+  color: #fff;
+  text-decoration: none;
+  font-size: 20px;
+  padding: 12px 18px;
+  border: 1px solid #2a3c52;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, .04);
+}
+body.indice a:hover { border-color: var(--naranja); }
+body.indice .codigo { color: var(--naranja); font-weight: bold; margin-right: 8px; }
+body.indice small { color: var(--pie-texto); margin-left: 10px; }

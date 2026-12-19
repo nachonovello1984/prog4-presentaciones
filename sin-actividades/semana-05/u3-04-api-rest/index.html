@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>U3-04 - API Rest</title>
+  <link rel="stylesheet" href="../assets/css/presentacion.css">
+  <script src="../assets/js/presentacion.js" defer></script>
+</head>
+<body data-pie="2026 – Segundo Cuatrimestre" data-curso="Programación IV">
+  <main class="presentacion">
+
+    <!-- ================= Diapositiva 1: Construcción de APIs REST ================= -->
+    <section class="slide portada" id="d1">
+      <h1 class="titulo">Construcción de APIs REST</h1>
+      <div class="subtitulo">
+        <p style="font-weight: bold; font-size: 20pt"><br></p>
+        <p style="font-weight: bold; font-size: 20pt">Unidad N.º 3 – Programación del lado del servidor</p>
+        <p>Programación IV - Licenciatura en Sistemas</p>
+        <p>Facultad de Ciencias de la Administración - Universidad Nacional de Entre Ríos</p>
+        <p style="font-size: 20pt"><br></p>
+      </div>
+      <img class="imagen" src="../assets/img/logo-uner.png" alt="" style="left: 0.762cm; top: 0.641cm; width: 12.786cm; height: 4.068cm">
+      <img class="imagen logo-prog4" src="../assets/img/logo-prog4.png" alt="Programación IV" style="left: 20.62cm; top: 0.641cm; width: 6.481cm; height: 3.903cm">
+    </section>
+
+    <!-- ================= Diapositiva 2: Objetivos de la clase ================= -->
+    <section class="slide contenido" id="d2">
+      <h2 class="titulo">Objetivos de la clase</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.514cm; width: 25.016cm; height: 13.145cm">
+        <ul class="n1" style="font-weight: bold; font-size: 24pt">
+          <li>Objetivos
+            <ul class="n2" style="font-size: 20pt">
+              <li>Conocer las responsabilidades y características de la programación del lado del servidor.</li>
+              <li>Utilizar los métodos del protocolo HTTP para comunicar clientes y servidores web.</li>
+              <li>Comprendan la noción de solicitud/respuesta y cómo se gestionan las rutas.</li>
+            </ul>
+          </li>
+          <li>Temas a desarrollar:
+            <ul class="n2 naranja" style="font-size: 16pt">
+              <li style="margin-bottom: 0.3cm">Características de la programación del lado del servidor web.</li>
+              <li>Procesamiento de solicitudes HTTP.</li>
+              <li>Entrega de recursos estáticos. Construcción de APIs REST.</li>
+              <li>Buenas prácticas en el diseño de APIs REST.</li>
+              <li>Seguridad y manejo de errores. <span class="negro">Autenticación y Autorización</span></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 3: API Rest ================= -->
+    <section class="slide contenido" id="d3">
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 24pt">
+          <li style="margin-bottom: 0.5cm">Ya utilizamos <strong><code>fetch</code></strong> para recuperar datos desde una API externa. Llega el momento de saber cómo esas APIs son creadas.</li>
+          <li style="margin-bottom: 0.5cm"><strong class="rojo">REST</strong> es el acrónimo de  <strong class="rojo">RE</strong>presentational <strong class="rojo">S</strong>tate <strong class="rojo">T</strong>ransfer. Define un estilo arquitectónico para diseñar sistemas distribuidos.</li>
+          <li style="margin-bottom: 0.5cm">El término fue introducido en la tesis doctoral de <span class="rojo">Roy Fielding</span> en el año 2000.</li>
+          <li style="margin-bottom: 0.5cm">No es exactamente una arquitectura de software sino un <strong class="rojo"><em>conjunto de restricciones</em></strong>:
+            <ul class="n2" style="margin-top: 0.5cm; font-size: 24pt">
+              <li>Uniformidad.</li>
+              <li>Cliente – Servidor.</li>
+              <li>Sin estado.</li>
+              <li>Puede ser almacenado en una cache (cacheable).</li>
+              <li>Arquitectura en capas.</li>
+              <li>Código a demanda (opcional).</li>
+            </ul>
+          </li>
+          <li>Los términos <strong>API REST, RESTful Web Service </strong>y <strong>REST Web Service</strong> si bien no se refieren exactamente a lo mismo, son utilizados como sinónimos.</li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d03-imagen1.jpg" alt="" style="left: 14.325cm; top: 7.785cm; width: 7.524cm; height: 2.492cm">
+      <h2 class="titulo">API Rest</h2>
+      <img class="imagen" src="img/d03-imagen2.jpg" alt="" style="left: 22.123cm; top: 7.777cm; width: 4.365cm; height: 5.132cm">
+    </section>
+
+    <!-- ================= Diapositiva 4: Recurso y representación ================= -->
+    <section class="slide contenido" id="d4">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">Recurso y representación</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 18pt">
+          <li>Las abstracciones de información en <strong class="naranja">REST</strong> se conocen con el nombre de <strong class="rojo"><em>Resource</em></strong> o <strong class="rojo"><em>Recurso</em></strong>.
+            <ul class="n2">
+              <li style="font-size: 16pt">Un <strong class="rojo"><em>recurso</em></strong> es cualquier abstracción de información que tenga sentido exponer: un usuario, un producto, una orden de compra, una imagen, etc.</li>
+            </ul>
+          </li>
+          <li>Cada <strong class="naranja">recurso</strong> debe tener un nombre que permita identificarlo.</li>
+          <li>En <strong class="naranja">REST</strong> el <strong class="rojo"><em>estado de un recurso</em></strong> se refleja en la <strong class="rojo"><em>representación</em></strong> del mismo, y las transiciones de estado se hacen mediante las interacciones cliente–servidor.</li>
+          <li>El formato de una <strong class="naranja">representación</strong> se llama <strong class="rojo"><em>Media Type</em></strong> y determina como la representación debe ser procesada. El formato más utilizado es <strong class="naranja">JSON</strong>.</li>
+          <li>En el contexto de <strong class="naranja">REST</strong>, generalmente escuchamos el término <strong class="rojo"><em>endpoint</em></strong>.</li>
+          <li>Un <strong class="rojo"><em>endpoint</em></strong> hace referencia a una <strong class="naranja">URL</strong> específica que representa un <strong class="naranja">recurso</strong> o una <strong class="naranja">colección de recursos</strong>.
+            <ul class="n2">
+              <li style="font-size: 18pt">Los <strong class="rojo"><em>endpoints</em></strong> son ubicaciones específicas a los que se puede enviar una solicitud <strong class="naranja">HTTP</strong> para interactuar con recursos.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 5: API REST – Resource Methods ================= -->
+    <section class="slide contenido" id="d5">
+      <h2 class="titulo">API REST – Resource Methods</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 18pt">
+          <li style="margin-bottom: 0.5cm"><span class="naranja">Fielding</span> no estableció una recomendación respecto de los métodos pero enfatizó que la API debe tener nombres uniformes.</li>
+          <li style="margin-bottom: 0.5cm">Los métodos de recurso son por lo general asociados con los métodos <strong class="naranja">HTTP</strong>: <strong class="azul">GET</strong><strong class="verde">, </strong><strong class="verde-claro">POST</strong><strong class="verde">, </strong><strong style="color: #d4711a">PUT</strong><strong class="verde">, </strong><strong style="color: #ef413d">DELETE:</strong>
+            <ul class="n2" style="margin-top: 0.5cm; font-size: 18pt; text-align: left">
+              <li><strong class="azul">GET</strong>: Recupera la información. Puede ser una colección o una única entidad.</li>
+              <li><strong class="verde-claro">POST</strong>: Solicita que el recurso cree una nueva entidad.</li>
+              <li><strong style="color: #d4711a">PUT</strong>: actualiza / reemplaza una entidad.</li>
+              <li><strong style="color: #ef413d">DELETE</strong>: remueve o elimina el elemento.</li>
+              <li><strong class="violeta">PATCH</strong>: cambia algún valor de una <br>propiedad de la entidad.</li>
+              <li><strong style="color: #008b8b">QUERY</strong>: Recupera información aplicando <br>criterios de filtrado complejos.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d05-imagen1.png" alt="" style="left: 15.924cm; top: 9.144cm; width: 11.762cm; height: 5.714cm">
+    </section>
+
+    <!-- ================= Diapositiva 6: Métodos HTTP y API REST ================= -->
+    <section class="slide contenido" id="d6">
+      <h2 class="titulo">Métodos HTTP y API REST</h2>
+      <img class="imagen" src="img/d06-imagen1.png" alt="" style="left: 3.042cm; top: 1.906cm; width: 21.916cm; height: 11.938cm">
+    </section>
+
+    <!-- ================= Diapositiva 7: Restricciones Arquitectónicas ================= -->
+    <section class="slide contenido" id="d7">
+      <h2 class="titulo">Restricciones Arquitectónicas</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 18pt">
+          <li style="margin-bottom: 0.299cm"><strong class="naranja">REST</strong> es un estilo arquitectónico que sigue principios para garantizar interoperabilidad, escalabilidad y flexibilidad en sistemas distribuidos.</li>
+          <li style="margin-bottom: 0.299cm">Las principales restricciones son:
+            <ul class="n2" style="margin-top: 0.299cm; font-size: 18pt">
+              <li><strong class="naranja">Cliente-Servidor:</strong> permite la separación de responsabilidades, lo que facilita la escalabilidad y el desarrollo independiente de ambos.</li>
+              <li><strong class="naranja">Sin Estado:</strong> Cada solicitud del cliente debe suministrar toda la información suficiente para que el servidor pueda procesarla. El servidor no debe almacenar el estado de solicitudes previas. Esto permite una mayor escalabilidad, ya que cada solicitud es independiente de las demás.</li>
+              <li><strong class="naranja">Cacheable: </strong>Las respuestas del servidor deben indicar si los datos pueden ser almacenados en caché por el cliente. Esto mejora el rendimiento y la eficiencia al reducir la carga de trabajo en el servidor y permitir que los clientes reutilicen los datos almacenados localmente.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 8: Restricciones Arquitectónicas (2) ================= -->
+    <section class="slide contenido" id="d8">
+      <h2 class="titulo">Restricciones Arquitectónicas (2)</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 19.682cm; height: 13.018cm">
+        <ul class="n1">
+          <li class="sin-vineta">
+            <ul class="n2">
+              <li><strong class="naranja" style="font-size: 16pt">Interfaz Uniforme:</strong> para que los componentes interactúen de forma coherente la interfaz debe ser uniforme. Esto incluye:
+                <ul class="n3" style="font-size: 14pt">
+                  <li><span class="naranja">Identificación de recursos: </span>Cada recurso es identificado mediante una URL única.</li>
+                  <li><span class="naranja">Manipulación de recursos a través de representaciones: </span>Los clientes interactúan con los recursos mediante sus representaciones (JSON o XML).</li>
+                  <li><span class="naranja">Mensajes autodescriptivos: </span>Cada solicitud y respuesta debe contener suficiente información para que sea comprensible por sí sola.</li>
+                  <li><span class="naranja">Hipermedios como el motor del estado de la aplicación (HATEOAS):</span> las respuestas incluyen enlaces a otros recursos o acciones que el cliente puede realizar, permitiendo la navegación dinámica.</li>
+                </ul>
+              </li>
+              <li><strong class="naranja" style="font-size: 16pt">Sistema en Capas:</strong> el cliente no necesita saber si está conectado directamente al servidor o a una capa intermedia (proxy o un balanceador de carga). Esto mejora la seguridad, escalabilidad y administración del sistema.</li>
+              <li><strong class="naranja" style="font-size: 16pt">Código Bajo Demanda (Opcional):</strong> Esta restricción permite al servidor proporcionar código ejecutable al cliente, por ejemplo, en forma de scripts <strong class="naranja">JavaScript</strong>, lo que amplía las capacidades del cliente. Sin embargo, esta es una restricción opcional.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d08-imagen1.png" alt="" style="left: 21.047cm; top: 2.044cm; width: 6.797cm; height: 7.354cm">
+    </section>
+
+    <!-- ================= Diapositiva 9: Mejores Prácticas - Arquitectura ================= -->
+    <section class="slide contenido" id="d9">
+      <h2 class="titulo">Mejores Prácticas - Arquitectura</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 13.951cm; height: 13.018cm">
+        <ul class="n1">
+          <li>Definir una arquitectura con responsabilidades bien claras permite reutilizar código y responder más rápido a cambios de requerimientos.</li>
+          <li>Un <strong class="naranja">router</strong> de <strong class="naranja">Express</strong> que pasa las solicitudes al <strong class="naranja">controlador</strong> correspondiente.</li>
+          <li>En el <strong class="rojo">Controlador</strong> gestionaremos las solicitudes <strong class="verde">HTTP</strong> y entregaremos las respuestas correspondientes a cada <strong class="naranja">endpoint</strong>.</li>
+          <li>La <strong class="rojo"><em>lógica de negocio</em></strong> estará en la <strong class="rojo"><em>capa de servicio</em></strong> que exporta ciertos servicios (métodos) que utiliza el <strong class="naranja">controlador</strong><strong class="verde">.</strong></li>
+          <li>La tercera capa es la de <strong class="rojo">acceso a datos</strong> donde trabajaremos con nuestra <strong class="naranja">base de datos</strong>. En nuestro caso, utilizaremos una <strong class="naranja">base de datos relacional</strong>: <strong class="naranja">PostgreSQL.</strong>
+            <ul class="n2">
+              <li style="font-size: 14pt; margin-bottom: 0.374cm">Cabe aclarar que podría tratarse de cualquier motor de base de datos <strong class="naranja" style="font-size: 15pt">SQL</strong><strong class="verde">,</strong> <strong class="naranja">NoSQL</strong> o incluso un archivos.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d09-imagen1.png" alt="" style="left: 15.978cm; top: 1.506cm; width: 10.844cm; height: 13.321cm">
+    </section>
+
+    <!-- ================= Diapositiva 10: Middleware ================= -->
+    <section class="slide contenido" id="d10">
+      <div class="forma" style="left: 1.293cm; top: 1.491cm; width: 19.796cm; height: 1.722cm; background: rgba(221, 221, 221, 0.50); border: 1px solid #666666"></div>
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">Middleware</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 19.611cm; height: 13.018cm">
+        <ul class="n1">
+          <li>En <strong class="naranja">Express</strong> un <strong class="rojo"><em>middleware</em></strong> es un mecanismo para encapsular una funcionalidad que opera sobre una solicitud HTTP a nuestra aplicación.</li>
+          <li>En la práctica, un <strong class="naranja">middleware</strong> es simplemente una función que toma tres argumentos: un objeto <strong><code>request</code></strong> (solicitud), un objeto <strong><code>response</code></strong> (respuesta) y una función <strong><code>next()</code></strong>. (También se pueden usar cuatro argumentos, para el manejo de errores).</li>
+          <li>Un <strong class="naranja">middleware</strong> se ejecuta en lo que se conoce como <strong class="naranja">pipeline</strong><strong class="verde">.</strong> Podemos imaginarnos un pipeline como la cadena de montaje de una fábrica de autos.</li>
+          <li>Un auto que entra a la línea de producción pasa por varias estaciones en orden. Cada estación tiene una responsabilidad específica y, al terminar, decide si la pieza sigue adelante o se descarta.</li>
+          <li>Al igual que en la fábrica, el <strong>orden</strong> de los middlewares <strong class="rojo">importa</strong>. Si ponemos el control de calidad después del ensamblado, gastamos todos los recursos armando algo que debería haber sido descartado.</li>
+          <li>En una aplicación <strong class="naranja">Express</strong>, insertamos el <strong class="naranja">middleware</strong> en el <strong class="naranja">pipeline</strong> llamando a <strong><code>app.use</code></strong>.</li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d10-imagen1.png" alt="" style="left: 21.401cm; top: 1.505cm; width: 6.535cm; height: 4.875cm">
+    </section>
+
+    <!-- ================= Diapositiva 11: Middleware - Principios ================= -->
+    <section class="slide contenido" id="d11">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">Middleware - Principios</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li>A la hora de programar nuestros propios <strong class="naranja">middleware</strong> tenemos que tener en consideración los siguientes principios:
+            <ul class="n2">
+              <li>Cada una de las funciones <strong class="naranja">middleware</strong> debe hacer una llamada a <strong><code>next() </code></strong>para que el pipeline no se termine. Si se omite la llamada a <strong><code>next()</code></strong> entonces es el final de la tubería.</li>
+              <li>Si no llamamos a <strong><code>next() </code></strong>deberíamos hacer un <strong><code>res.render() </code></strong>o <strong><code>res.send() </code></strong>para enviar algo al cliente.</li>
+              <li>Caso contrario no retornaremos nada y el cliente dará tiempo de espera agotado.</li>
+              <li>Si hacemos un <strong><code>next()</code></strong> no debemos hacer ningún <strong><code>res.render()</code></strong> o <strong><code>res.send()</code></strong>. Caso contrario las siguientes respuestas serán ignoradas por el cliente.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d11-imagen1.png" alt="" style="left: 6.684cm; top: 8.558cm; width: 14.633cm; height: 6.023cm">
+    </section>
+
+    <!-- ================= Diapositiva 12: Middlewares de uso común ================= -->
+    <section class="slide contenido" id="d12">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">Middlewares de uso común</h2>
+      <div class="cuerpo">
+        <ul class="n1 naranja" style="font-weight: bold; font-size: 18pt">
+          <li style="margin-top: 0.3cm; margin-bottom: 0.599cm">Seguridad:
+            <ul class="n2" style="margin-top: 0.599cm">
+              <li style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 16pt; margin-top: 0.3cm; margin-bottom: 0.599cm">basicauth-middleware, csurf, cookie-parser, express-session.</li>
+            </ul>
+          </li>
+          <li style="margin-top: 0.3cm; margin-bottom: 0.599cm">Archivos:
+            <ul class="n2" style="margin-top: 0.599cm">
+              <li style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 16pt; margin-top: 0.3cm; margin-bottom: 0.599cm">busboy, multiparty, formidable, multer.</li>
+            </ul>
+          </li>
+          <li style="margin-top: 0.3cm; margin-bottom: 0.599cm">Performance:
+            <ul class="n2" style="margin-top: 0.599cm">
+              <li style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 16pt; margin-top: 0.3cm; margin-bottom: 0.599cm">compression, response-time.</li>
+            </ul>
+          </li>
+          <li style="margin-top: 0.3cm; margin-bottom: 0.599cm">Rutas/Recursos:
+            <ul class="n2" style="margin-top: 0.599cm">
+              <li style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 16pt; margin-top: 0.3cm; margin-bottom: 0.599cm">static, serve-favicon, serve-index, vhost.</li>
+            </ul>
+          </li>
+          <li style="margin-top: 0.3cm; margin-bottom: 0.599cm">Debug/Dev:
+            <ul class="n2" style="margin-top: 0.599cm">
+              <li style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 16pt; margin-top: 0.3cm; margin-bottom: 0.599cm">method-override, errorhandler.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 13: Middlewares de uso común (2) ================= -->
+    <section class="slide contenido" id="d13">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">Middlewares de uso común (2)</h2>
+      <img class="imagen" src="img/d13-imagen1.png" alt="" style="left: 1.409cm; top: 1.493cm; width: 25.182cm; height: 13.218cm">
+    </section>
+
+    <!-- ================= Diapositiva 14: Mejores Prácticas - Versionado ================= -->
+    <section class="slide contenido" id="d14">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">Mejores Prácticas - Versionado</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 18pt">
+          <li>Como en toda aplicación de escritorio o móvil, en nuestra API habrá mejoras y nuevas funcionalidades.</li>
+          <li>Por tanto, es buena práctica <strong class="rojo"><em>versionar nuestra API</em></strong>.</li>
+          <li>Las ventajas son:
+            <ul class="n2" style="font-size: 18pt">
+              <li><strong class="naranja">Principal:</strong> podemos trabajar en nuevas características en una nueva versión mientras los clientes todavía usan la versión actual y los servicios no se verán invalidados ante cambios importantes.</li>
+              <li class="naranja" style="font-weight: bold">Secundarias:
+                <ul class="n3">
+                  <li>No obligamos a los clientes (aplicaciones web front-end o mobile) a utilizar la nueva versión de inmediato. Pueden usar la versión actual y migrar a la nueva versión les sea posible.</li>
+                  <li>Las versiones actual y nueva básicamente se ejecutan en paralelo y no se afectan entre sí.</li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+          <li>Sobre cómo aplicar el versionado existen varias opiniones: <a href="https://stackoverflow.com/questions/389169/best-practices-for-api-versioning" target="_blank" rel="noopener">https://stackoverflow.com/questions/389169/best-practices-for-api-versioning</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 15: Mejores Prácticas (2) ================= -->
+    <section class="slide contenido" id="d15">
+      <h2 class="titulo">Mejores Prácticas (2)</h2>
+      <div class="cuerpo">
+        <ul class="n1 naranja" style="font-weight: bold">
+          <li style="text-align: left">Nombres de Recurso en Plural
+            <ul class="n2">
+              <li>No debemos perder de vista que nuestra API será utilizada por humanos y debemos minimizar los malos entendidos o errores de interpretación.</li>
+              <li>Podemos imaginar que cada recurso es un contenedor de una colección de elementos: <strong>estudiantes, jugadores, automóviles</strong>, etc.</li>
+              <li>Nombrar los recursos en plural es una gran ventaja porque da a entender que se trata de una colección de elementos.</li>
+            </ul>
+          </li>
+          <li>Evitar nombres de Recurso con verbos
+            <ul class="n2">
+              <li style="font-weight: bold; font-family: var(--fuente-codigo)"><span style="font-weight: normal; font-family: var(--fuente-texto)">Evitar </span>buscarTodosJugadores<span style="font-weight: normal; font-family: var(--fuente-texto)">, </span>eliminarJugadorPorId</li>
+              <li>Dificultan la legibilidad y la búsqueda de las operaciones cuando el proyecto crece.</li>
+              <li>Evita usar verbos en URI, mayúsculas mixtas o extensiones como <strong><code>.json</code></strong>.</li>
+              <li>Usar guiones medios para separar palabras (<strong><code>car-invoice</code></strong> en lugar de <strong><code>carInvoice</code></strong> o <strong><code>car_invoice</code></strong>).</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 16: Mejores Prácticas (3) ================= -->
+    <section class="slide contenido" id="d16">
+      <h2 class="titulo">Mejores Prácticas (3)</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 16.9cm; height: 13.018cm">
+        <ul class="n1">
+          <li class="naranja" style="font-weight: bold">Aceptar y responder con información en formato JSON
+            <ul class="n2">
+              <li><strong class="naranja">JSON</strong> es un estándar de facto para las solicitudes y respuestas de una <strong class="naranja">API Rest</strong><span class="naranja">.</span></li>
+              <li>Si bien solemos asociar <strong class="naranja">JSON</strong> a <strong class="naranja">JavaScript</strong>, todos los lenguajes modernos tienen mecanismos para procesar datos en este formato.</li>
+              <li>Respecto de enviar datos en formato <strong class="naranja">JSON</strong> no hay mayores inconvenientes si usamos <strong><code>res.json() </code></strong>sin embargo, para procesar los datos vamos a necesitar utilizar algún <strong class="naranja">middleware</strong> como <strong><code>express.json().</code></strong></li>
+              <li>La estructura de respuestas <strong class="verde">JSON</strong> debe ser consistente. Por tanto, debemos adoptar un estilo unificado. Ejemplos: <u class="azul-puro"><a href="https://jsonapi.org/" target="_blank" rel="noopener">json:api</a></u>, Twitter, Facebook.
+                <p><br></p>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d16-imagen1.png" alt="" style="left: 0.762cm; top: 10.922cm; width: 6.725cm; height: 4.828cm">
+      <img class="imagen" src="img/d16-imagen2.png" alt="" style="left: 10.128cm; top: 10.92cm; width: 8.623cm; height: 4.066cm">
+      <img class="imagen" src="img/d16-imagen3.png" alt="" style="left: 20.257cm; top: 1.378cm; width: 6.912cm; height: 6.523cm">
+      <img class="imagen" src="img/d16-imagen4.png" alt="" style="left: 20.257cm; top: 7.62cm; width: 6.912cm; height: 7.172cm">
+    </section>
+
+    <!-- ================= Diapositiva 17: Mejores Prácticas (4) ================= -->
+    <section class="slide contenido" id="d17">
+      <h2 class="titulo">Mejores Prácticas (4)</h2>
+      <div class="cuerpo">
+        <ul class="n1 naranja" style="font-weight: bold; font-size: 16pt">
+          <li>Responder con códigos de error HTTP estándar
+            <ul class="n2" style="font-size: 16pt">
+              <li>Algunos ejemplos son:
+                <ul class="n3" style="font-size: 16pt">
+                  <li style="margin-bottom: 0.299cm">Código <strong><code>200</code></strong> - Status OK: Cuando hacemos una búsqueda utilizar</li>
+                  <li style="margin-bottom: 0.299cm">Código <strong><code>201</code></strong> – Creado: Cuando agregamos una entidad.</li>
+                  <li style="margin-bottom: 0.299cm">Código <strong><code>400</code></strong> – Error cliente: Cuando la solicitud del cliente es incorrecta.</li>
+                  <li style="margin-bottom: 0.299cm">Código <strong><code>500</code></strong> – Error interno del servidor.</li>
+                </ul>
+              </li>
+              <li>Lista completa: <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Status" target="_blank" rel="noopener">https://developer.mozilla.org/en-US/docs/Web/HTTP/Status</a></li>
+            </ul>
+          </li>
+          <li>Agrupar recursos lógicamente asociados:
+            <ul class="n2" style="font-size: 16pt">
+              <li>Cuando diseñamos la <strong class="naranja">API</strong>, puede haber casos en los que tengamos recursos asociados con otros.</li>
+              <li>Es una buena práctica agruparlos en un <strong class="naranja">endpoint</strong> y anidarlos correctamente.</li>
+              <li>Si se nos presenta el caso <strong><code>automoviles/:id/propietarios</code></strong> la mejor solución es crear un controlador aparte de <strong><code>automoviles</code></strong> para <strong><code>propietarios</code></strong> siendo buena práctica que las <strong class="verde">URLs</strong> queden anidadas.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d17-imagen1.png" alt="" style="left: 21.844cm; top: 0.378cm; width: 5.842cm; height: 4.956cm">
+    </section>
+
+    <!-- ================= Diapositiva 18: Mejores Prácticas (5) ================= -->
+    <section class="slide contenido" id="d18">
+      <h2 class="titulo">Mejores Prácticas (5)</h2>
+      <div class="cuerpo">
+        <ul class="n1 naranja" style="font-weight: bold">
+          <li>Integrar filtrado, paginación y ordenación
+            <ul class="n2">
+              <li>Si la cantidad de elementos con los que tenemos que tratar es muy grande probablemente debamos implementar una solución que permita:</li>
+              <li><strong class="naranja">Filtrar:</strong> es devolver un conjunto menor de elementos que el original según cumplan una condición.</li>
+              <li><strong class="naranja">Paginación:</strong> divide los elementos en múltiples "páginas" donde cada página sólo consta de un número limitado de elementos</li>
+              <li><strong class="naranja">Ordenación:</strong> es disponer los elementos en un orden según un criterio.</li>
+              <li>Las tres tareas son actividades en las que se desempeñan muy bien los motores de base de datos.</li>
+              <li>En general no las deberíamos hacer en <strong class="naranja">Node</strong><strong class="verde">. </strong>En el caso de <strong class="naranja">PostgreSQL</strong> podemos combinar <strong class="azul-puro"><code>SELECT</code></strong>, <strong class="azul-puro"><code>LIMIT</code></strong>, <strong class="azul-puro"><code>OFFSET</code></strong></li>
+            </ul>
+          </li>
+          <li>Buenas prácticas de seguridad
+            <ul class="n2">
+              <li>SSL</li>
+              <li>Autenticación / Autorización</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 19: Mejores Prácticas (6) ================= -->
+    <section class="slide contenido" id="d19">
+      <h2 class="titulo">Mejores Prácticas (6)</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li><strong class="naranja">Usar caché para mejorar la performance:</strong> El uso de caché puede mejorar significativamente el rendimiento y reducir la carga en la base de datos. En este sentido existen varias opciones:
+            <ul class="n2">
+              <li style="font-size: 13pt"><strong class="rojo"><em>Redis</em></strong>: se trata de una base de datos en memoria que utiliza almacenamiento basado en <strong class="rojo"><em>tablas de hashes </em></strong>(pares <strong class="rojo"><em>clave-valor</em></strong>). Opcionalmente permite persistir los datos siendo utilizada como una base de datos durable. Esta solución exige instalar <strong class="naranja">Redis</strong>.</li>
+              <li style="font-size: 12pt"><strong class="naranja">Caché en memoria:</strong> alternativa a <strong class="naranja">Redis</strong> utilizando paquetes como <strong><code>node-cache </code></strong>ó <strong><code>memory-cache</code></strong><code>,</code><strong><code> </code></strong>solución para aplicaciones pequeñas o de poco tráfico.</li>
+              <li style="font-size: 12pt"><strong class="naranja">Caché de rutas:</strong> middleware para cachear respuestas a nivel de rutas específicas. Usaremos  <strong><code>apicache</code></strong> para hacer esto fácilmente:</li>
+            </ul>
+          </li>
+        </ul>
+        <p class="azul-puro" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 10.5pt"><span class="tab">	</span> <span class="tab">	</span>import<span class="negro"> apicache </span>from <span class="naranja-claro">'apicache'</span><span class="negro">;</span></p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 10.5pt"><span class="azul-puro"><span class="tab">	</span></span> <span class="azul-puro"><span class="tab">	</span>let</span> cache = apicache.middleware;</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 10.5pt"><span class="tab">	</span> <span class="tab">	</span>app.get(<span class="naranja-claro">'/api/data'</span>, cache(<span class="naranja-claro">'5 minutes'</span>), (req, res) =&gt; {</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 10.5pt; color: #696969">&nbsp;&nbsp;<span class="negro"><span class="tab">		</span></span> <span class="negro"><span class="tab">	</span></span>// Lógica para manejar la solicitud</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 10.5pt"><span class="azul-puro"><span class="tab">		</span></span> <span class="azul-puro"><span class="tab">	</span>const</span> data = actors.findAll();</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 10.5pt"><span class="tab">		</span> <span class="tab">	</span>res.json(data);</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 10.5pt"><span class="tab">		</span>});</p>
+        <ul class="n1">
+          <li class="sin-vineta">
+            <ul class="n2">
+              <li style="font-size: 12pt"><strong class="naranja">Headers HTTP para cacheado en clientes:</strong> Indicamos al navegador del cliente que el recurso seguirá siendo el mismo por un lapso de tiempo por lo cual no es necesario volverlo a descargar.</li>
+            </ul>
+          </li>
+        </ul>
+        <p class="naranja-claro" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 10.5pt"><span class="negro"><span class="tab">	</span></span> <span class="negro"><span class="tab">	</span>res.set(</span>'Cache-Control'<span class="negro">, </span>'public, max-age=3600'<span class="negro">); </span><span class="gris">// 1 hora de cache en el cliente</span></p>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 20: Mejores Prácticas (7) ================= -->
+    <section class="slide contenido" id="d20">
+      <div class="forma" style="left: 2.806cm; top: 2.573cm; width: 24.041cm; height: 1.996cm; background: rgba(221, 221, 221, 0.50); border: 1px solid #808080"></div>
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">Mejores Prácticas (7)</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li class="naranja" style="font-weight: bold">Desacoplar el modelo interno de la base de datos de las respuestas HTTP:
+            <ul class="n2">
+              <li style="font-style: italic">Un <strong class="rojo">DTO</strong> es un objeto cuya única responsabilidad es transportar datos entre capas de una aplicación o entre cliente y servidor. No contiene lógica de negocio: solo estructura la información que se envía o recibe.</li>
+              <li>Al aplicar transformaciones vía <strong class="naranja">DTO</strong> podemos definir exactamente qué campos se exponen al exterior.</li>
+              <li>Esto nos permite separar el contrato de la API de la estructura de la base de datos.</li>
+              <li>Por tanto, podemos cambiar la Base de Datos (definición de las tablas / columnas) sin romper el frontend.</li>
+              <li>Mejoran la seguridad.</li>
+              <li>Facilitan el mantenimiento y la escalabilidad.</li>
+              <li>Es importante tener en cuenta:
+                <ul class="n3" style="font-size: 14pt">
+                  <li>DTO no valida, solo adapta datos.</li>
+                  <li>Las capas de servicio y acceso a datos no deben conocer la API.</li>
+                  <li><strong class="rojo">Separar responsabilidades</strong> evita código acoplado y difícil de mantener.</li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 21: Mejores Prácticas (9) ================= -->
+    <section class="slide contenido" id="d21">
+      <h2 class="titulo">Mejores Prácticas (9)</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li class="naranja" style="font-weight: bold">Documentar la API:
+            <ul class="n2">
+              <li>Es fundamental porque brinda a los desarrolladores una guía clara de uso.</li>
+              <li>Debe detallar endpoints disponibles, parámetros, formatos de entrada y salida, y posibles errores.</li>
+              <li>Facilita la integración rápida, reduce malentendidos, mejora el mantenimiento y asegura que distintos equipos o aplicaciones puedan interactuar con la API de manera consistente y eficiente.</li>
+              <li><strong class="rojo">OpenAPI</strong> es una especificación para describir <strong class="naranja">APIs REST</strong>.
+                <ul class="n3" style="font-size: 15pt">
+                  <li>Define cómo éstas deben ser estructuradas y documentadas, lo que permite entender, probar y consumir una <strong class="naranja">API</strong> de manera estándar, sin tener que revisar el código fuente o la implementación.</li>
+                  <li>Una <strong class="naranja">API</strong> descrita con <strong class="naranja">OpenAPI</strong> tiene una estructura que incluye endpoints, métodos HTTP (<strong><code>GET, POST, PUT, DELETE</code></strong>, etc.), parámetros, respuestas, y cualquier otra información relevante.</li>
+                  <li>La especificación <strong class="naranja">OpenAPI</strong> permite definir las <strong class="naranja">APIs</strong> en un archivo (en formato JSON o YAML), lo que facilita su lectura y comprensión. La versión más utilizada es <strong class="naranja">OpenAPI 3.x.</strong></li>
+                  <li><strong class="rojo">Swagger</strong> fue el proyecto original que implementó una especificación para describir <strong class="naranja">APIs REST</strong>, la cual más tarde se convirtió en <strong class="naranja">OpenAPI</strong>.</li>
+                  <li>Hoy en día, <strong class="naranja">Swagger</strong> se refiere a un conjunto de herramientas para trabajar con la especificación <strong class="naranja">OpenAPI</strong>.  Alternativa <strong class="naranja">Redoc</strong>: <a href="https://redocly.com/redoc" target="_blank" rel="noopener">https://redocly.com/redoc</a></li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 22: Cuestiones de Seguridad ================= -->
+    <section class="slide contenido" id="d22">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">Cuestiones de Seguridad</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 18pt">
+          <li>Autenticación / Autorización.</li>
+          <li>Expiración de Tokens.</li>
+          <li>Inyección SQL / NoSQL.</li>
+          <li>Validación de datos de entrada <strong><code>(express-validator)</code></strong>.</li>
+          <li>Validar tipos de contenido de las solicitudes.</li>
+          <li>Establecer el tamaño máximo de solicitudes.
+            <ul class="n2">
+              <li style="font-size: 18pt; margin-bottom: 0.374cm">Tomar precauciones contra los ataques de fuerza bruta <strong><code>(express-bouncer)</code></strong></li>
+            </ul>
+          </li>
+          <li>Dejar registro de la actividad de la API. <strong><code>(morgan + winston o pino / pino-http)</code></strong></li>
+          <li>Usar encabezados HTTP que aumenten la seguridad <strong><code>(helmet)</code></strong>.</li>
+          <li>CORS.</li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d22-imagen1.jpg" alt="" style="left: 20.574cm; top: 1.423cm; width: 7.062cm; height: 4.165cm">
+    </section>
+
+    <!-- ================= Diapositiva 23: Helmet ================= -->
+    <section class="slide contenido" id="d23">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">Helmet</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 18pt">
+          <li><strong class="rojo"><em>Helmet</em></strong> es un paquete de seguridad fundamental para aplicaciones desarrolladas en Node.js con Express. Funciona como un middleware que ayuda a nuestra API.
+            <ul class="n2" style="font-size: 18pt">
+              <li>Por defecto, cuando un servidor <strong style="color: #00a933">Express</strong> responde a una solicitud HTTP, revela información técnica innecesaria (como el framework que utilizas) y deja la aplicación vulnerable a ataques web comunes basados en la manipulación del navegador.</li>
+              <li><strong style="color: #00a933">Helmet</strong> soluciona esto inyectando y configurando cabeceras de seguridad HTTP estándar sin necesidad de configurar manualmente una por una.</li>
+            </ul>
+          </li>
+          <li>Algunas de las configuraciones más importantes son:
+            <ul class="n2" style="font-size: 16pt">
+              <li><strong><code>helmet.contentSecurityPolicy(): </code></strong>restringe qué recursos (scripts, estilos, imágenes) puede cargar el navegador.  Previene inyecciones de JavaScript (Cross-Site Scripting).</li>
+              <li><strong><code>helmet.xssFilter():</code></strong> Activa el filtro XSS básico del navegador.</li>
+              <li><strong><code>helmet.frameguard():</code></strong> Envía la cabecera <strong><code>X-Frame-Options</code></strong> para evitar que la aplicación se cargue dentro de un <strong class="azul-puro"><code>&lt;iframe&gt;</code></strong> (Clickjacking).</li>
+              <li><strong><code>helmet.noSniff(): </code></strong>Previene que el navegador intente adivinar el tipo de archivo (MIME sniffing).</li>
+              <li style="font-weight: bold; font-family: var(--fuente-codigo)">helmet.hidePoweredBy():<span style="font-weight: normal; font-family: var(--fuente-texto)"> Elimina la cabecera </span>X-Powered-By: Express.</li>
+              <li style="font-weight: bold; font-family: var(--fuente-codigo)">helmet.hsts():<span style="font-weight: normal; font-family: var(--fuente-texto)"> Fuerza a los navegadores a usar HTTPS con </span>HTTP Strict Transport Security<span style="font-weight: normal; font-family: var(--fuente-texto)">.</span></li>
+              <li><strong><code>helmet.dnsPrefetchControl():</code></strong> Controla el DNS prefetching para reducir exposición de información.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 24: CORS - Cross-Origin Resource Sharing ================= -->
+    <section class="slide contenido" id="d24">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">CORS - Cross-Origin Resource Sharing</h2>
+      <img class="imagen" src="img/d24-imagen1.png" alt="" style="left: 11.417cm; top: 7.71cm; width: 15.676cm; height: 7.052cm">
+      <img class="imagen" src="img/d24-imagen2.png" alt="" style="left: 1.575cm; top: 1.698cm; width: 15.026cm; height: 9.604cm">
+      <img class="imagen" src="img/d24-imagen3.png" alt="" style="left: 16.801cm; top: 1.698cm; width: 11.068cm; height: 5.307cm">
+    </section>
+
+    <!-- ================= Diapositiva 25: CORS - Cross-Origin Resource Sharing ================= -->
+    <section class="slide contenido" id="d25">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">CORS - Cross-Origin Resource Sharing</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li><strong class="rojo"><em>Cross-Origin Resource Sharing (CORS)</em></strong> es un mecanismo basado en <strong class="naranja">encabezados</strong> <strong class="naranja">HTTP</strong> que permite a un servidor indicar cualquier origen (dominio, esquema o puerto)<strong> distinto del suyo</strong> desde el cual <strong>un navegador debería permitir la carga de recursos</strong>.</li>
+          <li>Por ejemplo: el código <strong class="naranja">JavaScript</strong> de front-end descargado desde <strong><code>https://domain-a.com </code></strong>usa <strong><code>fetch</code></strong> para realizar una solicitud de<strong><code> https://domain-b.com/data.json</code></strong>.</li>
+          <li>Por razones de seguridad, los navegadores restringen las <strong class="naranja">solicitudes HTTP</strong> de origen cruzado iniciadas desde scripts. Por ejemplo, <strong class="naranja">XMLHttpRequest</strong> y <strong class="naranja">Fetch API</strong> siguen la política del mismo origen.</li>
+          <li>Esto significa que una aplicación web que utiliza esas API solo puede solicitar recursos del mismo origen desde el que se cargó la aplicación, a menos que la respuesta de otros orígenes incluya los encabezados <strong>CORS </strong>correctos.</li>
+          <li class="naranja" style="font-weight: bold">¿Qué solicitudes utilizan CORS?
+            <ul class="n2">
+              <li>Este estándar de uso compartido entre orígenes puede permitir solicitudes <strong class="naranja">HTTP</strong> entre orígenes para:</li>
+              <li>Invocaciones de las API <strong class="naranja">XMLHttpRequest</strong> o <strong class="naranja">Fetch</strong>, como se analizó anteriormente.</li>
+              <li>Fuentes web (para el uso de fuentes entre dominios en <strong><code>@font-face </code></strong>dentro de <strong class="naranja">CSS</strong>).</li>
+              <li>Texturas <strong class="naranja">WebGL</strong><span class="naranja">.</span></li>
+              <li>Imágenes/frames de vídeo dibujados en un <strong><code>canvas</code></strong> usando <strong><code>drawImage()</code></strong>.</li>
+              <li>Formas CSS a partir de imágenes.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 26: CORS - Cross-Origin Resource Sharing (2) ================= -->
+    <section class="slide contenido" id="d26">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">CORS - Cross-Origin Resource Sharing (2)</h2>
+      <img class="imagen" src="img/d26-imagen1.png" alt="" style="left: 3.91cm; top: 1.771cm; width: 20.181cm; height: 13.092cm">
+    </section>
+
+    <!-- ================= Diapositiva 27: Bibliografía ================= -->
+    <section class="slide contenido" id="d27">
+      <h2 class="titulo">Bibliografía</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.814cm; width: 25.199cm; height: 13.018cm">
+        <ul class="n1" style="font-size: 22pt">
+          <li><strong class="naranja">Libro:</strong> Randy Connolly, Ricardo Hoar. <strong><em>“Fundamentals of Web Development, Global Edition”</em></strong><em>. </em>3era Edition. Ed. Pearson. 2022.</li>
+          <li><strong class="naranja">Libro:</strong> Ethan Brown. <strong><em>"Web Development with Node and Express"</em></strong>. O’Reilly Media, Inc. 2020.</li>
+          <li><strong class="naranja">Libro:</strong> Simon Holmes, Clive Harber. <strong><em>"Getting MEAN"</em></strong>. 2da Edición. Manning. 2019.</li>
+          <li><strong class="naranja">Libro</strong><span class="naranja">:</span> Luke Welling, Laura Thomson. <strong><em>“PHP and MySQL Web Development”</em></strong>. 5Ta Edición. Addison-Wesley. 2016.</li>
+          <li><strong class="naranja">Web</strong><span class="naranja">:</span> Lokesh Gupta. <strong><em>“REST Architectural Constraints”</em></strong>. REST API Tutorial. <u><a href="https://restfulapi.net/rest-architectural-constraints/" target="_blank" rel="noopener">Enlace</a></u></li>
+          <li style="font-weight: bold; font-style: italic"><span class="naranja" style="font-style: normal">Web</span><span class="naranja" style="font-weight: normal; font-style: normal">:</span><span style="font-weight: normal; font-style: normal"> Jean-Marc Möckel. </span>“REST API Design Best Practices Handbook – How to Build a REST API with JavaScript, Node.js, and Express.js”<span style="font-weight: normal; font-style: normal">. FreeCodeCamp. </span><u style="font-weight: normal; font-style: normal"><a href="https://www.freecodecamp.org/news/rest-api-design-best-practices-build-a-rest-api/" target="_blank" rel="noopener">Enlace</a></u></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 28: Bibliografía (2) ================= -->
+    <section class="slide contenido" id="d28">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">Bibliografía (2)</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 22pt">
+          <li style="font-weight: bold; font-style: italic"><span class="naranja" style="font-style: normal">Web:</span> <span style="font-weight: normal; font-style: normal">Diogo Souza. </span>“Documenting your Express API with Swagger”<span style="font-weight: normal; font-style: normal">. LogRocket. </span><u style="font-weight: normal; font-style: normal"><a href="https://blog.logrocket.com/documenting-express-js-api-swagger/" target="_blank" rel="noopener">Enlace</a></u></li>
+          <li style="font-weight: bold; font-style: italic"><span class="naranja" style="font-style: normal">Web:</span> <span style="font-weight: normal; font-style: normal">Lucila Armentano.</span> “Buenas prácticas para el Diseño de una API RESTful Pragmática”<span style="font-weight: normal; font-style: normal">. El Baúl del programador. </span><u style="font-weight: normal; font-style: normal"><a href="https://elbauldelprogramador.com/buenas-practicas-para-el-diseno-de-una-api-restful-pragmatica/" target="_blank" rel="noopener">Enlace</a></u><span style="font-weight: normal; font-style: normal">.</span></li>
+          <li><strong class="naranja">Web:</strong><strong class="naranja" style="font-size: 15pt"> </strong><strong><em>“REST Security Cheat Sheet”</em></strong>. OWASP Cheat Sheet Series. <u><a href="https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html" target="_blank" rel="noopener">Enlace</a></u>.</li>
+          <li><strong class="naranja">Web:</strong><strong class="naranja" style="font-size: 15pt"> </strong><strong><em>“Nodejs Security”</em></strong>. OWASP Cheat Sheet Series. <u><a href="https://cheatsheetseries.owasp.org/cheatsheets/Nodejs_Security_Cheat_Sheet.html" target="_blank" rel="noopener">Enlace</a></u>.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

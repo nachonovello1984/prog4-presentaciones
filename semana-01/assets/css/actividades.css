@@ -1,0 +1,124 @@
+/* =====================================================================
+   Programación IV - Diapositivas de actividad (preguntas de comprensión)
+   Se usa junto con presentacion.css.
+   ===================================================================== */
+
+.actividad.contenido::before {
+  /* barra de título con un borde naranja para distinguir las actividades */
+  border-bottom-color: var(--naranja);
+}
+
+.cuestionario {
+  left: 1.2cm;
+  top: 1.65cm;
+  width: 25.6cm;
+  height: 13.2cm;
+  display: flex;
+  flex-direction: column;
+  gap: .2cm;
+  font-size: 11pt;
+}
+
+.cuestionario .consigna {
+  margin: 0;
+  color: var(--gris);
+  font-style: italic;
+}
+
+/* Cuatro preguntas en una grilla de 2 x 2 */
+.cuestionario .preguntas {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: .3cm;
+  counter-reset: pregunta;
+}
+
+.pregunta {
+  counter-increment: pregunta;
+  padding: .25cm .35cm !important;
+  background: #f4f7fb;
+  border: 1px solid #d8dee6;
+  border-left: .12cm solid var(--naranja);
+  border-radius: .12cm;
+  overflow: auto;
+}
+.pregunta::before { content: none !important; }
+
+.pregunta .enunciado {
+  margin: 0 0 .15cm;
+  font-weight: bold;
+  color: var(--azul-1);
+}
+.pregunta .enunciado::before {
+  content: counter(pregunta) ". ";
+  color: var(--naranja);
+}
+
+.opciones {
+  display: flex;
+  flex-direction: column;
+  gap: .1cm;
+}
+.opciones li { padding: 0 !important; }
+.opciones li::before { content: none !important; }
+
+.opciones button {
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  font-size: 10.5pt;
+  line-height: 1.2;
+  color: #000;
+  background: #fff;
+  border: 1px solid #c5cfdb;
+  border-radius: .1cm;
+  padding: .1cm .2cm;
+  cursor: pointer;
+}
+.opciones button:hover:not(:disabled) { border-color: var(--naranja); background: #fff7ef; }
+.opciones button:disabled { cursor: default; }
+.opciones button.correcta   { background: #e3f4e6; border-color: var(--verde); color: #0b4d16; font-weight: bold; }
+.opciones button.incorrecta { background: #fbe4e3; border-color: var(--rojo); color: #7a1311; text-decoration: line-through; }
+
+.pregunta .explicacion {
+  display: none;
+  margin: .15cm 0 0;
+  font-size: 10pt;
+  color: #333;
+}
+.pregunta.respondida .explicacion { display: block; }
+.pregunta.bien .explicacion::before { content: "✔ Correcto. "; color: var(--verde); font-weight: bold; }
+.pregunta.mal  .explicacion::before { content: "✘ Incorrecto. "; color: var(--rojo); font-weight: bold; }
+
+.cuestionario .resultado {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: .4cm;
+  min-height: .7cm;
+  font-weight: bold;
+  color: var(--azul-1);
+}
+.cuestionario .resultado button {
+  font: inherit;
+  font-weight: normal;
+  font-size: 10pt;
+  background: var(--azul-1);
+  color: #fff;
+  border: 0;
+  border-radius: .1cm;
+  padding: .1cm .35cm;
+  cursor: pointer;
+}
+.cuestionario .resultado button:hover { background: var(--naranja); }
+
+/* Al imprimir se marcan las respuestas correctas */
+@media print {
+  .pregunta .explicacion { display: block; }
+  .pregunta[data-correcta="1"] .opciones li:nth-child(1) button,
+  .pregunta[data-correcta="2"] .opciones li:nth-child(2) button,
+  .pregunta[data-correcta="3"] .opciones li:nth-child(3) button,
+  .pregunta[data-correcta="4"] .opciones li:nth-child(4) button { background: #e3f4e6; border-color: var(--verde); font-weight: bold; }
+}

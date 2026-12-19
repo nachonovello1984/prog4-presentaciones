@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SD 03 - Virtualización (con actividades)</title>
+  <link rel="stylesheet" href="../assets/css/presentacion.css">
+  <link rel="stylesheet" href="../assets/css/actividades.css">
+  <script src="../assets/js/actividades.js" defer></script>
+  <script src="../assets/js/presentacion.js" defer></script>
+</head>
+<body data-pie="2026 – Primer Cuatrimestre" data-curso="Programación IV">
+  <main class="presentacion">
+
+    <!-- ================= Diapositiva 1: Sistemas Distribuidos ================= -->
+    <section class="slide portada" id="d1">
+      <h1 class="titulo">Sistemas Distribuidos</h1>
+      <div class="subtitulo">
+        <p style="font-weight: bold; font-size: 20pt"><br></p>
+        <p style="font-weight: bold; font-size: 20pt">Virtualización</p>
+        <p>Licenciatura en Sistemas</p>
+        <p>Facultad de Ciencias de la Administración - Universidad Nacional de Entre Ríos</p>
+        <p style="font-size: 20pt"><br></p>
+      </div>
+      <img class="imagen" src="../assets/img/logo-uner.png" alt="" style="left: 0.762cm; top: 0.641cm; width: 12.786cm; height: 4.068cm">
+    </section>
+
+    <!-- ================= Diapositiva 2: Objetivos de la clase ================= -->
+    <section class="slide contenido" id="d2">
+      <h2 class="titulo">Objetivos de la clase</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.514cm; width: 25.016cm; height: 13.145cm">
+        <ul class="n1" style="font-weight: bold; font-size: 24pt">
+          <li>Objetivos
+            <ul class="n2" style="font-size: 20pt">
+              <li>Conocer las características fundamentales de las estructuras de datos no lineales: listas, pilas y colas, árboles, mapeos, conjuntos y grafos.</li>
+              <li>Comprender las implementaciones y usos de cada tipo de estructura</li>
+            </ul>
+          </li>
+          <li>Temas a desarrollar:
+            <ul class="n2" style="font-size: 20pt">
+              <li style="color: #ffb6c1">Fundamentos, modelos arquitectónicos y <span style="color: #ff69b4">virtualización</span><span style="color: #ee82ee">.</span></li>
+              <li>Comunicación mediante IPC, RPC y MOM.</li>
+              <li>Coordinación, relojes lógicos y algoritmos de consenso.</li>
+              <li>Escalabilidad, teorema CAP y MapReduce para Big Data.</li>
+              <li>Arquitecturas Cloud y sistemas de tiempo real.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 3: Virtualización ================= -->
+    <section class="slide contenido" id="d3">
+      <img class="imagen" src="img/d03-imagen1.png" alt="" style="left: 16.973cm; top: 8.645cm; width: 10.754cm; height: 6.3cm">
+      <div class="forma" style="left: 1.12cm; top: 1.554cm; width: 25.783cm; height: 2.048cm; background: rgba(142, 134, 174, 0.50); border: 1px solid #303f9f"></div>
+      <h2 class="titulo">Virtualización</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li style="font-style: italic">La <strong class="rojo">virtualización</strong> es un concepto fundamental en los sistemas distribuidos que consiste en proporcionar una emulación del hardware para permitir que múltiples máquinas virtuales (y, por tanto, múltiples sistemas operativos) coexistan en una misma computadora física.</li>
+          <li>Esta tecnología ha reemplazado enfoques anteriores en el diseño de sistemas operativos al permitir una independencia real de los recursos físicos y una mayor seguridad en el acceso.</li>
+          <li>La <strong style="color: #303f9f">virtualización</strong> busca ofrecer múltiples "imágenes de hardware virtual" sobre una arquitectura física única, donde cada máquina virtual ejecuta su propia instancia de un sistema operativo.</li>
+          <li>En la materia, la <strong style="color: #303f9f">virtualización</strong> no es un fin en sí mismo, sino una respuesta a nuevas necesidades:
+            <ul class="n2">
+              <li style="margin-bottom: 0.374cm">Ejecutar muchos sistemas distintos sobre el mismo hardware.</li>
+              <li>Aislar fallos (que una app no rompa todo).</li>
+              <li>Escalar servicios de forma dinámica.</li>
+              <li>Mejorar seguridad y control de recursos.</li>
+            </ul>
+          </li>
+          <li>Esto encaja con todos conceptos clave de sistemas distribuidos:
+            <ul class="n2">
+              <li>Escalabilidad.</li>
+              <li>Elasticidad.</li>
+              <li>Tolerancia a fallos.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 4: El rol del Hypervisor ================= -->
+    <section class="slide contenido" id="d4">
+      <h2 class="titulo">El rol del Hypervisor</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 24.941cm; height: 13.018cm">
+        <ul class="n1">
+          <li>Este proceso es gestionado por una capa delgada de software conocida como monitor de máquina virtual (VMM) o hypervisor.</li>
+          <li>El hypervisor es central en esta arquitectura y cumple los siguientes objetivos:
+            <ul class="n2">
+              <li><strong style="color: #303f9f">Multiplexación: </strong>Asigna y divide los procesadores físicos y otros recursos entre todas las máquinas virtuales soportadas,.</li>
+              <li><strong style="color: #303f9f">Aislamiento:</strong> Garantiza una protección robusta entre las distintas máquinas virtuales para que el fallo o la actividad de una no afecte a las demás,.</li>
+              <li><strong style="color: #303f9f">Interfaz de hardware: </strong>Proporciona a las máquinas virtuales una interfaz basada de forma cercana en la arquitectura física subyacente.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d04-imagen1.png" alt="" style="left: 18.02cm; top: 8.393cm; width: 9.584cm; height: 6.131cm">
+    </section>
+
+    <!-- ================= Diapositiva 5: Tipos y enfoques de virtualización ================= -->
+    <section class="slide contenido" id="d5">
+      <h2 class="titulo">Tipos y enfoques de virtualización</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 18pt">
+          <li>Se distinguen diversas implementaciones según la relación con el hardware y el software:
+            <ul class="n2" style="font-size: 18pt">
+              <li><strong style="color: #303f9f">Virtualización completa (Full virtualization)</strong>: El hypervisor ofrece una interfaz idéntica al hardware físico, permitiendo que sistemas operativos existentes funcionen sin modificaciones.</li>
+              <li><strong style="color: #303f9f">Paravirtualización:</strong> Se presenta una interfaz modificada para mejorar el rendimiento, lo que requiere adaptar el sistema operativo invitado para que utilice "hypercalls" en lugar de ciertas instrucciones sensibles.</li>
+            </ul>
+          </li>
+          <li style="font-weight: bold; color: #303f9f">Virtualización por tipo de despliegue:
+            <ul class="n2" style="font-size: 18pt">
+              <li><strong style="color: #303f9f">Bare Metal:</strong> El hypervisor corre directamente sobre el hardware físico. Ej.: VMware ESXI, Xen, KVM.</li>
+              <li><strong style="color: #303f9f">Hosted (Alojada):</strong> El hypervisor se ejecuta sobre un sistema operativo anfitrión (Host OS). Ej.: VirtualBox, VMware Workstation.</li>
+              <li><strong style="color: #303f9f">Contenedores:</strong> A diferencia de las máquinas virtuales, los contenedores funcionan sobre un motor de contenedores en el SO host, aislando aplicaciones pero compartiendo el mismo núcleo del sistema. Ej.: Docker</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 6: Hypervisor ================= -->
+    <section class="slide contenido" id="d6">
+      <h2 class="titulo">Hypervisor</h2>
+      <img class="imagen" src="img/d06-imagen1.png" alt="" style="left: 2.914cm; top: 4.075cm; width: 22.172cm; height: 8.591cm">
+    </section>
+
+    <!-- ================= Actividad 1: Virtualización e hipervisor ================= -->
+    <section class="slide contenido actividad" id="actividad-1">
+      <h2 class="titulo">Actividad 1 · Virtualización e hipervisor</h2>
+      <div class="cuestionario">
+        <p class="consigna">Respondé las 4 preguntas: al elegir una opción vas a ver si es correcta y por qué.</p>
+        <ol class="preguntas">
+          <li class="pregunta" data-correcta="1">
+            <p class="enunciado">¿Qué permite la virtualización?</p>
+            <ol class="opciones">
+              <li><button type="button">Que varias máquinas virtuales coexistan en una misma computadora física</button></li>
+              <li><button type="button">Que un programa use varios hilos</button></li>
+              <li><button type="button">Conectar dos redes</button></li>
+            </ol>
+            <p class="explicacion">Emula el hardware para ejecutar múltiples sistemas sobre una arquitectura física.</p>
+          </li>
+          <li class="pregunta" data-correcta="2">
+            <p class="enunciado">¿Qué hace el hipervisor (VMM)?</p>
+            <ol class="opciones">
+              <li><button type="button">Compila el código de las aplicaciones</button></li>
+              <li><button type="button">Gestiona y reparte los recursos físicos entre las máquinas virtuales</button></li>
+              <li><button type="button">Reemplaza a la red</button></li>
+            </ol>
+            <p class="explicacion">Sus objetivos son multiplexación, aislamiento e interfaz de hardware.</p>
+          </li>
+          <li class="pregunta" data-correcta="3">
+            <p class="enunciado">¿En qué tipo de despliegue el hipervisor corre directamente sobre el hardware?</p>
+            <ol class="opciones">
+              <li><button type="button">Hosted</button></li>
+              <li><button type="button">Contenedores</button></li>
+              <li><button type="button">Bare metal</button></li>
+            </ol>
+            <p class="explicacion">Ej.: VMware ESXi, Xen, KVM. En hosted corre sobre un SO anfitrión, como VirtualBox.</p>
+          </li>
+          <li class="pregunta" data-correcta="1">
+            <p class="enunciado">¿Qué diferencia a los contenedores de las máquinas virtuales?</p>
+            <ol class="opciones">
+              <li><button type="button">Comparten el núcleo del SO anfitrión</button></li>
+              <li><button type="button">Cada uno tiene su propio SO invitado</button></li>
+              <li><button type="button">Necesitan un hipervisor bare metal</button></li>
+            </ol>
+            <p class="explicacion">Por eso son mucho más livianos.</p>
+          </li>
+        </ol>
+        <p class="resultado"></p>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 7: Docker ================= -->
+    <section class="slide contenido" id="d7">
+      <img class="imagen" src="img/d07-imagen1.png" alt="" style="left: 21.594cm; top: 4.297cm; width: 6.258cm; height: 4.876cm">
+      <h2 class="titulo">Docker</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li><strong style="color: #303f9f">Docker</strong> es una tecnología de virtualización basada en contenedores que fue desarrollada en el lenguaje <strong>Golang</strong>. Su primera versión estable en el año 2013.</li>
+          <li>A diferencia de las máquinas virtuales, los contenedores no requieren un sistema operativo invitado completo, ya que comparten el núcleo (kernel) del sistema operativo anfitrión, lo que los hace mucho más ligeros y eficientes.</li>
+          <li>Todos los containers:
+            <ul class="n2">
+              <li>Comparten el núcleo del host.</li>
+              <li>Están aislados entre sí.</li>
+              <li>Son muchísimo más livianos.</li>
+            </ul>
+          </li>
+          <li>El funcionamiento de <strong style="color: #303f9f">Docker</strong> se apoya en características específicas del kernel de Linux:
+            <ul class="n2">
+              <li><strong style="color: #303f9f">Namespaces</strong> para el aislamiento de recursos (red, procesos, IDs de usuario). Cada container tiene su propia IP, stack TCP/IP y puertos.</li>
+              <li><strong style="color: #303f9f">Cgroups</strong> para la seguridad y la administración de recursos. Se configura máxima RAM, uso de procesador, etc.</li>
+              <li>Emplea <strong style="color: #303f9f">Union Mount </strong>que permite ver múltiples directorios como si fueran uno solo.</li>
+            </ul>
+          </li>
+          <li>Debido a su versatilidad, <strong style="color: #303f9f">Docker</strong> ha logrado una rápida adopción industrial y es soportado por las principales plataformas de nube como <strong style="color: #303f9f">AWS, GCP, Azure</strong> y orquestadores como <strong style="color: #303f9f">Kubernetes</strong>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 8: Docker - Componentes ================= -->
+    <section class="slide contenido" id="d8">
+      <h2 class="titulo">Docker - Componentes</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 24.97cm; height: 13.018cm">
+        <ul class="n1">
+          <li>Para operar, <strong style="color: #303f9f">Docker</strong> se estructura en varios componentes y conceptos clave:</li>
+          <li><strong style="color: #303f9f">Docker Engine</strong><span style="color: #303f9f">:</span> Incluye el <strong>Docker Daemon</strong>, que maneja todos los recursos, y una <strong>API Rest</strong> sumamente flexible que permite crear nuevos clientes con funcionalidades específicas.</li>
+          <li><strong style="color: #303f9f">Docker CLI: </strong>provee acceso REST API a través de unix socket. Dispone de gran cantidad de comandos.</li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d08-imagen1.png" alt="" style="left: 6.33cm; top: 5.501cm; width: 15.341cm; height: 8.963cm">
+    </section>
+
+    <!-- ================= Diapositiva 9: Docker - Conceptos ================= -->
+    <section class="slide contenido" id="d9">
+      <h2 class="titulo">Docker - Conceptos</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li><strong style="color: #303f9f">Dockerfile</strong>: Es una secuencia de comandos utilizada para generar imágenes, donde cada instrucción agrega una nueva capa (Layer).</li>
+          <li><strong style="color: #303f9f">Image</strong><strong>: </strong>Son bloques estáticos e inmutables construidos a través de los <strong>Dockerfiles</strong>, que pueden basarse en diversas distribuciones de Linux.</li>
+          <li><strong style="color: #303f9f">Container</strong><strong>:</strong> Es la ejecución de una imagen; una vez que el comando de ejecución termina, el contenedor deja de existir.</li>
+          <li><strong style="color: #303f9f">Volume</strong><strong>: </strong>Dado que los contenedores no proveen persistencia por sí mismos, se utilizan volúmenes para compartir directorios con el sistema anfitrión y así dar persistencia a las aplicaciones.</li>
+          <li>Para la gestión de sistemas más complejos, existe <strong>Docker Compose</strong>, una herramienta que permite la administración de múltiples contenedores de forma intuitiva mediante archivos de configuración YAML.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 10: Docker – Flujo de trabajo ================= -->
+    <section class="slide contenido" id="d10">
+      <img class="imagen" src="img/d10-imagen1.png" alt="" style="left: 4.305cm; top: 2.454cm; width: 20.319cm; height: 11.085cm">
+      <h2 class="titulo">Docker – Flujo de trabajo</h2>
+    </section>
+
+    <!-- ================= Actividad 2: Docker ================= -->
+    <section class="slide contenido actividad" id="actividad-2">
+      <h2 class="titulo">Actividad 2 · Docker</h2>
+      <div class="cuestionario">
+        <p class="consigna">Respondé las 4 preguntas: al elegir una opción vas a ver si es correcta y por qué.</p>
+        <ol class="preguntas">
+          <li class="pregunta" data-correcta="2">
+            <p class="enunciado">¿Qué componente de Docker gestiona contenedores, imágenes y volúmenes?</p>
+            <ol class="opciones">
+              <li><button type="button">Docker CLI</button></li>
+              <li><button type="button">Docker Daemon (Docker Engine)</button></li>
+              <li><button type="button">Docker Hub</button></li>
+            </ol>
+            <p class="explicacion">La CLI le habla al daemon a través de su API REST.</p>
+          </li>
+          <li class="pregunta" data-correcta="1">
+            <p class="enunciado">¿Qué es una imagen de Docker?</p>
+            <ol class="opciones">
+              <li><button type="button">Un bloque estático e inmutable construido a partir de un Dockerfile</button></li>
+              <li><button type="button">Un contenedor en ejecución</button></li>
+              <li><button type="button">Un volumen de datos</button></li>
+            </ol>
+            <p class="explicacion">Cada instrucción del Dockerfile agrega una capa.</p>
+          </li>
+          <li class="pregunta" data-correcta="3">
+            <p class="enunciado">¿Para qué se usan los volúmenes?</p>
+            <ol class="opciones">
+              <li><button type="button">Para acelerar la red</button></li>
+              <li><button type="button">Para limitar la memoria</button></li>
+              <li><button type="button">Para persistir datos, ya que los contenedores no lo hacen</button></li>
+            </ol>
+            <p class="explicacion">Comparten directorios con el anfitrión.</p>
+          </li>
+          <li class="pregunta" data-correcta="2">
+            <p class="enunciado">¿Qué característica del kernel de Linux aísla los recursos de un contenedor?</p>
+            <ol class="opciones">
+              <li><button type="button">Union Mount</button></li>
+              <li><button type="button">Namespaces</button></li>
+              <li><button type="button">Swap</button></li>
+            </ol>
+            <p class="explicacion">Los cgroups limitan los recursos y Union Mount combina directorios.</p>
+          </li>
+        </ol>
+        <p class="resultado"></p>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 11:  ================= -->
+    <section class="slide contenido" id="d11">
+      <h2 class="titulo"></h2>
+    </section>
+
+    <!-- ================= Diapositiva 12: Dockerfile - Ejemplo ================= -->
+    <section class="slide contenido" id="d12">
+      <h2 class="titulo">Dockerfile - Ejemplo</h2>
+      <img class="imagen" src="img/d12-imagen1.png" alt="" style="left: 1.334cm; top: 1.714cm; width: 9.261cm; height: 5.561cm">
+      <img class="imagen" src="img/d12-imagen2.png" alt="" style="left: 11.225cm; top: 1.714cm; width: 15.374cm; height: 11.788cm">
+    </section>
+
+    <!-- ================= Diapositiva 13: Docker Compose ================= -->
+    <section class="slide contenido" id="d13">
+      <h2 class="titulo">Docker Compose</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li><strong style="color: #303f9f">Docker</strong> <strong style="color: #303f9f">Compose</strong> es una herramienta desarrollada en <strong style="color: #303f9f">Python</strong>
+            <ul class="n2">
+              <li>Permite definir sistemas completos.</li>
+              <li>Administración de múltiples containers por defecto en una misma red.</li>
+              <li>Dependencias</li>
+              <li style="margin-bottom: 0.374cm">Configuración a través de <strong style="color: #303f9f">YAMLs</strong></li>
+            </ul>
+          </li>
+          <li><strong style="color: #303f9f">Docker</strong> no es solo una herramienta, es un habilitador de:
+            <ul class="n2">
+              <li>Microservicios.</li>
+              <li>Escalabilidad horizontal.</li>
+              <li>Aislamiento de fallos.</li>
+              <li>Deploy reproducible.</li>
+              <li>Elasticidad.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d13-imagen1.png" alt="" style="left: 14.934cm; top: 8.467cm; width: 11.935cm; height: 5.408cm">
+    </section>
+
+    <!-- ================= Diapositiva 14: docker-compose.yml ================= -->
+    <section class="slide contenido" id="d14">
+      <img class="imagen" src="img/d14-imagen1.png" alt="" style="left: 14.411cm; top: 1.676cm; width: 8.803cm; height: 6.732cm">
+      <img class="imagen" src="img/d14-imagen2.png" alt="" style="left: 5.076cm; top: 1.44cm; width: 8.672cm; height: 13.516cm">
+      <h2 class="titulo">docker-compose.yml</h2>
+    </section>
+
+    <!-- ================= Diapositiva 15: Bibliografía ================= -->
+    <section class="slide contenido" id="d15">
+      <h2 class="titulo">Bibliografía</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.814cm; width: 25.199cm; height: 13.018cm">
+        <ul class="n1">
+          <li style="font-size: 22pt"><strong style="color: #303f9f">Libro:</strong> Coulouris, G., Dollimore, J., &amp; Kindberg, T. <strong><em>“Distributed systems: Concepts and design”</em></strong> (5.ta edición). Pearson. 2012.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Actividad 3: Dockerfile y Docker Compose ================= -->
+    <section class="slide contenido actividad" id="actividad-3">
+      <h2 class="titulo">Actividad 3 · Dockerfile y Docker Compose</h2>
+      <div class="cuestionario">
+        <p class="consigna">Respondé las 4 preguntas: al elegir una opción vas a ver si es correcta y por qué.</p>
+        <ol class="preguntas">
+          <li class="pregunta" data-correcta="1">
+            <p class="enunciado">En un Dockerfile, ¿qué indica FROM?</p>
+            <ol class="opciones">
+              <li><button type="button">La imagen base</button></li>
+              <li><button type="button">El puerto expuesto</button></li>
+              <li><button type="button">El comando de inicio</button></li>
+            </ol>
+            <p class="explicacion">Por ejemplo FROM node:22-alpine.</p>
+          </li>
+          <li class="pregunta" data-correcta="3">
+            <p class="enunciado">¿Para qué sirve Docker Compose?</p>
+            <ol class="opciones">
+              <li><button type="button">Para compilar Python</button></li>
+              <li><button type="button">Para crear máquinas virtuales</button></li>
+              <li><button type="button">Para definir sistemas de múltiples contenedores con archivos YAML</button></li>
+            </ol>
+            <p class="explicacion">Los servicios comparten por defecto una misma red.</p>
+          </li>
+          <li class="pregunta" data-correcta="2">
+            <p class="enunciado">En docker-compose.yml, ¿qué expresa depends_on?</p>
+            <ol class="opciones">
+              <li><button type="button">El puerto del servicio</button></li>
+              <li><button type="button">Que un servicio depende de otro</button></li>
+              <li><button type="button">La imagen base</button></li>
+            </ol>
+            <p class="explicacion">Por ejemplo, la api depende de la base de datos db.</p>
+          </li>
+          <li class="pregunta" data-correcta="1">
+            <p class="enunciado">¿Por qué Docker es un habilitador de microservicios?</p>
+            <ol class="opciones">
+              <li><button type="button">Porque cada servicio corre aislado y se despliega de forma reproducible</button></li>
+              <li><button type="button">Porque elimina la red</button></li>
+              <li><button type="button">Porque usa una sola base de datos</button></li>
+            </ol>
+            <p class="explicacion">También facilita escalar horizontalmente y aislar fallos.</p>
+          </li>
+        </ol>
+        <p class="resultado"></p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

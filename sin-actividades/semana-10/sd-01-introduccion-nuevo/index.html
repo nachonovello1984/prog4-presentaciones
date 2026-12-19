@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SD 01 - Introducción - nuevo</title>
+  <link rel="stylesheet" href="../assets/css/presentacion.css">
+  <script src="../assets/js/presentacion.js" defer></script>
+</head>
+<body data-pie="2026 – Segundo Cuatrimestre" data-curso="Programación IV">
+  <main class="presentacion">
+
+    <!-- ================= Diapositiva 1: Sistemas Distribuidos - Introducción ================= -->
+    <section class="slide portada" id="d1">
+      <h1 class="titulo">Sistemas Distribuidos - Introducción</h1>
+      <div class="subtitulo">
+        <p style="font-weight: bold; font-size: 20pt"><br></p>
+        <p style="font-weight: bold; font-size: 20pt">Unidad N.º 5 – Sistemas y programación distribuida</p>
+        <p>Programación IV - Licenciatura en Sistemas</p>
+        <p>Facultad de Ciencias de la Administración - Universidad Nacional de Entre Ríos</p>
+        <p style="font-size: 20pt"><br></p>
+      </div>
+      <img class="imagen" src="../assets/img/logo-uner.png" alt="" style="left: 0.762cm; top: 0.641cm; width: 12.786cm; height: 4.068cm">
+      <img class="imagen logo-prog4" src="../assets/img/logo-prog4.png" alt="Programación IV" style="left: 20.62cm; top: 0.641cm; width: 6.481cm; height: 3.903cm">
+    </section>
+
+    <!-- ================= Diapositiva 2: Objetivos de la unidad ================= -->
+    <section class="slide contenido" id="d2">
+      <h2 class="titulo">Objetivos de la unidad</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.514cm; width: 25.016cm; height: 13.145cm">
+        <ul class="n1" style="font-weight: bold; font-size: 22pt">
+          <li>Objetivos
+            <ul class="n2" style="font-size: 18pt">
+              <li>Comprender los fundamentos, diferencias y desafíos de los sistemas distribuidos frente a los centralizados.</li>
+              <li>Analizar problemas de comunicación, concurrencia, latencia y fallos parciales.</li>
+              <li>Aplicar y evaluar mecanismos de coordinación, replicación y tolerancia a fallos.</li>
+              <li>Comparar modelos de consistencia y disponibilidad, evaluando ventajas y desventajas de diseño.</li>
+              <li>Relacionar la teoría con tecnologías y arquitecturas de sistemas reales<span style="font-size: 20pt">.</span></li>
+            </ul>
+          </li>
+          <li>Temas a desarrollar:
+            <ul class="n2" style="font-size: 16pt">
+              <li><span class="naranja">Fundamentos de los sistemas distribuidos. </span>Comunicación y sincronización entre procesos.</li>
+              <li>Concurrencia y coordinación. Tolerancia a fallos.</li>
+              <li>Replicación y consistencia. Consenso y coordinación entre nodos.</li>
+              <li>Particiones y disponibilidad. Sistemas distribuidos en producción.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 3: Nuestro sistema funciona perfecto hasta que... ================= -->
+    <section class="slide contenido" id="d3">
+      <h2 class="titulo">Nuestro sistema funciona perfecto hasta que...</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 12.297cm; height: 13.018cm">
+        <ul class="n1" style="font-size: 18pt">
+          <li>Supongamos que desarrollamos un sistema de ventas para una empresa.</li>
+          <li>Nuestro diseño de aplicación es simple.</li>
+          <li>Tenemos un servidor con nuestra aplicación y una base de datos. Funciona perfectamente.</li>
+          <li>La empresa crece y pasamos de <strong>100</strong> usuarios a <strong>10.000</strong>. ¿Qué hacemos?</li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d03-imagen1.jpg" alt="" style="left: 15.146cm; top: 2.032cm; width: 11.016cm; height: 8.255cm">
+    </section>
+
+    <!-- ================= Diapositiva 4: Escalabilidad Vertical vs Horizontal ================= -->
+    <section class="slide contenido" id="d4">
+      <h2 class="titulo">Escalabilidad Vertical vs Horizontal</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li><strong class="naranja">Escalabilidad</strong>: capacidad de un sistema para crecer y atender una mayor demanda sin degradar significativamente su funcionamiento.</li>
+          <li>Existen dos tipos:
+            <ul class="n2">
+              <li style="margin-bottom: 0.374cm"><strong class="naranja">Escalabilidad</strong> <strong class="naranja">vertical</strong>: aumentar la capacidad de los recursos de un nodo.</li>
+              <li style="margin-bottom: 0.374cm"><strong class="naranja">Escalabilidad</strong> <strong class="naranja">horizontal</strong>: aumentar la cantidad de nodos que participan en el sistema.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <div class="marco tabla-nativa" style="left: 1.401cm; top: 6.604cm; width: 25.196cm; height: 7.805cm">
+        <table>
+          <colgroup>
+            <col style="width: 4.164cm">
+            <col style="width: 10.352cm">
+            <col style="width: 10.681cm">
+          </colgroup>
+          <thead>
+            <tr style="height: 0.912cm">
+              <th></th>
+              <th style="font-size: 16pt">
+                <p style="text-align: center">Escalabilidad vertical</p>
+              </th>
+              <th style="font-size: 16pt">
+                <p style="text-align: center">Escalabilidad horizontal</p>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="height: 0.912cm">
+              <td style="font-size: 11pt">
+                <p>Ejemplo</p>
+              </td>
+              <td style="font-size: 11pt">
+                <p>4 → 16 CPU, más RAM.</p>
+              </td>
+              <td style="font-size: 11pt">
+                <p>1 → 4 servidores.</p>
+              </td>
+            </tr>
+            <tr style="height: 0.912cm">
+              <td style="font-size: 11pt">
+                <p>Aplicación</p>
+              </td>
+              <td style="font-size: 11pt">
+                <p>Una instancia más potente.</p>
+              </td>
+              <td style="font-size: 11pt">
+                <p>Varias instancias trabajando juntas.</p>
+              </td>
+            </tr>
+            <tr style="height: 0.912cm">
+              <td style="font-size: 11pt">
+                <p>Complejidad</p>
+              </td>
+              <td style="font-size: 11pt">
+                <p>Generalmente menor.</p>
+              </td>
+              <td style="font-size: 11pt">
+                <p>Mayor.</p>
+              </td>
+            </tr>
+            <tr style="height: 0.912cm">
+              <td style="font-size: 11pt">
+                <p>Límite</p>
+              </td>
+              <td style="font-size: 11pt">
+                <p>Capacidad máxima del servidor.</p>
+              </td>
+              <td style="font-size: 11pt">
+                <p>Potencialmente mucho mayor.</p>
+              </td>
+            </tr>
+            <tr style="height: 1.623cm">
+              <td style="font-size: 11pt">
+                <p>Tolerancia a fallos</p>
+              </td>
+              <td style="font-size: 11pt">
+                <p>Menor.</p>
+              </td>
+              <td style="font-size: 11pt">
+                <p>Mayor.</p>
+              </td>
+            </tr>
+            <tr style="height: 1.623cm">
+              <td style="font-size: 11pt">
+                <p>Costo</p>
+              </td>
+              <td style="font-size: 11pt">
+                <p>Hardware más potente puede ser caro.</p>
+              </td>
+              <td style="font-size: 11pt">
+                <p>Se pueden agregar máquinas progresivamente.</p>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 5: Primera distribución ================= -->
+    <section class="slide contenido" id="d5">
+      <h2 class="titulo">Primera distribución</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 12.297cm; height: 13.018cm">
+        <ul class="n1" style="font-size: 18pt">
+          <li>¿Ahora tenemos un sistema distribuido?</li>
+          <li>¿Qué cambió respecto del programa original?</li>
+          <li>¿Qué beneficio tenemos?</li>
+          <li>¿Qué problemas podemos llegar a tener?</li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d05-imagen1.jpg" alt="" style="left: 14.478cm; top: 1.778cm; width: 11.953cm; height: 9.398cm">
+    </section>
+
+    <!-- ================= Diapositiva 6: Sistemas Distribuidos - Concepto ================= -->
+    <section class="slide contenido" id="d6">
+      <img class="imagen" src="img/d06-imagen1.png" alt="" style="left: 19.396cm; top: 6.547cm; width: 9.204cm; height: 8.438cm">
+      <div class="forma" style="left: 1.12cm; top: 1.554cm; width: 25.55cm; height: 2.51cm; background: rgba(221, 221, 221, 0.50); border: 1px solid #666666"></div>
+      <h2 class="titulo">Sistemas Distribuidos - Concepto</h2>
+      <img class="imagen" src="img/d06-imagen2.png" alt="" style="left: 15.324cm; top: 9.906cm; width: 4.218cm; height: 4.649cm">
+      <div class="cuerpo" style="left: 1.32cm; top: 1.714cm; width: 25.096cm; height: 13.018cm">
+        <ul class="n1" style="font-size: 18pt">
+          <li style="font-style: italic">Un <strong class="naranja-rojizo">sistema distribuido</strong> es aquel en el que los componentes de hardware o software, ubicados en computadoras conectadas en red, comunican y coordinan sus acciones únicamente mediante el paso de mensajes.</li>
+          <li>Existen otras perspectivas complementarias para definir estos sistemas:
+            <ul class="n2" style="font-style: italic; font-size: 18pt">
+              <li><strong style="font-style: normal">Tanenbaum</strong><span style="font-style: normal">: Lo describe como “</span>una colección de computadoras independientes que el usuario ve como un solo sistema coherente”<span style="font-style: normal">.</span></li>
+              <li><strong style="font-style: normal">Leslie Lamport</strong><span style="font-style: normal">: Ofrece una definición práctica centrada en la falla, indicando que “</span>es un sistema en el que el fallo de un computador que ni siquiera sabes que existe puede dejar tu propio computador inutilizable”<span style="font-style: normal">.</span></li>
+            </ul>
+          </li>
+          <li style="text-align: left">La principal motivación para construir <br><strong class="naranja-claro">sistemas distribuidos</strong> es compartir recursos.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 7: Sistemas Distribuidos – Concepto (2) ================= -->
+    <section class="slide contenido" id="d7">
+      <h2 class="titulo">Sistemas Distribuidos – Concepto (2)</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 16pt">
+          <li>Los equipos conectados mediante una red pueden estar separados espacialmente por cualquier distancia. Pueden encontrarse en continentes distintos, en el mismo edificio o en la misma habitación.</li>
+          <li>La definición de <strong class="naranja-rojizo">Sistemas Distribuidos</strong> conlleva las siguientes consecuencias significativas:
+            <ul class="n2" style="font-size: 16pt">
+              <li><strong>Concurrencia:</strong> múltiples programas se ejecutan simultáneamente en diferentes computadoras y comparten recursos cuando es necesario. El sistema puede crecer incorporando nuevos recursos.</li>
+              <li><strong>Ausencia de reloj global:</strong> no existe una noción única y perfectamente sincronizada del tiempo; la coordinación se realiza mediante mensajes.</li>
+              <li><strong>Fallos independientes:</strong> cada computadora, programa o componente de la red puede fallar de manera independiente mientras el resto continúa funcionando. Además, un componente puede no saber inmediatamente si otro falló o simplemente está demorado en responder.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 8: Centralizar vs Distribuir ================= -->
+    <section class="slide contenido" id="d8">
+      <h2 class="titulo">Centralizar vs Distribuir</h2>
+      <div class="marco tabla-nativa" style="left: 1.4cm; top: 1.714cm; width: 25.198cm; height: 12.837cm">
+        <table>
+          <colgroup>
+            <col style="width: 12.599cm">
+            <col style="width: 12.6cm">
+          </colgroup>
+          <thead>
+            <tr style="height: 1.481cm">
+              <th>
+                <p style="text-align: center">Ventajas de Centralizar</p>
+              </th>
+              <th>
+                <p style="text-align: center">Ventajas de Distribuir</p>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="height: 11.357cm">
+              <td>
+                <ul class="n1" style="--sangria: 0.6cm; --vineta-color: #ff8000; --vineta-tam: 45%; font-size: 15pt">
+                  <li><strong>Control: </strong>lógica de control muy simple, efectiva y, en ocasiones, eficiente.
+                    <p style="font-size: 18pt"><br></p>
+                  </li>
+                  <li><strong>Homogeneidad:</strong> la centralización incita a definir estándares para software y hardware.
+                    <p style="font-size: 18pt"><br></p>
+                  </li>
+                  <li><strong>Consistencia:</strong> es posible definir fuertes políticas de consistencia de información y monitoreo del estado global del sistema.
+                    <p style="font-size: 18pt"><br></p>
+                  </li>
+                  <li><strong>Seguridad:</strong> se disminuye la “superficie de ataque” frente a amenazas.</li>
+                </ul>
+              </td>
+              <td>
+                <ul class="n1" style="--sangria: 0.6cm; --vineta-color: #ff8000; --vineta-tam: 45%; font-size: 15pt">
+                  <li><strong>Disponibilidad</strong>: aún frente a fallos aislados, el sistema general puede prestar servicios.
+                    <p style="font-size: 18pt"><br></p>
+                  </li>
+                  <li><strong>Escalabilidad</strong>: mejores alternativas de adaptarse a nuevas escalas.
+                    <p style="font-weight: bold; font-size: 18pt"><br></p>
+                  </li>
+                  <li><strong>Reducción de Latencia</strong>: al favorecer principios de localidad de recursos.
+                    <p style="font-size: 18pt"><br></p>
+                  </li>
+                  <li><strong>Colaboración</strong>: permite interacciones entre sistemas de forma orgánica y natural.
+                    <p style="font-size: 18pt"><br></p>
+                  </li>
+                  <li><strong>Movilidad</strong>: no están circunscriptos al alcance de un único computador.
+                    <p style="font-size: 18pt"><br></p>
+                  </li>
+                  <li><strong>Costo</strong>: componentes más simples. Subsistemas delegados en servicios terceros</li>
+                </ul>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 9: Sistemas Distribuidos - Ejemplos ================= -->
+    <section class="slide contenido" id="d9">
+      <h2 class="titulo">Sistemas Distribuidos - Ejemplos</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li style="font-weight: bold">Motores de búsqueda:<span style="font-weight: normal"> Google Search, Bing.</span></li>
+          <li style="font-weight: bold">Videojuegos multijugador en línea: <span style="font-weight: normal">WOW, F.F.XIV., PSN, etc.</span></li>
+          <li style="font-weight: bold">Servicios de almacenamiento: <span style="font-weight: normal">Google Drive, Mega, AWS.</span></li>
+          <li style="font-weight: bold">Infraestructura distribuida global de cómputo y bases de datos: <span style="font-weight: normal">Amazon Web Services, Google Cloud Platform.</span></li>
+          <li><strong>Integración con plataformas de pago:</strong> Mercado Pago Checkout API, Macro Click, Galicia Nave, ARCA/AFIP VEPs.</li>
+          <li><strong>Servicios de Streaming:</strong> Spotify, Netflix, Disney+, Flow, PlayStation Cloud Streaming, etc.</li>
+          <li><strong>Educación:</strong> Coursera, Udemy, etc.</li>
+          <li style="font-weight: bold">Geolocalización y Conducción:<span style="font-weight: normal"> Google Maps, Waze, etc.</span></li>
+          <li><strong>Vehículos de conducción autónoma</strong>: Tesla (Autopilot / FSD), Waymo.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 10: La red no es la memoria ================= -->
+    <section class="slide contenido" id="d10">
+      <div class="cuerpo">
+        <p><br></p>
+        <p><br></p>
+        <p><br></p>
+        <p><br></p>
+        <p><br></p>
+        <p><br></p>
+        <ul class="n1">
+          <li>Si <strong>A</strong> modifica <strong>x = 20</strong> ¿Cuándo sabe <strong>B</strong> que <strong>x</strong> vale <strong>20</strong>?</li>
+          <li>¿Cuánto tarda?</li>
+          <li>¿Puede perderse?</li>
+          <li>¿Puede llegar dos veces?</li>
+          <li>¿Puede <strong>B</strong> estar caído?</li>
+          <li>¿Puede <strong>A</strong> pensar que <strong>B</strong> está caído cuando en realidad sólo está lenta la red?
+            <ul class="n2">
+              <li>En un <strong class="naranja">Sistema Distribuido</strong> no podemos asumir que la comunicación funciona como una llamada local.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d10-imagen1.jpg" alt="" style="left: 8.382cm; top: 1.426cm; width: 10.616cm; height: 5.588cm">
+      <div class="texto" style="left: 8.636cm; top: 5.998cm; width: 4.318cm; font-family: &#x27;Liberation Serif&#x27;, &#x27;Times New Roman&#x27;, serif; min-height: 0.89cm">
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); text-align: center">x = 10</p>
+      </div>
+      <div class="texto" style="left: 8.636cm; top: 5.998cm; width: 4.318cm; font-family: &#x27;Liberation Serif&#x27;, &#x27;Times New Roman&#x27;, serif; min-height: 0.89cm">
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); text-align: center">x = 20</p>
+      </div>
+      <h2 class="titulo">La red no es la memoria</h2>
+      <div class="texto" style="left: 14.478cm; top: 5.998cm; width: 4.318cm; font-family: &#x27;Liberation Serif&#x27;, &#x27;Times New Roman&#x27;, serif; min-height: 0.89cm">
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); text-align: center">x = 10</p>
+      </div>
+      <div class="grupo">
+        <div class="linea flecha" style="left: 11.684cm; top: 4.696cm; width: 3.81cm; border-top-color: #000000; color: #000000; --punta: 0.3cm"></div>
+        <div class="texto" style="left: 12.048cm; top: 3.934cm; width: 2.794cm; font-family: &#x27;Liberation Serif&#x27;, &#x27;Times New Roman&#x27;, serif; min-height: 0.839cm">
+          <p style="font-family: var(--fuente-texto); font-size: 15pt; text-align: center">mensaje</p>
+        </div>
+      </div>
+      <div class="texto" style="left: 14.478cm; top: 5.998cm; width: 4.318cm; font-family: &#x27;Liberation Serif&#x27;, &#x27;Times New Roman&#x27;, serif; min-height: 0.89cm">
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); text-align: center">x = ?</p>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 11: Comunicación entre procesos (IPC) ================= -->
+    <section class="slide contenido" id="d11">
+      <h2 class="titulo">Comunicación entre procesos (IPC)</h2>
+      <div class="cuerpo">
+        <p><br></p>
+        <p><br></p>
+        <p><br></p>
+        <p><br></p>
+        <p><br></p>
+        <p><br></p>
+        <p><br></p>
+        <ul class="n1">
+          <li>Tenemos que comunicar dos procesos corriendo en máquinas diferentes.</li>
+          <li>¿Qué alternativas tenemos?</li>
+          <li>Vimos:
+            <ul class="n2">
+              <li>HTTP / REST</li>
+              <li style="font-weight: bold; font-family: var(--fuente-codigo)"><span style="font-weight: normal; font-family: var(--fuente-texto)">Fetch API </span> <span style="font-weight: normal; font-family: var(--fuente-texto)">+ JSON + </span>JSON.parse<span style="font-weight: normal; font-family: var(--fuente-texto)"> + </span>JSON.stringify</li>
+            </ul>
+          </li>
+          <li>Sin embargo, hay otras alternativas.
+            <p><br></p>
+          </li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d10-imagen1.jpg" alt="" style="left: 8.382cm; top: 1.778cm; width: 10.616cm; height: 5.588cm">
+      <div class="grupo">
+        <div class="linea flecha" style="left: 11.684cm; top: 5.048cm; width: 3.81cm; border-top-color: #000000; color: #000000; --punta: 0.3cm"></div>
+        <div class="texto" style="left: 12.048cm; top: 4.286cm; width: 2.794cm; font-family: &#x27;Liberation Serif&#x27;, &#x27;Times New Roman&#x27;, serif; min-height: 0.839cm">
+          <p style="font-family: var(--fuente-texto); font-size: 15pt; text-align: center">mensaje</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 12: Comunicación entre procesos (IPC) (2) ================= -->
+    <section class="slide contenido" id="d12">
+      <div class="forma" style="left: 1.12cm; top: 1.554cm; width: 25.804cm; height: 2.764cm; background: rgba(221, 221, 221, 0.50); border: 1px solid #666666"></div>
+      <h2 class="titulo">Comunicación entre procesos (IPC) (2)</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 20pt">
+          <li><strong style="color: #ff4000"><em>Inter-Process Communication (IPC)</em></strong> es el conjunto de mecanismos que permiten que dos o más procesos intercambien información y coordinen sus actividades.</li>
+          <li>A diferencia de los <strong class="naranja-claro">hilos (threads)</strong>, que comparten el mismo espacio de memoria, los procesos poseen espacios de direcciones aislados por el Sistema Operativo.</li>
+          <li>Los procesos pueden ejecutarse en una misma máquina o en máquinas diferentes.
+            <ul class="n2">
+              <li style="font-size: 20pt">La comunicación puede realizarse mediante memoria compartida, paso de mensajes, tuberías (pipes) o sockets, entre otros mecanismos.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 13: Sockets ================= -->
+    <section class="slide contenido" id="d13">
+      <div class="forma" style="left: 1.12cm; top: 1.554cm; width: 16.356cm; height: 1.748cm; background: rgba(221, 221, 221, 0.50); border: 1px solid #666666"></div>
+      <h2 class="titulo">Sockets</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 15.618cm; height: 13.018cm">
+        <ul class="n1" style="font-size: 18pt">
+          <li style="font-style: italic">El mecanismo de <strong style="color: #ff4000">sockets</strong> permite intercambiar datos entre procesos que se ejecutan en una misma computadora o en computadoras diferentes.</li>
+          <li>En las redes, suele utilizarse sobre los protocolos <strong class="naranja-claro">TCP</strong> o <strong class="naranja-claro">UDP</strong>, que ofrecen distintos modelos de intercambio.</li>
+          <li>En las comunicaciones de red, los <strong class="naranja-claro">sockets</strong> permiten identificar los extremos mediante <strong class="naranja-claro">direcciones IP</strong> y <strong class="naranja-claro">números de puerto</strong>. Por ejemplo: <strong><code>172.30.6.62 - 8000 </code></strong></li>
+          <li>El <strong class="naranja-claro">socket</strong> proporciona una interfaz de programación para enviar y recibir datos. Como programadores debemos implementar la lógica para establecer la conexión, intercambiar información y gestionar los posibles errores.</li>
+          <li>Flujo de trabajo con sockets:</li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d13-imagen1.png" alt="" style="left: 17.476cm; top: 1.523cm; width: 10.366cm; height: 12.955cm">
+    </section>
+
+    <!-- ================= Diapositiva 14: Sockets - alternativas de transporte ================= -->
+    <section class="slide contenido" id="d14">
+      <h2 class="titulo">Sockets - alternativas de transporte</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li>Los <strong class="naranja-claro">sockets</strong> pueden utilizar distintos protocolos de transporte, que determinan cómo se intercambian los datos.
+            <p><br></p>
+            <p><br></p>
+            <p><br></p>
+            <p><br></p>
+            <p><br></p>
+            <p><br></p>
+            <p><br></p>
+            <p><br></p>
+            <p class="naranja-claro" style="font-weight: bold; font-size: 14pt"><br></p>
+          </li>
+          <li style="font-size: 14pt"><strong class="naranja-claro">TCP</strong> proporciona un flujo de bytes fiable y ordenado, pero no conserva los límites de los mensajes de la aplicación.</li>
+          <li style="font-size: 14pt"><strong class="naranja-claro">UDP</strong> permite enviar datagramas sin establecer una conexión de transporte, con menor sobrecarga, pero la aplicación debe contemplar posibles pérdidas, duplicaciones o cambios de orden si necesita gestionarlos.</li>
+        </ul>
+      </div>
+      <div class="marco tabla-nativa" style="left: 2.032cm; top: 3.188cm; width: 24.383cm; height: 7.886cm">
+        <table>
+          <colgroup>
+            <col style="width: 4.703cm">
+            <col style="width: 13.542cm">
+            <col style="width: 6.139cm">
+          </colgroup>
+          <thead>
+            <tr style="height: 1.671cm">
+              <th style="font-size: 15pt">
+                <p style="text-align: center">Característica</p>
+              </th>
+              <th>
+                <p style="font-weight: bold; font-size: 15pt; text-align: center">TCP</p>
+              </th>
+              <th>
+                <p style="font-weight: bold; font-size: 15pt; text-align: center">UDP</p>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="height: 0.957cm">
+              <td>
+                <p style="font-size: 14pt">Comunicación</p>
+              </td>
+              <td style="font-size: 14pt">
+                <p>Orientada a conexión</p>
+              </td>
+              <td>
+                <p style="font-size: 14pt">Sin conexión</p>
+              </td>
+            </tr>
+            <tr style="height: 0.957cm">
+              <td>
+                <p style="font-size: 14pt">Unidad de datos</p>
+              </td>
+              <td>
+                <p style="font-size: 14pt">Flujo de bytes</p>
+              </td>
+              <td>
+                <p style="font-size: 14pt">Datagramas</p>
+              </td>
+            </tr>
+            <tr style="height: 1.671cm">
+              <td>
+                <p style="font-size: 14pt">Entrega fiable</p>
+              </td>
+              <td>
+                <p style="font-size: 14pt">Sí, mientras la conexión pueda mantenerse y se informe su estado</p>
+              </td>
+              <td>
+                <p style="font-size: 14pt">No garantizada</p>
+              </td>
+            </tr>
+            <tr style="height: 0.957cm">
+              <td>
+                <p style="font-size: 14pt">Orden de entrega</p>
+              </td>
+              <td>
+                <p style="font-size: 14pt">Garantizado para los bytes recibidos</p>
+              </td>
+              <td>
+                <p style="font-size: 14pt">No garantizado</p>
+              </td>
+            </tr>
+            <tr style="height: 1.674cm">
+              <td>
+                <p style="font-size: 14pt">Ejemplos de uso</p>
+              </td>
+              <td>
+                <p style="font-size: 14pt">HTTP, transferencia de archivos</p>
+              </td>
+              <td>
+                <p style="font-size: 14pt">DNS, comunicaciones en tiempo real</p>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 15: Sockets – Preguntas ================= -->
+    <section class="slide contenido" id="d15">
+      <h2 class="titulo">Sockets – Preguntas</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-weight: bold; font-style: italic">
+          <li>¿Un socket es bidireccional?
+            <ul class="n2">
+              <li>Depende del tipo de <strong>socket</strong> y del protocolo.</li>
+              <li><strong>TCP</strong>: sí. Una vez establecida la conexión, ambos extremos pueden enviar y recibir datos simultáneamente (full-duplex).</li>
+              <li><strong>UDP</strong>: permite enviar y recibir datagramas, pero no establece una conexión que mantenga un canal bidireccional entre dos extremos. Si ambos procesos necesitan intercambiar datos, cada uno puede enviar datagramas al otro.</li>
+            </ul>
+          </li>
+          <li>¿Los sockets son cliente-servidor?
+            <ul class="n2">
+              <li>No necesariamente. Los <strong>sockets</strong> son una interfaz de programación; el modelo cliente-servidor <strong class="rojo">es una forma de organizar los procesos que los utilizan</strong>.</li>
+              <li><strong>Cliente-servidor</strong>: el cliente inicia el contacto y el servidor espera solicitudes. Es el modelo habitual con TCP.</li>
+              <li>Entre pares (peer-to-peer): los procesos pueden actuar como pares, sin una distinción fija entre cliente y servidor.</li>
+              <li>Incluso en <strong>TCP</strong>, aunque durante el establecimiento de la conexión hay roles diferenciados —cliente y servidor—, una vez establecida, ambos extremos pueden enviar y recibir datos.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 16: gRPC (Google Remote Procedure Call) ================= -->
+    <section class="slide contenido" id="d16">
+      <div class="forma" style="left: 1.12cm; top: 1.588cm; width: 25.858cm; height: 1.915cm; background: rgba(221, 221, 221, 0.50); border: 1px solid #333333"></div>
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">gRPC (Google Remote Procedure Call)</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li style="font-style: italic"><strong style="color: #ff4000">gRPC</strong> <span style="color: #ff4000">(Google Remote Procedure Call)</span> es un framework open-source basado en el modelo de <strong class="naranja">Llamadas a Procedimientos Remotos (RPC)</strong> que permite a un programa cliente invocar un método o función en un servidor alojado en otra máquina.</li>
+          <li>Usa <strong style="color: #ff4000">Protocol Buffers (Protobuf)</strong> para la serialización de datos y para definir la interfaz del servicio. Es un lenguaje de definición de interfaz (IDL) y un formato de intercambio de datos.</li>
+          <li>Los datos se serializan en un <strong style="color: #00a933">formato binario</strong> compacto, lo que los hace mucho más pequeños y rápidos de procesar que los formatos basados en texto como <strong style="color: #00a933">JSON</strong>.</li>
+          <li>No se pueden comunicar clientes web y servidores vía <strong style="color: #ff4000">gRPC</strong> de manera directa. Sin embargo, se puede usar <strong class="rojo">gRPC-Web</strong> que presenta algunas limitantes.</li>
+          <li>Es muy rápido ya que trabaja sobre <strong>HTTP/2</strong>:
+            <ul class="n2">
+              <li>Multiplexación.</li>
+              <li>Compresión de encabezados.</li>
+              <li>Streaming.</li>
+            </ul>
+          </li>
+          <li>Fue creado por <strong>Google</strong> pero actualmente es un proyecto incubado por la <strong>CNCF </strong>(Cloud Native Computing Foundation). La <strong>CNCF</strong> es la organización que gestiona proyectos clave en el ecosistema cloud (como Kubernetes, Prometheus, etc.).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 17: gRPC (2) ================= -->
+    <section class="slide contenido" id="d17">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">gRPC (2)</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li>Ejemplo de definición:</li>
+        </ul>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo)"><span class="tab">	</span>service Greeter {</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo)"><span class="tab">	</span>  rpc SayHello (HelloRequest) returns (HelloReply);</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo)"><span class="tab">	</span>}</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo)"><span class="tab">	</span>message HelloRequest { string name = 1; }</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo)"><span class="tab">	</span>message HelloReply { string message = 1; }</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo)"><br></p>
+        <ul class="n1">
+          <li><strong class="naranja">Ventajas</strong>: Alta velocidad, contrato estricto, streaming. Ideal para comunicación del tipo backend a backend.</li>
+          <li><strong class="naranja">Desventajas</strong>: No es legible por humanos, requiere herramientas especiales.</li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d17-imagen1.png" alt="" style="left: 21.008cm; top: 1.464cm; width: 5.8cm; height: 3.298cm">
+    </section>
+
+    <!-- ================= Diapositiva 18: Una llamada remota introduce incertidumbre ================= -->
+    <section class="slide contenido" id="d18">
+      <h2 class="titulo">Una llamada remota introduce incertidumbre</h2>
+      <div class="cuerpo" style="left: 14.313cm; top: 1.714cm; width: 12.297cm; height: 13.018cm">
+        <ul class="n1" style="font-size: 18pt">
+          <li style="font-weight: bold"><span style="font-weight: normal">La </span>App del usuario<span style="font-weight: normal"> y el </span>Servidor de la app<span style="font-weight: normal"> pueden recibir:</span>
+            <ul class="n2" style="font-size: 18pt">
+              <li>Respuesta exitosa.</li>
+              <li>Error.</li>
+              <li>Timeout.</li>
+              <li class="rojo" style="font-weight: bold">¿Qué pasa si la operación concluyó, pero nunca recibimos la respuesta?</li>
+            </ul>
+          </li>
+          <li>¿Qué pasa si nuestro timeout nos queda corto?</li>
+          <li>¿Qué escenarios se presentan?</li>
+          <li>¿Podemos aplicar reintentos automáticos?</li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d18-imagen1.png" alt="" style="left: 0.254cm; top: 2.54cm; width: 13.441cm; height: 11.176cm">
+    </section>
+
+    <!-- ================= Diapositiva 19: Idempotencia ================= -->
+    <section class="slide contenido" id="d19">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">Idempotencia</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 13.84cm; height: 13.018cm">
+        <ul class="n1" style="font-size: 18pt">
+          <li>Una operación es <strong class="naranja">idempotente</strong> si hacerla una vez o varias veces produce el mismo resultado final.</li>
+          <li>Podemos asociar la idea con <strong class="rojo">repetición</strong>. ¿Qué pasa si el usuario hace varias veces clic en pagar?</li>
+          <li>Son métodos HTTP <strong class="naranja">idempotentes</strong>: <strong><code>GET</code></strong>, <strong><code>PUT</code></strong>, <strong><code>OPTIONS</code></strong>, <strong><code>HEAD.</code></strong></li>
+          <li>Usamos <strong><code>POST</code></strong> para crear un recurso, procesar un formulario, disparar una acción, etc.</li>
+          <li>Por definición del protocolo<strong><code> POST</code></strong> no es idempotente. Si necesitamos que lo sea, tenemos que diseñarlo nosotros.</li>
+          <li>Depende de la la implementación <strong><code>PATCH </code></strong>puede o no ser idempotente.</li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d19-imagen1.png" alt="" style="left: 15.474cm; top: 2.678cm; width: 12.231cm; height: 9.26cm">
+    </section>
+
+    <!-- ================= Diapositiva 20: Las 8 falacias de la computación distribuida ================= -->
+    <section class="slide contenido" id="d20">
+      <h2 class="titulo">Las 8 falacias de la computación distribuida</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 18pt">
+          <li>Originalmente concebidas por Peter Deutsch y difundidas por James Gosling en Sun Microsystems.</li>
+          <li>Representan suposiciones falsas que los programadores suelen dar por sentadas al diseñar sistemas distribuidos, basándose en la experiencia de que las cosas en la práctica nunca funcionan como en la teoría.</li>
+        </ul>
+        <ol class="n1" style="--vineta-color: #ff8000; --vineta-tam: 100%">
+          <li class="sin-vineta">
+            <ol class="n2" style="--vineta-color: #ff8000; --vineta-tam: 100%; font-size: 18pt">
+              <li style="--vineta: &quot;1)&quot;">La red es confiable.</li>
+              <li style="--vineta: &quot;2)&quot;">La latencia es cero.</li>
+              <li style="--vineta: &quot;3)&quot;">El ancho de banda es infinito.</li>
+              <li style="--vineta: &quot;4)&quot;">La red es segura.</li>
+              <li style="--vineta: &quot;5)&quot;">La topología no cambia.</li>
+              <li style="--vineta: &quot;6)&quot;">Hay un solo administrador.</li>
+              <li style="--vineta: &quot;7)&quot;">El costo del transporte es cero.</li>
+              <li style="--vineta: &quot;8)&quot;">La red es homogénea.</li>
+            </ol>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 21: Bibliografía ================= -->
+    <section class="slide contenido" id="d21">
+      <h2 class="titulo">Bibliografía</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.814cm; width: 25.199cm; height: 13.018cm">
+        <ul class="n1" style="font-size: 22pt">
+          <li><strong class="naranja">Libro:</strong> Coulouris, G., Dollimore, J., &amp; Kindberg, T. <strong><em>“Distributed systems: Concepts and design”</em></strong> (5.ta edición). Pearson. 2012.</li>
+          <li style="font-weight: bold; font-style: italic"><span class="naranja" style="font-style: normal">Libro:</span> <span style="font-weight: normal; font-style: normal">Kleppmann, M. “</span>Designing data-intensive applications.<span style="font-weight: normal; font-style: normal"> O’Reilly Media. 2017</span></li>
+          <li><strong class="naranja">Web:</strong> Eight Fallacies of Distributed Computing – Tech Talk. URL: https://web.archive.org/web/20171107014323/http://blog.fogcreek.com/eight-fallacies-of-distributed-computing-tech-talk/</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

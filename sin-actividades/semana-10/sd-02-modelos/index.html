@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SD 02 - Modelos</title>
+  <link rel="stylesheet" href="../assets/css/presentacion.css">
+  <script src="../assets/js/presentacion.js" defer></script>
+</head>
+<body data-pie="2026 – Primer Cuatrimestre" data-curso="Programación IV">
+  <main class="presentacion">
+
+    <!-- ================= Diapositiva 1: Sistemas Distribuidos ================= -->
+    <section class="slide portada" id="d1">
+      <h1 class="titulo">Sistemas Distribuidos</h1>
+      <div class="subtitulo">
+        <p style="font-weight: bold; font-size: 20pt"><br></p>
+        <p style="font-weight: bold; font-size: 20pt">Modelos Arquitectónicos</p>
+        <p>Licenciatura en Sistemas</p>
+        <p>Facultad de Ciencias de la Administración - Universidad Nacional de Entre Ríos</p>
+        <p style="font-size: 20pt"><br></p>
+      </div>
+      <img class="imagen" src="../assets/img/logo-uner.png" alt="" style="left: 0.762cm; top: 0.641cm; width: 12.786cm; height: 4.068cm">
+    </section>
+
+    <!-- ================= Diapositiva 2: Objetivos de la clase ================= -->
+    <section class="slide contenido" id="d2">
+      <h2 class="titulo">Objetivos de la clase</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.514cm; width: 25.016cm; height: 13.145cm">
+        <ul class="n1" style="font-weight: bold; font-size: 24pt">
+          <li>Objetivos
+            <ul class="n2" style="font-size: 20pt">
+              <li>Conocer las características fundamentales de las estructuras de datos no lineales: listas, pilas y colas, árboles, mapeos, conjuntos y grafos.</li>
+              <li>Comprender las implementaciones y usos de cada tipo de estructura</li>
+            </ul>
+          </li>
+          <li>Temas a desarrollar:
+            <ul class="n2" style="font-size: 20pt">
+              <li style="color: #ff69b4"><span style="color: #ffc0cb">Fundamentos</span><span style="color: #ffb6c1">,</span> modelos arquitectónicos <span style="color: #999999">y virtualización</span><span style="color: #ee82ee">.</span></li>
+              <li>Comunicación mediante IPC, RPC y MOM.</li>
+              <li>Coordinación, relojes lógicos y algoritmos de consenso.</li>
+              <li>Escalabilidad, teorema CAP y MapReduce para Big Data.</li>
+              <li>Arquitecturas Cloud y sistemas de tiempo real.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 3: Introducción ================= -->
+    <section class="slide contenido" id="d3">
+      <h2 class="titulo">Introducción</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li>Los sistemas concebidos para ser utilizados en entornos reales deben diseñarse para funcionar correctamente en la mayor variedad posible de circunstancias y ante diversas dificultades y amenazas.</li>
+          <li>Los sistemas distribuidos de diferentes tipos comparten importantes propiedades subyacentes que dan lugar a problemas de diseño comunes.</li>
+          <li>Trataremos cómo se pueden capturar y analizar las propiedades y los problemas de diseño de los sistemas distribuidos mediante el uso de modelos descriptivos. Estos modelos buscan proporcionar una descripción abstracta y simplificada de un aspecto relevante del diseño de sistemas distribuidos:
+            <ul class="n2">
+              <li>Modelos físicos: capturan la composición del hardware de un sistema en términos de las computadoras, teléfonos móviles y sus redes de interconexión.</li>
+              <li>Modelos arquitectónicos: describen un sistema en términos de las tareas computacionales y de comunicación que realizan sus elementos computacionales; estos elementos computacionales son ordenadores individuales o conjuntos de ellos, soportados por interconexiones de red adecuadas.</li>
+              <li>Modelos fundamentales: adoptan una perspectiva abstracta para examinar los aspectos individuales de un sistema distribuido. Veremos modelos fundamentales que examinan aspectos importantes:
+                <ul class="n3" style="font-size: 15pt">
+                  <li>Modelos de interacción: consideran la estructura y secuencia de la comunicación entre los elementos del sistema.</li>
+                  <li>Modelos de falla: consideran las formas en que un sistema puede dejar de operar correctamente.</li>
+                  <li>Modelos de seguridad: consideran cómo se protege el sistema contra intentos de interferir con su operación correcta o de robar sus datos.</li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 4: Modelos físicos ================= -->
+    <section class="slide contenido" id="d4">
+      <h2 class="titulo">Modelos físicos</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li>Un modelo físico es una representación de los elementos de hardware subyacentes de un sistema distribuido que prescinde de los detalles específicos de las tecnologías informáticas y de red empleadas.</li>
+          <li>Un modelo físico mínimo de un sistema distribuido es un conjunto extensible de nodos informáticos interconectados por una red informática para el intercambio de mensajes requerido.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 5: SD – Generaciones ================= -->
+    <section class="slide contenido" id="d5">
+      <h2 class="titulo">SD – Generaciones</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li style="margin-bottom: 0.299cm">Primeros sistemas distribuidos:
+            <ul class="n2" style="margin-top: 0.299cm">
+              <li>Finales de los 1970s – principios de los 1980s. Coincidente con la aparición de redes LAN / Ethernet.</li>
+              <li>Redes LAN con pocos nodos. Conectividad limitada a Internet.</li>
+              <li>Servicios: impresoras, archivos compartidos, correo electrónico y transferencia de archivos a través de Internet.</li>
+              <li>Sistemas homogéneos y cerrados.</li>
+            </ul>
+          </li>
+          <li style="margin-bottom: 0.299cm">Sistemas distribuidos a escala de Internet:
+            <ul class="n2" style="margin-top: 0.299cm">
+              <li>Década de 1990s. En respuesta al drástico crecimiento de Internet durante este periodo. Incorporan un gran número de nodos y proporcionan servicios de sistemas distribuidos. Ej.: Google Search Engine.</li>
+              <li>Aprovechando la infraestructura de Internet alcanzan verdadera globalidad.</li>
+              <li>Alta heterogeneidad: en términos de redes, arquitectura informática, sistemas operativos, lenguajes empleados y equipos de desarrollo involucrados.</li>
+              <li>Creciente énfasis en los estándares abiertos y las tecnologías de middleware asociadas, como Web Services. Se emplearon servicios adicionales para proporcionar propiedades de calidad de servicio de extremo a extremo en dichos sistemas globales.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 6: SD – Generaciones (2) ================= -->
+    <section class="slide contenido" id="d6">
+      <h2 class="titulo">SD – Generaciones (2)</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li style="margin-bottom: 0.299cm">Sistemas distribuidos contemporáneos. A diferencia de las generaciones anteriores se caracteriza por:
+            <ul class="n2" style="margin-top: 0.299cm; font-size: 14pt">
+              <li>La aparición de la computación móvil: Ha dado lugar a modelos físicos donde teléfonos inteligentes constituyen nodos que pueden desplazarse de una ubicación, lo que genera la necesidad de capacidades adicionales como el descubrimiento de servicios y el soporte para la interoperación espontánea.</li>
+              <li>La aparición de la computación ubicua ha propiciado la transición de nodos discretos a arquitecturas donde las computadoras se integran en objetos cotidianos y en el entorno circundante (por ejemplo, en lavadoras o, en general, en hogares inteligentes).</li>
+              <li>La aparición de la computación en la nube, y en particular de las arquitecturas de clúster, ha propiciado la transición de nodos autónomos que desempeñan una función específica a grupos de nodos que, en conjunto, prestan un servicio específico (por ejemplo, un servicio de búsqueda como el que ofrece Google).</li>
+            </ul>
+          </li>
+          <li style="font-size: 14pt">Sistemas distribuidos de sistemas: se trata de sistemas distribuidos de ultra gran escala.
+            <ul class="n2" style="font-size: 14pt">
+              <li>Suele referirse a estas arquitecturas (físicas) como sistemas de sistemas (imitando la visión de Internet como una red de redes). Un sistema de sistemas puede definirse como un sistema complejo que consta de una serie de subsistemas que son sistemas en sí mismos y que se unen para realizar una o varias tareas específicas.</li>
+              <li>Por ejemplo un sistema de gestión ambiental para la predicción de inundaciones.
+                <ul class="n3" style="font-size: 13pt">
+                  <li>Despliega redes de sensores para monitorear el estado de diversos parámetros ambientales relacionados con ríos, efectos de mareas, etc.</li>
+                  <li>Esto puede combinarse con sistemas responsables de predecir la probabilidad de inundaciones mediante la ejecución de simulaciones en clústeres de computadoras.</li>
+                  <li>Se pueden establecer otros sistemas para mantener y analizar datos históricos o para proporcionar sistemas de alerta temprana a las principales partes interesadas a través de teléfonos móviles.</li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 7: Modelos arquitecturales ================= -->
+    <section class="slide contenido" id="d7">
+      <h2 class="titulo">Modelos arquitecturales</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li>La arquitectura de un sistema es su estructura en términos de componentes específicos por separado y sus interrelaciones.</li>
+          <li>El objetivo general es garantizar que la estructura satisfaga las demandas presentes y futuras. Las principales preocupaciones son lograr que el sistema sea fiable, manejable, adaptable y rentable.</li>
+          <li>Adoptaremos un enfoque en tres etapas:
+            <ul class="n2" style="font-size: 14pt">
+              <li>Examinamos los elementos arquitectónicos subyacentes que sustentan los sistemas distribuidos modernos, destacando la diversidad de enfoques existentes;</li>
+              <li>Examinamos patrones arquitectónicos compuestos que pueden utilizarse de forma aislada o, más comúnmente, en combinación, para desarrollar soluciones de sistemas distribuidos más sofisticadas;</li>
+              <li>Y, por último, consideramos las plataformas de middleware disponibles para soportar los diversos estilos de programación que surgen de los estilos arquitectónicos mencionados.</li>
+            </ul>
+          </li>
+          <li style="font-size: 14pt">Debemos tener en cuenta que las decisiones identificadas que tomemos en cuanto a los elementos arquitectónicos, los patrones y el middleware adoptado, afectarán al rendimiento y la eficacia del sistema resultante.</li>
+          <li style="font-size: 14pt">Comprender situaciones de ganar-ceder, sin duda, la habilidad clave en el diseño de sistemas distribuidos.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 8: Elementos arquitectónicos ================= -->
+    <section class="slide contenido" id="d8">
+      <h2 class="titulo">Elementos arquitectónicos</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li>Los elementos arquitecturales definen cómo está construido un sistema distribuido y cómo interactúan sus partes.</li>
+          <li>Permiten analizar y diseñar sistemas considerando estructura, comunicación y despliegue.</li>
+          <li>Todo sistema distribuido puede analizarse respondiendo cuatro preguntas fundamentales:
+            <ul class="n2">
+              <li>¿Qué entidades se comunican?</li>
+              <li>¿Cómo se comunican?</li>
+              <li>¿Qué roles y responsabilidades tienen?</li>
+              <li>¿Cómo se distribuyen en la infraestructura física?</li>
+            </ul>
+          </li>
+          <li><br></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 9: Entidades que se comunican ================= -->
+    <section class="slide contenido" id="d9">
+      <h2 class="titulo">Entidades que se comunican</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li>Desde una perspectiva de sistemas, las entidades que se comunican en un sistema distribuido suelen ser procesos.</li>
+          <li>Esta visión lleva a considerar a un sistema distribuido como un conjunto de procesos que cooperan mediante mecanismos de comunicación entre procesos.</li>
+          <li>Sin embargo, existen algunas consideraciones importantes:
+            <ul class="n2">
+              <li>En entornos muy simples, como redes de sensores, pueden no existir procesos como abstracción, y las entidades comunicantes son directamente los nodos.</li>
+              <li>En sistemas modernos, los procesos suelen estar compuestos por múltiples hilos, por lo que, estrictamente, los puntos finales de la comunicación suelen ser hilos.</li>
+            </ul>
+          </li>
+          <li style="font-weight: bold; color: #303f9f">Limitaciones del enfoque basado solo en procesos
+            <ul class="n2">
+              <li>Si bien el modelo basado en procesos es suficiente para describir el sistema a bajo nivel, resulta insuficiente desde el punto de vista del diseño y la programación.</li>
+              <li>Por este motivo, se han introducido abstracciones de mayor nivel, más cercanas al dominio del problema, que facilitan el desarrollo de sistemas distribuidos complejos.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 10: Objetos distribuidos ================= -->
+    <section class="slide contenido" id="d10">
+      <h2 class="titulo">Objetos distribuidos</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li>En los sistemas basados en objetos distribuidos, la computación se organiza como un conjunto de objetos que interactúan entre sí.</li>
+          <li>Características principales:
+            <ul class="n2">
+              <li>Cada objeto encapsula estado y comportamiento.</li>
+              <li>El acceso a los objetos se realiza mediante interfaces.</li>
+              <li>Las interfaces se definen usando lenguajes de definición de interfaces (IDL).</li>
+              <li>Favorecen el uso de diseño orientado a objetos en sistemas distribuidos.</li>
+              <li>Este enfoque permite descomponer el problema en unidades conceptuales naturales del dominio.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 11: Componentes ================= -->
+    <section class="slide contenido" id="d11">
+      <h2 class="titulo">Componentes</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li>Los componentes surgen como una evolución del modelo de objetos distribuidos, con el objetivo de resolver algunas de sus limitaciones.</li>
+          <li>Características distintivas:
+            <ul class="n2">
+              <li>Un componente define explícitamente:
+                <ul class="n3" style="font-size: 13pt">
+                  <li>Las interfaces que ofrece.</li>
+                  <li>Las dependencias que requiere para funcionar.</li>
+                  <li>No existen dependencias ocultas.</li>
+                  <li>Se establece un contrato más completo entre las partes del sistema.</li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+          <li>Este enfoque favorece la reutilización, la composición y el desarrollo por terceros, y suele estar acompañado por middleware con soporte para despliegue y administración.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 12: Servicios web ================= -->
+    <section class="slide contenido" id="d12">
+      <h2 class="titulo">Servicios web</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li>Los servicios web representan otro paradigma importante para el desarrollo de sistemas distribuidos.</li>
+          <li>Características principales:
+            <ul class="n2">
+              <li>Son aplicaciones identificadas mediante una URI.</li>
+              <li>Sus interfaces pueden describirse, descubrirse e invocarse usando estándares web.</li>
+              <li>Utilizan protocolos de Internet y mensajes basados en XML u otros formatos estructurados.</li>
+            </ul>
+          </li>
+          <li>A diferencia de los objetos y componentes, los servicios web suelen concebirse como servicios autónomos, capaces de interoperar entre organizaciones y tecnologías diferentes.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 13: Paradigmas de comunicación ================= -->
+    <section class="slide contenido" id="d13">
+      <h2 class="titulo">Paradigmas de comunicación</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li>Además de definir qué entidades se comunican, la arquitectura de un sistema distribuido depende de cómo se comunican dichas entidades. Hay tres grandes paradigmas de comunicación:
+            <ul class="n2">
+              <li style="font-weight: bold; color: #303f9f">Comunicación directa de bajo nivel<span class="negro" style="font-weight: normal">. Incluye mecanismos básicos como:</span>
+                <ul class="n3" style="font-size: 13pt">
+                  <li>Paso de mensajes.</li>
+                  <li>Programación con sockets.</li>
+                  <li>Comunicación multicast.</li>
+                  <li>Ofrece gran flexibilidad y control sobre la comunicación, pero impone una mayor carga de complejidad al programador, quien debe manejar explícitamente detalles como el formato de mensajes y la sincronización.</li>
+                </ul>
+              </li>
+              <li><strong style="color: #303f9f">Invocación remota.</strong> Es uno de los más utilizados. Sus características son:
+                <ul class="n3" style="font-size: 13pt">
+                  <li>Comunicación bidireccional entre entidades.</li>
+                  <li>Modelo cliente-servidor.</li>
+                  <li>El cliente invoca una operación remota y espera una respuesta.</li>
+                  <li>Este paradigma busca ocultar los detalles de la distribución y hacer que la comunicación remota se asemeje a una invocación local.</li>
+                </ul>
+              </li>
+              <li><strong style="color: #303f9f">Comunicación indirecta. </strong>Los emisores y receptores se comunican a través de un intermediario.
+                <ul class="n3" style="font-size: 13pt">
+                  <li>Ventajas principales: Desacoplamiento en espacio y tiempo.</li>
+                  <li>Este paradigma mejora la escalabilidad y flexibilidad del sistema.</li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 14: Invocación Remota ================= -->
+    <section class="slide contenido" id="d14">
+      <h2 class="titulo">Invocación Remota</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li>Request–Reply
+            <ul class="n2">
+              <li>El modelo request–reply se basa en un intercambio explícito de mensajes:</li>
+              <li>El cliente envía una solicitud que describe la operación y sus parámetros.</li>
+              <li>El servidor ejecuta la operación y devuelve una respuesta.</li>
+              <li>Es un modelo simple y eficiente, utilizado en sistemas donde el rendimiento es crítico o como base para protocolos más complejos, como HTTP.</li>
+            </ul>
+          </li>
+          <li>Remote Procedure Call (RPC)
+            <ul class="n2">
+              <li>RPC permite invocar procedimientos en procesos remotos como si fueran locales.</li>
+              <li>Ventajas principales:
+                <ul class="n3">
+                  <li>Oculta la serialización de parámetros.</li>
+                  <li>Maneja el envío y recepción de mensajes.</li>
+                  <li>Proporciona transparencia de acceso y localización.</li>
+                </ul>
+              </li>
+              <li>Este modelo facilita el desarrollo de arquitecturas cliente-servidor clásicas.</li>
+            </ul>
+          </li>
+          <li>Remote Method Invocation (RMI)
+            <ul class="n2">
+              <li>RMI extiende el concepto de RPC al paradigma orientado a objetos.</li>
+              <li>Características:
+                <ul class="n3">
+                  <li>Permite invocar métodos sobre objetos remotos.</li>
+                  <li>Puede manejar identidad de objetos.</li>
+                  <li>Está más integrado a lenguajes orientados a objetos.</li>
+                </ul>
+              </li>
+              <li>Esto lo hace especialmente adecuado para sistemas distribuidos basados en objetos.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 15: Invocación Indirecta ================= -->
+    <section class="slide contenido" id="d15">
+      <h2 class="titulo">Invocación Indirecta</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li>Comunicación en grupo
+            <ul class="n2">
+              <li>La comunicación en grupo permite enviar mensajes a un conjunto de procesos identificado por un identificador de grupo.</li>
+              <li>Características:
+                <ul class="n3" style="font-size: 13pt">
+                  <li>Comunicación uno-a-muchos.</li>
+                  <li>Los receptores se unen o abandonan grupos dinámicamente.</li>
+                  <li>El sistema gestiona la membresía y posibles fallos.</li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+          <li>Publicación–Suscripción
+            <ul class="n2">
+              <li>En este modelo:
+                <ul class="n3" style="font-size: 13pt">
+                  <li>Los productores publican eventos.</li>
+                  <li>Los consumidores se suscriben a eventos de interés.</li>
+                  <li>Un intermediario enruta la información adecuadamente.</li>
+                </ul>
+              </li>
+              <li>Es ampliamente utilizado en sistemas de eventos, monitoreo y difusión de información.</li>
+            </ul>
+          </li>
+          <li>Colas de mensajes
+            <ul class="n2">
+              <li>Las colas de mensajes ofrecen comunicación punto a punto mediante un intermediario.</li>
+              <li>Funcionamiento:
+                <ul class="n3" style="font-size: 13pt">
+                  <li>Los productores envían mensajes a una cola.</li>
+                  <li>Los consumidores los reciben de forma desacoplada.</li>
+                </ul>
+              </li>
+              <li>Permiten balanceo de carga y tolerancia a fallos.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 16: Comunicación Indirecta (2) ================= -->
+    <section class="slide contenido" id="d16">
+      <h2 class="titulo">Comunicación Indirecta (2)</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li>Espacios de tuplas
+            <ul class="n2">
+              <li>Los espacios de tuplas permiten una comunicación basada en datos compartidos.</li>
+              <li>Características:
+                <ul class="n3" style="font-size: 13pt">
+                  <li>Los procesos escriben tuplas en un espacio persistente.</li>
+                  <li>Otros procesos leen o consumen tuplas mediante patrones.</li>
+                  <li>Emisor y receptor no necesitan coexistir en el tiempo.</li>
+                </ul>
+              </li>
+              <li>Este modelo se conoce como comunicación generativa.</li>
+            </ul>
+          </li>
+          <li>Memoria compartida distribuida (DSM)
+            <ul class="n2">
+              <li>DSM ofrece la abstracción de memoria compartida entre procesos distribuidos.</li>
+              <li>Desde el punto de vista del programador se accede a datos como si estuvieran en memoria local.</li>
+              <li>El sistema se encarga de:
+                <ul class="n3" style="font-size: 13pt">
+                  <li>Replicación de datos.</li>
+                  <li>Consistencia.</li>
+                  <li>Sincronización.</li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

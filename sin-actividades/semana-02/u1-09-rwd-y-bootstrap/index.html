@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>U1-09 - RWD y Bootstrap</title>
+  <link rel="stylesheet" href="../assets/css/presentacion.css">
+  <script src="../assets/js/presentacion.js" defer></script>
+</head>
+<body data-pie="2026 – Segundo Cuatrimestre" data-curso="Programación IV">
+  <main class="presentacion">
+
+    <!-- ================= Diapositiva 1: Diseño Responsivo y Bootstrap ================= -->
+    <section class="slide portada" id="d1">
+      <h1 class="titulo">Diseño Responsivo y Bootstrap</h1>
+      <div class="subtitulo">
+        <p><br></p>
+        <p style="font-weight: bold; font-size: 20pt">Unidad N.º 1 – Fundamentos de la Web</p>
+        <p>Programación IV - Licenciatura en Sistemas</p>
+        <p>Facultad de Ciencias de la Administración - Universidad Nacional de Entre Ríos</p>
+        <p><br></p>
+      </div>
+      <img class="imagen" src="../assets/img/logo-uner.png" alt="" style="left: 0.762cm; top: 0.641cm; width: 12.786cm; height: 4.068cm">
+      <img class="imagen logo-prog4" src="../assets/img/logo-prog4.png" alt="Programación IV" style="left: 20.62cm; top: 0.641cm; width: 6.481cm; height: 3.903cm">
+    </section>
+
+    <!-- ================= Diapositiva 2: Objetivos de la clase ================= -->
+    <section class="slide contenido" id="d2">
+      <h2 class="titulo">Objetivos de la clase</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.514cm; width: 25.016cm; height: 13.145cm">
+        <ul class="n1" style="font-weight: bold; font-size: 24pt">
+          <li>Objetivos
+            <ul class="n2" style="font-size: 20pt">
+              <li>Comprender el modelo de funcionamiento de la Web.</li>
+              <li>Identificar los componentes involucrados y sus responsabilidades.</li>
+              <li>Estructurar y estilizar documentos.</li>
+            </ul>
+          </li>
+          <li>Temas a desarrollar:
+            <ul class="n2" style="font-size: 16pt">
+              <li class="naranja">Internet y World Wide Web.</li>
+              <li class="naranja">Modelo Cliente/Servidor en la Web.</li>
+              <li class="naranja">Componentes de la Web. Protocolo HTTP.</li>
+              <li class="naranja">Patrón de comunicación, concepto de mensajes, métodos.</li>
+              <li class="naranja">Estructuración de documentos HTML. Elementos básicos <span class="naranja-claro">y semánticos</span><span class="negro">.</span></li>
+              <li class="naranja">Estilos con CSS. Disposición de elementos. Frameworks CSS.</li>
+              <li class="naranja-claro">Técnicas de Diseño Responsivo.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 3: Responsive Web Design ================= -->
+    <section class="slide contenido" id="d3">
+      <div class="forma" style="left: 1.242cm; top: 7.62cm; width: 25.443cm; height: 2.985cm; background: rgba(221, 221, 221, 0.80); border: 1px solid #808080"></div>
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">Responsive Web Design</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.016cm; height: 13.145cm">
+        <ul class="n1" style="font-size: 20pt">
+          <li>Los usuarios de hoy día esperan poder acceder a los sitios web no solo en sus PCs de escritorio o laptops sino también desde sus tablets o teléfonos móviles.</li>
+          <li>Los navegadores de los dispositivos móviles soportan todas las características que hemos examinado, sin embargo, no siempre es fácil estructurar <span style="color: #f58220">documentos HTML</span> y definir <span class="naranja-claro">estilos CSS</span> que provean una experiencia óptima en todos los dispositivos por las diferencias obvias que existen en el tamaño de las pantallas.</li>
+          <li style="font-style: italic">Las técnicas y tecnologías que se utilizan para crear sitios realmente multidispostivos se conocen con el nombre de <strong class="naranja">Responsive Web Design</strong> por sus siglas <strong class="naranja">RWD</strong>.
+            <ul class="n2" style="font-size: 20pt">
+              <li><span class="naranja-claro">RWD</span> alienta a los diseñadores a crear un único conjunto de recursos para todos los dispositivos, más que crear sitios web especializados para los diferentes dispositivos.</li>
+              <li>Esto se vuelve cada vez más importante ya que las dimensiones de las pantallas difieren incluso en dispositivos del mismo tipo.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 4: Responsive Web Design ================= -->
+    <section class="slide contenido" id="d4">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">Responsive Web Design</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.016cm; height: 13.145cm">
+        <ul class="n1" style="font-size: 20pt">
+          <li>Hay cuatro componentes clave que hacen que nuestros diseños sean responsivos:
+            <ul class="n2" style="font-size: 20pt">
+              <li>Crear un diseño que utilice <span class="naranja-claro">Flexbox</span> o <span class="naranja-claro">Grid</span>.</li>
+              <li>Establecer <strong class="rojo"><em>viewports</em></strong> a través del tag <strong class="azul-puro"><code>&lt;meta&gt;</code></strong>.</li>
+              <li>Definir <span class="naranja-claro">reglas CSS </span>específicas para diferentes resoluciones utilizando <strong class="rojo"><em>Media Queries</em></strong>.</li>
+              <li><strong class="rojo"><em>Escalar imágenes </em></strong>al tamaño de la pantalla.</li>
+            </ul>
+          </li>
+          <li>Si bien no es necesario en todos los casos, podemos utilizar también:
+            <ul class="n2">
+              <li style="font-size: 20pt">Utilizar <strong class="rojo"><em>tipografías</em></strong> que se escalen adecuadamente en distintos tamaños de pantalla.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 5: Viewports ================= -->
+    <section class="slide contenido" id="d5">
+      <div class="forma" style="left: 1.242cm; top: 1.518cm; width: 25.443cm; height: 2.038cm; background: rgba(221, 221, 221, 0.80); border: 1px solid #808080"></div>
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">Viewports</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.016cm; height: 13.145cm">
+        <ul class="n1" style="font-size: 22pt">
+          <li style="font-style: italic">El <strong class="rojo">viewport</strong> de un navegador es la parte de la ventana del navegador donde se muestra el contenido web.</li>
+          <li>Los navegadores móviles <strong>reducen la escala </strong>de la página web de forma que coincida con el ancho de la pantalla.
+            <ul class="n2">
+              <li style="font-size: 22pt">Esto es así desde que existen los primeros smartphones dado que muchos sitios no tenían una versión mobile.</li>
+            </ul>
+          </li>
+          <li>Para solucionar de una mejor forma este problema el <span class="naranja-claro">navegador móvil Safari</span> introdujo el tag <strong class="azul-puro"><code>meta </code></strong><strong style="color: #008000"><code>name=</code></strong><strong class="naranja-claro"><code>"viewport"</code></strong> como una manera para que los programadores podamos controlar <strong class="rojo"><em>el tamaño inicial del viewport</em></strong>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 6: Viewports (2) ================= -->
+    <section class="slide contenido" id="d6">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">Viewports (2)</h2>
+      <img class="imagen" src="img/d06-imagen1.png" alt="" style="left: 1.623cm; top: 3.341cm; width: 11.867cm; height: 9.548cm">
+      <img class="imagen" src="img/d06-imagen2.png" alt="" style="left: 15.806cm; top: 3.389cm; width: 10.293cm; height: 9.42cm">
+    </section>
+
+    <!-- ================= Diapositiva 7: Viewports (3) ================= -->
+    <section class="slide contenido" id="d7">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">Viewports (3)</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.016cm; height: 13.145cm">
+        <p class="azul-puro" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 18pt">&lt;html … &gt;</p>
+        <p class="azul-puro" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 18pt"><span class="tab">	</span>&lt;head&gt;</p>
+        <p class="azul-puro" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 18pt"><span class="tab">	</span> <span class="tab">	</span>...</p>
+        <p class="naranja-claro" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 18pt"><span class="azul-puro"><span class="tab">	</span></span> <span class="azul-puro"><span class="tab">	</span>&lt;meta </span><span style="color: #008000">name=</span>"viewport" <span style="color: #008000">content=</span>"width=device-width, initial-scale=1"<span class="azul-puro">/&gt;</span></p>
+        <ul class="n1">
+          <li style="font-size: 18pt">En el código el atributo <strong class="naranja-claro"><code>width</code></strong> controla el tamaño del viewport mientras que <strong class="naranja-claro"><code>initial-scale</code></strong> establece el nivel de zoom.
+            <ul class="n2" style="font-size: 18pt">
+              <li>El elemento <strong class="azul-puro"><code>meta</code></strong> le dice al navegador que no se necesita un escalado adicional para hacer el <strong style="color: #00a933"><code>viewport</code></strong> de tantos píxeles como tiene el ancho del dispositivo.</li>
+              <li>Si el dispositivo tiene <strong><code>320px</code></strong> de ancho, entonces el ancho del <strong style="color: #00a933"><code>viewport</code></strong> será de <strong><code>320px</code></strong>, si la pantalla es de <strong><code>480px</code></strong> (por ejemplo si tenemos la pantalla apaisada) entonces el <strong style="color: #00a933"><code>viewport</code></strong> será de <strong><code>480px.</code></strong></li>
+              <li>Si no se especificada un <strong style="color: #00a933"><code>viewport</code></strong> alternativo a través del elemento <strong class="azul-puro"><code>meta</code></strong>, entonces el navegador móvil no intentará escalar la versión de escritorio del sitio.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 8: Media Queries ================= -->
+    <section class="slide contenido" id="d8">
+      <div class="forma" style="left: 1.242cm; top: 1.518cm; width: 25.443cm; height: 1.92cm; background: rgba(221, 221, 221, 0.80); border: 1px solid #808080"></div>
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">Media Queries</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.032cm; height: 13.145cm">
+        <ul class="n1" style="font-size: 18pt">
+          <li style="font-style: italic">Una <strong class="rojo">media query</strong> es una forma de aplicar reglas de estilo según el medio en el que se mostrará la página web<span style="font-style: normal">.</span></li>
+          <li>Pueden usarse <strong class="rojo"><em>media queries </em></strong>para determinar las capacidades del dispositivo y definir <span class="naranja-claro">reglas CSS</span> específicas para ese dispositivo.</li>
+          <li>Las <strong class="rojo"><em>queries </em></strong><strong><em>son expresiones booleanas </em></strong>que pueden ser agregadas en los <span class="naranja-claro">archivos CSS</span>.</li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d08-imagen1.png" alt="" style="left: 15.113cm; top: 9.398cm; width: 12.318cm; height: 4.656cm">
+      <div class="texto" style="left: 1.524cm; top: 8.128cm; width: 12.954cm; font-family: &#x27;Liberation Serif&#x27;, &#x27;Times New Roman&#x27;, serif; min-height: 6.374cm">
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 13pt; color: #696969"><span class="negro">@media (</span><span class="azul-puro">min-width</span><span class="negro">: 768px) { </span>/* Pantallas medianas */</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 13pt; color: #006400">&nbsp;&nbsp;body<span class="negro"> {</span></p>
+        <p class="azul-puro" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 13pt">&nbsp;&nbsp;&nbsp;&nbsp;font-size<span class="negro">: 18px;</span></p>
+        <p class="azul-puro" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 13pt">&nbsp;&nbsp;&nbsp;&nbsp;background-color<span class="negro">: #f5f5f5;</span></p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 13pt">&nbsp;&nbsp;}</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 13pt">}</p>
+        <p><br></p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 13pt; color: #696969"><span class="negro">@media (</span><span class="azul-puro">min-width</span><span class="negro">: 992px) { </span>/* Pantallas grandes */</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 13pt; color: #006400">&nbsp;&nbsp;body<span class="negro"> {</span></p>
+        <p class="azul-puro" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 13pt">&nbsp;&nbsp;&nbsp;&nbsp;font-size<span class="negro">: 20px;</span></p>
+        <p class="azul-puro" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 13pt">&nbsp;&nbsp;&nbsp;&nbsp;background-color<span class="negro">: #e0e0e0;</span></p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 13pt">&nbsp;&nbsp;}</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 13pt">}</p>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 9: Media Queries (2) ================= -->
+    <section class="slide contenido" id="d9">
+      <h2 class="titulo">Media Queries (2)</h2>
+      <img class="imagen" src="img/d09-imagen1.png" alt="" style="left: 5.639cm; top: 2.982cm; width: 16.722cm; height: 10.752cm">
+    </section>
+
+    <!-- ================= Diapositiva 10: Condicionado de aplicación de hojas de estilo ================= -->
+    <section class="slide contenido" id="d10">
+      <h2 class="titulo">Condicionado de aplicación de hojas de estilo</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li style="font-size: 18pt">En vez de tener todas las reglas en un único archivo es posible ponerlas en diferentes archivos y agregar una media query para condicionar su aplicación.</li>
+        </ul>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 16pt; color: #696969; margin-bottom: 0"><span style="font-size: 14pt"><span class="tab">	</span></span>&lt;!-- Estilo general, mobile-first --&gt;</p>
+        <p class="naranja-claro" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 16pt; margin-bottom: 0"><span class="negro"><span class="tab">	</span></span><span class="azul-puro">&lt;link</span> <span style="color: #106802">rel=</span>"stylesheet" <span style="color: #106802">href=</span>"estilo-base.css"<span class="azul-puro">&gt;</span></p>
+        <p style="margin-bottom: 0"><br></p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 16pt; color: #696969; margin-bottom: 0"><span class="tab">	</span>&lt;!-- Estilo para pantallas mayores a 768px --&gt;</p>
+        <p class="naranja-claro" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 16pt; margin-bottom: 0"><span class="azul-puro"><span class="tab">	</span>&lt;link</span> <span style="color: #106802">rel=</span>"stylesheet" <span style="color: #106802">href=</span>"estilo-tablet.css" <span style="color: #106802">media=</span>"(min-width: 768px)"<span class="azul-puro">&gt;</span></p>
+        <p style="margin-bottom: 0"><br></p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 16pt; color: #696969; margin-bottom: 0"><span class="tab">	</span>&lt;!--  Estilo para pantallas mayores a 992px --&gt;</p>
+        <p class="naranja-claro" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 16pt; margin-bottom: 0"><span class="azul-puro"><span class="tab">	</span>&lt;link</span> <span style="color: #106802">rel=</span>"stylesheet" <span style="color: #106802">href=</span>"estilo-escritorio.css" <span style="color: #106802">media=</span>"(min-width: 992px)"<span class="azul-puro">&gt;</span></p>
+        <ul class="n1">
+          <li class="sin-vineta" style="margin-bottom: 0"><br></li>
+          <li style="font-size: 18pt">Es sobre todas las cosas una técnica utilizada cuando nuestro sitio no fue diseñado originalmente con un enfoque mobile-first.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 11: Escalado de imágenes ================= -->
+    <section class="slide contenido" id="d11">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">Escalado de imágenes</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.016cm; height: 13.145cm">
+        <ul class="n1" style="font-size: 18pt">
+          <li>Hacer escalado de imágenes es bastante simple. Definimos la siguiente regla:</li>
+          <li style="font-weight: bold; font-family: var(--fuente-codigo)"><span style="color: #008000">img</span> { <span class="azul-puro">max-width</span>: 100% }</li>
+          <li>Sin embargo, <strong class="rojo"><em>esto no cambia el tamaño (en bytes) de la imagen a descargar</em></strong>, simplemente la achica o expande (nunca más allá de su tamaño original) para que se adapte al tamaño del elemento contenedor (o la ventana del navegador si no hay elemento padre).</li>
+          <li>Los sitios responsivos más sofisticados sirven imágenes de diferente tamaño de acuerdo a las dimensiones del <strong style="color: #00a933">viewport</strong>.
+            <ul class="n2">
+              <li style="font-size: 18pt">Este enfoque permite que los usuarios de móviles con pantallas más pequeñas recibirán <strong class="rojo"><em>archivos más livianos, mejorando así los tiempos de carga</em></strong>.</li>
+            </ul>
+          </li>
+          <li><strong class="naranja-claro">HTML 5.1 </strong>define el elemento <strong class="azul-puro"><code>picture </code></strong>que es una forma elegante de lograr este objetivo a través de markup.</li>
+          <li>Con <strong class="azul-puro"><code>picture </code></strong>podemos especificar múltiples elementos <strong class="azul-puro"><code>img</code></strong>, siendo el browser quien determinará cuál utilizar de acuerdo a las dimensiones del <strong style="color: #00a933">viewport</strong>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 12: Enfoque Mobile-first ================= -->
+    <section class="slide contenido" id="d12">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">Enfoque Mobile-first</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.016cm; height: 13.145cm">
+        <ul class="n1" style="font-size: 18pt">
+          <li>Uno de los enfoques más influyentes para el diseño web a veces se denomina diseño <span class="naranja-claro">mobile-first.</span>
+            <ul class="n2">
+              <li style="font-size: 18pt">Como su nombre lo indica, este enfoque propone comenzar el diseño de nuestro sitio web desde su <strong class="rojo"><em>versión móvil </em></strong>en lugar de una adaptación posterior, como suele ser el caso.</li>
+            </ul>
+          </li>
+          <li>El fundamento del enfoque <span class="naranja-claro">mobile-first</span> radica no solo en la audiencia cada vez más grande cuya tecnología principal para acceder a sitios web es un dispositivo más pequeño, como un teléfono o una tableta.
+            <ul class="n2">
+              <li style="font-size: 18pt">Centrarse primero en la plataforma móvil también obliga a los diseñadores y arquitectos del sitio a centrarse en el componente más importante de cualquier sitio, <strong class="rojo"><em>el contenido</em></strong>.</li>
+            </ul>
+          </li>
+          <li>Debido a los tamaños limitados de estos dispositivos, <strong class="rojo"><em>el contenido clave debe resaltarse</em></strong> sobre los muchos elementos que a menudo ensucian la página de los sitios diseñados para pantallas más grandes.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 13: Bootstrap ================= -->
+    <section class="slide contenido" id="d13">
+      <div class="forma" style="left: 1.242cm; top: 5.218cm; width: 25.443cm; height: 2.064cm; background: rgba(221, 221, 221, 0.80); border: 1px solid #808080"></div>
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">Bootstrap</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.016cm; height: 13.145cm">
+        <ul class="n1" style="font-size: 22pt">
+          <li><span class="naranja-claro">Bootstrap</span> fue creado en 2011 por Mark Otto y Jacob Thornton, del equipo de desarrollo de la red social <span class="naranja-claro">X (anteriormente Twitter)</span>, con el fin de crear un estándar de desarrollo interno a través de un framework que utilice <span class="naranja-claro">JavaScript</span> y <span class="naranja-claro">CSS3</span>.</li>
+          <li style="font-style: italic"><strong class="naranja">Bootstrap</strong> es una biblioteca multiplataforma o conjunto de herramientas de código abierto para diseño de sitios y aplicaciones web.</li>
+          <li>Contiene plantillas de diseño con tipografía, formularios, botones, cuadros, menús de navegación y otros elementos de diseño basado en <span class="naranja">HTML</span> y <span class="naranja">CSS</span> complementado con extensiones de <span class="naranja">JavaScript</span>. A diferencia de muchos frameworks Web, se enfoca exclusivamente en el desarrollo del lado del cliente (front-end).</li>
+          <li>En agosto de 2011, se publicó la primera versión como código abierto en <span class="naranja">GitHub</span>, convirtiéndose en febrero de 2012 en el proyecto más popular de desarrollo web.
+            <p><br></p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 14: Bootstrap 5 ================= -->
+    <section class="slide contenido" id="d14">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">Bootstrap 5</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.016cm; height: 13.145cm">
+        <ul class="n1" style="font-size: 22pt">
+          <li><span class="naranja">Bootstrap 5 </span>es la última versión de <span class="naranja">Bootstrap</span>.</li>
+          <li>Esta versión trae consigo nuevos componentes y mejor soporte para las últimas versiones de navegadores.</li>
+          <li>Los cambios más sustanciales incluyen:
+            <ul class="n2" style="font-size: 20pt">
+              <li>No se requiere <span class="naranja">jQuery</span> (sin embargo se necesita <span class="naranja">Popper.js</span>)</li>
+              <li>Abandonado el soporte de IE 10 y 11 (Bootstrap 4 abandonó el soporte de IE8, IE9, y iOS 6).</li>
+              <li>Los atributos <strong><code>data- </code></strong>ahora son <strong><code>data-bs.</code></strong></li>
+              <li>Cambios en <strong><code>badges.</code></strong> Por ejemplo: <strong><code>badge-pill</code></strong> es ahora <strong><code>rounded-pill.</code></strong></li>
+              <li>Fuentes responsivas por defecto.</li>
+              <li>Nuevo breakpoint <strong><code>xxl.</code></strong></li>
+              <li>Nuevos componentes: accordion, offcanvas, floating labels, placeholders.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 15: El sistema de rejillas (12 columnas) ================= -->
+    <section class="slide contenido" id="d15">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">El sistema de rejillas (12 columnas)</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.016cm; height: 13.145cm">
+        <ul class="n1" style="font-size: 22pt">
+          <li>Para hacer que un sitio web se adapte a todo tipo de pantalla, <span class="naranja">Bootstrap</span> utiliza un sistema de 12 columnas (rejillas o grillas) para distribuir y adaptar el contenido de la  página web.</li>
+          <li>Si diseñamos una página web basada en cuatro columnas, cuando accedemos a ella desde una tablet, el contenido puede reorganizarse en tres columnas, o a una sola si lo hacemos desde un smartphone.</li>
+          <li>En <span class="naranja">Bootstrap</span>, ese sistema de columnas lleva un prefijo de clase compuesto por cuatro tamaños diferentes de acuerdo al dispositivo para el cual se esté programando.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 16: El sistema de rejillas (12 columnas) cont. ================= -->
+    <section class="slide contenido" id="d16">
+      <h2 class="titulo">El sistema de rejillas (12 columnas) cont.</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 18pt">
+          <li>La configuración por defecto es para dispositivos cuyo tamaño de pantalla no supera los <strong><code>576px</code></strong> de ancho.</li>
+          <li>Si la resolución es mayor o igual a <strong><code>768px,</code></strong> el prefijo de clase es <strong><code>.col-md-.</code></strong></li>
+          <li>Si la resolución es mayor o igual a <strong><code>992px,</code></strong> el prefijo es <strong><code>.col-lg-.</code></strong></li>
+          <li>Si la resolución es mayor o igual a <strong><code>1200px,</code></strong> el prefijo es <strong><code>.col-xl-.</code></strong></li>
+          <li>Si la resolución es mayor o igual a <strong><code>1400px,</code></strong> el prefijo es <strong><code>.col-xxl-.</code></strong></li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d16-imagen1.png" alt="" style="left: 15.309cm; top: 8.012cm; width: 7.74cm; height: 6.911cm">
+      <img class="imagen" src="img/d16-imagen2.png" alt="" style="left: 4.23cm; top: 8.828cm; width: 7.113cm; height: 5.606cm">
+    </section>
+
+    <!-- ================= Diapositiva 17: Bibliografía ================= -->
+    <section class="slide contenido" id="d17">
+      <h2 class="titulo">Bibliografía</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.145cm">
+        <ul class="n1" style="font-size: 24pt">
+          <li style="font-weight: bold; font-style: italic; margin-top: 0.2cm; margin-bottom: 0.574cm"><span class="naranja-claro" style="font-style: normal">Libro:</span><span style="font-weight: normal; font-style: normal"> Luis Matos. </span>“Entrenamiento Práctico de CSS.”<span style="font-weight: normal">. </span><span style="font-weight: normal; font-style: normal">Ed. Digerati. 2007</span></li>
+          <li style="margin-top: 0.2cm; margin-bottom: 0.574cm"><strong class="naranja-claro">Libro:</strong> Philip Crowder, <strong><em>“David A. Crowder. Creating Web Sites Bible”</em></strong>. 3rd Ed. Wiley Publishing Inc. 2008.</li>
+          <li style="margin-top: 0.2cm; margin-bottom: 0.574cm"><strong class="naranja-claro">Web:</strong> W3schools. URL: <a href="http://www.w3schools.com/" target="_blank" rel="noopener">http://www.w3schools.com</a></li>
+          <li style="margin-top: 0.2cm; margin-bottom: 0.574cm; line-height: 1.1"><strong class="naranja-claro">Libro:</strong> Matt West. <strong><em>“HTML5 Foundations”</em></strong>. Ed. Wiley. 2013.</li>
+          <li style="margin-top: 0.2cm; margin-bottom: 0.574cm; line-height: 1.1"><strong class="naranja-claro">Libro:</strong> Ian Lunn. <strong><em>“CSS3 Foundations”</em></strong>. Ed. Wiley. 2013.</li>
+          <li style="font-weight: bold; font-style: italic; margin-top: 0.2cm; margin-bottom: 0.574cm"><span class="naranja-claro" style="font-style: normal">Libro:</span> <span style="font-weight: normal; font-style: normal">Randy Connolly, Ricardo Hoar. </span>“Fundamentals of Web Development, Global Edition”<span style="font-weight: normal">. </span><span style="font-weight: normal; font-style: normal">Ed. Pearson. 2022.</span></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

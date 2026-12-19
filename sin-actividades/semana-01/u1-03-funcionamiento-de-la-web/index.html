@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>U1-03 - Funcionamiento de la Web</title>
+  <link rel="stylesheet" href="../assets/css/presentacion.css">
+  <script src="../assets/js/presentacion.js" defer></script>
+</head>
+<body data-pie="2026 – Segundo Cuatrimestre" data-curso="Programación IV">
+  <main class="presentacion">
+
+    <!-- ================= Diapositiva 1: Funcionamiento de la Web ================= -->
+    <section class="slide portada" id="d1">
+      <h1 class="titulo">Funcionamiento de la Web</h1>
+      <div class="subtitulo">
+        <p><br></p>
+        <p style="font-weight: bold; font-size: 20pt">Unidad N.º 1 – Fundamentos de la Web</p>
+        <p>Programación IV - Licenciatura en Sistemas</p>
+        <p>Facultad de Ciencias de la Administración - Universidad Nacional de Entre Ríos</p>
+        <p><br></p>
+      </div>
+      <img class="imagen" src="../assets/img/logo-uner.png" alt="" style="left: 0.762cm; top: 0.641cm; width: 12.786cm; height: 4.068cm">
+      <img class="imagen logo-prog4" src="../assets/img/logo-prog4.png" alt="Programación IV" style="left: 20.62cm; top: 0.641cm; width: 6.481cm; height: 3.903cm">
+    </section>
+
+    <!-- ================= Diapositiva 2: Objetivos de la clase ================= -->
+    <section class="slide contenido" id="d2">
+      <h2 class="titulo">Objetivos de la clase</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.514cm; width: 25.016cm; height: 13.145cm">
+        <ul class="n1" style="font-weight: bold; font-size: 24pt">
+          <li>Objetivos
+            <ul class="n2" style="font-size: 20pt">
+              <li>Comprender el modelo de funcionamiento de la Web.</li>
+              <li>Identificar los componentes involucrados y sus responsabilidades.</li>
+              <li>Estructurar y estilizar documentos.</li>
+            </ul>
+          </li>
+          <li>Temas a desarrollar:
+            <ul class="n2" style="font-size: 16pt">
+              <li class="naranja">Internet y World Wide Web.</li>
+              <li class="naranja">Modelo Cliente/Servidor en la Web.</li>
+              <li class="naranja">Componentes de la Web. Protocolo HTTP.</li>
+              <li class="naranja">Patrón de comunicación, concepto de mensajes, métodos.</li>
+              <li>Estructuración de documentos HTML. Elementos básicos y semánticos.</li>
+              <li>Estilos con CSS. Disposición de elementos. Frameworks CSS.</li>
+              <li>Técnicas de Diseño Responsivo.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 3: Protocolos de Internet ================= -->
+    <section class="slide contenido" id="d3">
+      <div class="forma destacado" style="left: 1.242cm; top: 3.218cm; width: 13.494cm; height: 2.72cm"></div>
+      <h2 class="titulo">Protocolos de Internet</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 13.078cm; height: 13.018cm">
+        <ul class="n1" style="font-size: 18pt">
+          <li style="margin-bottom: 0.5cm"><strong class="naranja">Internet</strong> existe gracias a los protocolos de comunicación.</li>
+          <li style="font-style: italic; margin-bottom: 0.5cm">Un <strong class="naranja">protocolo</strong> es un conjunto de reglas que deben cumplirse para establecer una comunicación.</li>
+          <li style="margin-bottom: 0.5cm">La pila de protocolos <strong class="naranja">TCP/IP</strong> es una pila compuesta por cuatro capas de abstracción. Cada capa se comunica con las que se encuentran inmediatamente arriba o abajo sin preocuparse por las más lejanas.</li>
+          <li style="margin-bottom: 0.5cm">Las capas de nivel inferior se encargan de los aspectos más fundamentales de la transmisión de señales lo que permite a los niveles superiores encargarse de la interacción entre clientes y servidores.</li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d03-imagen1.png" alt="" style="left: 14.986cm; top: 3.048cm; width: 12.33cm; height: 10.577cm">
+    </section>
+
+    <!-- ================= Diapositiva 4: Protocolos de Internet – Capa de Enlace ================= -->
+    <section class="slide contenido" id="d4">
+      <h2 class="titulo">Protocolos de Internet – Capa de Enlace</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 20pt">
+          <li style="margin-bottom: 0.5cm">Está a cargo de las transmisiones físicas a través de distintos medios (cableado o wireless) y de establecer enlaces lógicos</li>
+          <li style="margin-bottom: 0.5cm">Resuelve problemas como la creación, la transmisión y recepción de paquetes, la detección de errores, colisiones y uso compartido del medio, entre otros.</li>
+          <li style="margin-bottom: 0.5cm">Un término de esta capa que a veces se usa en el contexto de Internet es el de las direcciones <strong class="naranja">MAC (Media Access Control)</strong><strong>:</strong>
+            <ul class="n2" style="margin-top: 0.5cm; font-size: 20pt">
+              <li>Se utiliza para identificar de manera única cada dispositivo en una red de datos</li>
+              <li>La dirección <strong class="naranja">MAC</strong> está compuesta por una serie de números y letras, usualmente expresados en un formato hexadecimal.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 5: Protocolos de Internet – Capa de Internet ================= -->
+    <section class="slide contenido" id="d5">
+      <h2 class="titulo">Protocolos de Internet – Capa de Internet</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li style="margin-bottom: 0.5cm">También llamada la <strong class="naranja">Capa IP</strong>. Enruta los paquetes a través de la red para que arriben a destino.</li>
+          <li style="margin-bottom: 0.5cm">Provee comunicación del tipo <em>"el mejor esfuerzo"</em>: envía el mensaje al destino sin esperar respuesta. No garantiza que el mensaje llegue o llegue intacto.</li>
+          <li style="margin-bottom: 0.5cm"><strong class="naranja">Internet</strong> usa las direcciones del <strong class="naranja">Protocolo IP</strong> para identificar los dispositivos en la red. Todo dispositivo conectado a <strong class="naranja">Internet</strong> tiene una <strong class="naranja">Dirección IP</strong> un código numérico que lo identifica unívocamente.</li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d05-imagen1.png" alt="" style="left: 8.206cm; top: 6.008cm; width: 11.588cm; height: 8.106cm">
+    </section>
+
+    <!-- ================= Diapositiva 6: Protocolos de Internet – Direcciones IP ================= -->
+    <section class="slide contenido" id="d6">
+      <h2 class="titulo">Protocolos de Internet – Direcciones IP</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li style="margin-bottom: 0.5cm">Las direcciones <strong class="naranja">IPv4</strong> son direcciones las originales del <strong class="naranja">Protocolo TCP/IP</strong>.</li>
+          <li style="margin-bottom: 0.5cm">En <strong class="naranja">IPv4</strong>, se usan 12 números (implementados como 4 enteros de 8-bits) que se escriben con un punto entre cada entero.</li>
+          <li style="margin-bottom: 0.5cm">Como el mayor valor que podemos representar con un entero no signado de 8-bits es 255, los cuatro enteros juntos pueden codificar aproximadamente 4,2 billones de direcciones IP únicas.</li>
+          <li style="margin-bottom: 0.5cm"><strong class="naranja">IPv6</strong> fue creado para superar este límite, usando 8 enteros de 16-bits.
+            <ul class="n2" style="margin-top: 0.5cm">
+              <li>Los números generalmente se escriben en notación hexadecimal separados por dos puntos.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d06-imagen1.png" alt="" style="left: 5.742cm; top: 7.934cm; width: 16.516cm; height: 6.924cm">
+    </section>
+
+    <!-- ================= Diapositiva 7: Protocolos de Internet – Capa de Transporte ================= -->
+    <section class="slide contenido" id="d7">
+      <h2 class="titulo">Protocolos de Internet – Capa de Transporte</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 20pt">
+          <li style="margin-bottom: 0.5cm">A través de diversos mecanismos, asegura que las transmisiones se lleven a cabo, en orden y sin errores.</li>
+          <li style="margin-bottom: 0.5cm">Primero los datos se dividen en paquetes con el formato establecido por el protocolo <strong class="naranja">Transmission Control Protocol (TCP)</strong>.</li>
+          <li style="margin-bottom: 0.5cm">Segundo, cada paquete es confirmado desde el receptor al emisor.</li>
+          <li style="margin-bottom: 0.5cm">En caso que se pierda un paquete el transmisor se va a dar cuenta que falta porque no hay un <strong class="naranja">ACK</strong> (o confirmación) para ese paquete.</li>
+          <li style="margin-bottom: 0.5cm">El paquete es retransmitido, a pesar de estar fuera de orden y vuelto a ordenar en el destino.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 8: Protocolos de Internet – Capa de Transporte (2) ================= -->
+    <section class="slide contenido" id="d8">
+      <h2 class="titulo">Protocolos de Internet – Capa de Transporte (2)</h2>
+      <img class="imagen" src="img/d08-imagen1.png" alt="" style="left: 4.67cm; top: 1.451cm; width: 18.661cm; height: 13.485cm">
+    </section>
+
+    <!-- ================= Diapositiva 9: Protocolos de Internet – Capa de Aplicación ================= -->
+    <section class="slide contenido" id="d9">
+      <h2 class="titulo">Protocolos de Internet – Capa de Aplicación</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 20pt">
+          <li style="margin-bottom: 0.5cm">La <strong class="naranja">capa de Aplicación</strong> es con la cual la mayoría de los desarrolladores web se encuentra familiarizado.</li>
+          <li style="margin-bottom: 0.5cm">Los protocolos de esta capa implementan una comunicación a nivel de procesos y constituyen un mayor grado de abstracción en comparación a los paquetes de bajo nivel, direcciones IP y protocolos de capas inferiores.</li>
+          <li style="margin-bottom: 0.5cm">Son ejemplos de esta capa los protocolos: HTTP, SSH, FTP, DNS, POP, SMTP.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 10: DNS – Sistema de Nombres de Dominio ================= -->
+    <section class="slide contenido" id="d10">
+      <img class="imagen" src="img/d10-imagen1.png" alt="" style="left: 12.187cm; top: 5.082cm; width: 15.645cm; height: 9.778cm">
+      <h2 class="titulo">DNS – Sistema de Nombres de Dominio</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="text-align: left">
+          <li style="margin-bottom: 0.5cm">Es más fácil recordar nombres que números. Por eso usamos el <strong class="naranja">Domain Name System (DNS)</strong><span class="naranja"> o</span> <span class="naranja">Sistema de Nombre de Dominio</span><span class="violeta-oscuro">.</span></li>
+          <li style="margin-bottom: 0.5cm">Es escalable, distribuido y hace Internet fácil <br>de usar.</li>
+          <li style="margin-bottom: 0.5cm">También se usa para los correos electrónicos.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 11: DNS – Niveles de Nombres ================= -->
+    <section class="slide contenido" id="d11">
+      <h2 class="titulo">DNS – Niveles de Nombres</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 12.353cm; height: 13.018cm">
+        <ul class="n1" style="font-size: 20pt">
+          <li style="margin-bottom: 0.5cm">Un nombre de dominio puede dividirse en varias partes. Éstas representan una herencia.</li>
+          <li style="margin-bottom: 0.5cm">Las partes ubicadas más a la derecha son las más cercanas a la raíz de la <strong class="naranja">jerarquía de nombres de Internet</strong>.</li>
+          <li style="margin-bottom: 0.5cm">Todos los sitios tienen al menos dos niveles de nombres: <strong class="naranja">TLD (Top Level Domain)</strong> y <strong class="naranja">Second Level Domain</strong><strong class="naranja-oscuro">.</strong></li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d11-imagen1.png" alt="" style="left: 14.118cm; top: 1.8cm; width: 13.191cm; height: 9.858cm">
+    </section>
+
+    <!-- ================= Diapositiva 12: DNS – Proceso de Registro de Nombres ================= -->
+    <section class="slide contenido" id="d12">
+      <h2 class="titulo">DNS – Proceso de Registro de Nombres</h2>
+      <img class="imagen" src="img/d12-imagen1.png" alt="" style="left: 7.04cm; top: 1.447cm; width: 13.921cm; height: 13.477cm">
+    </section>
+
+    <!-- ================= Diapositiva 13: NIC Argentina ================= -->
+    <section class="slide contenido" id="d13">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">NIC Argentina</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 19.636cm; height: 13.018cm">
+        <ul class="n1" style="font-size: 16pt">
+          <li style="margin-bottom: 0.5cm"><strong class="naranja">NIC.AR</strong> significa Network Information Center Argentina. Cumple simultáneamente el rol de Registry y de Registrar. Es decir:
+            <ul class="n2" style="margin-top: 0.5cm">
+              <li style="font-size: 16pt">Administra el Registro de nombres de dominio y asegura el funcionamiento del DNS (Sistema de Nombres de Dominio) para el Country Code Top Level Domain  (ccTLD) o el Dominio de Nivel Superior Geográfico <strong class="rojo">‘.ar’</strong>.</li>
+            </ul>
+          </li>
+          <li style="margin-bottom: 0.5cm">En 1999, la Secretaría de Comunicaciones asignó al Correo Oficial de la República Argentina la administración, altas y bajas del dominio de Internet Argentina.</li>
+          <li style="margin-bottom: 0.5cm">En 2011 NIC Argentina, que hasta ese momento operaba dentro de la órbita de la Cancillería, inició un proceso de renovación. Se creó la Dirección Nacional del Registro de Dominios de Internet, dentro de la Secretaría Legal y Técnica de la Presidencia de la Nación.</li>
+          <li style="margin-bottom: 0.5cm">El 5 de marzo de 2014, NIC Argentina incorporó el cobro por ciertos trámites. Argentina era, hasta ese momento, uno de los pocos países que todavía mantenía el servicio en forma gratuita. Actualmente, las operaciones aranceladas son el registro, la renovación, la transferencia y la disputa de dominios.</li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d13-imagen1.png" alt="" style="left: 21.742cm; top: 1.729cm; width: 4.741cm; height: 4.505cm">
+      <div class="forma con-texto" style="left: 21.696cm; top: 6.82cm; width: 4.85cm; height: 1.411cm; background: #ffffff; border: 1px solid #ffffff; font-family: &#x27;Liberation Serif&#x27;, &#x27;Times New Roman&#x27;, serif">
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); text-align: center"><a href="https://nic.ar/" target="_blank" rel="noopener">https://nic.ar</a></p>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 14: DNS – Resolución de Direcciones ================= -->
+    <section class="slide contenido" id="d14">
+      <h2 class="titulo">DNS – Resolución de Direcciones</h2>
+      <img class="imagen" src="img/d14-imagen1.png" alt="" style="left: 3.627cm; top: 1.724cm; width: 20.747cm; height: 12.908cm">
+    </section>
+
+    <!-- ================= Diapositiva 15: URIs y URLs ================= -->
+    <section class="slide contenido" id="d15">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">URIs y URLs</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 17.672cm; height: 13.018cm">
+        <ul class="n1" style="font-size: 18pt">
+          <li style="margin-bottom: 0.5cm">Cada documento que se intercambia según el protocolo <strong class="naranja">HTTP</strong>, es identificado mediante un <strong class="naranja">Identificador Uniforme de Recurso URI (Uniform Resource Identifier)</strong>.</li>
+          <li style="margin-bottom: 0.5cm">Un <strong class="naranja">URI</strong> es un identificador que consiste en una secuencia de caracteres que sigue una sintaxis determinada. Están caracterizados por:
+            <ul class="n2" style="margin-top: 0.5cm; font-size: 18pt">
+              <li><strong>Uniformidad</strong>: Permite que diferentes tipos de recursos sean usados en el mismo contexto.</li>
+              <li><strong>Recurso</strong>: es aquello que puede ser identificado por un URI.</li>
+              <li><strong>Identificador</strong>: un identificador encierra la información requerida para  distinguir un determinado recurso.</li>
+            </ul>
+          </li>
+          <li style="margin-bottom: 0.5cm">Los URIs son <strong class="naranja">identificadores</strong>, es decir, <strong><em>nombres</em></strong>.</li>
+          <li style="margin-bottom: 0.5cm">Identifican <strong>recursos</strong> y, generalmente (como los URLs) permiten el acceso a las <strong>representaciones</strong> de esos recursos.</li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d15-imagen1.png" alt="" style="left: 19.127cm; top: 3.6cm; width: 8.562cm; height: 9.166cm">
+    </section>
+
+    <!-- ================= Diapositiva 16: Fundamentos de los URIs ================= -->
+    <section class="slide contenido" id="d16">
+      <h2 class="titulo">Fundamentos de los URIs</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 18pt">
+          <li style="margin-bottom: 0.5cm">Los <strong class="naranja">URIs</strong> tienen un alcance global y son interpretados de manera consistente independiente del contexto.</li>
+          <li style="margin-bottom: 0.5cm">Sin embargo el resultado de la interpretación puede estar en relación con  el contexto del usuario. Por ejemplo <strong><code>http://localhost/</code></strong> tiene la misma interpretación para cada usuario, sin embargo la máquina de referencia <strong><code>localhost</code></strong> es diferente.</li>
+          <li style="margin-bottom: 0.5cm">Un <strong class="naranja">URI</strong> puede ser clasificado como un <strong class="naranja">localizador (URL)</strong>, o un <strong class="naranja">nombre (URN)</strong>, o ambos.</li>
+          <li style="margin-bottom: 0.5cm">Hay <span class="naranja">URIs</span> que:
+            <ul class="n2" style="margin-top: 0.5cm; font-size: 18pt">
+              <li>se pueden usar: URL (<strong><code>https, ftp, file</code></strong>)</li>
+              <li style="font-weight: bold; font-family: var(--fuente-codigo)"><span style="font-weight: normal; font-family: var(--fuente-texto)">disparan acciones: </span>mailto:ignacio.novello@uner.edu.ar, tel:4231422</li>
+              <li style="font-weight: bold; font-family: var(--fuente-codigo)"><span style="font-weight: normal; font-family: var(--fuente-texto)">solo identifican: </span>urn:isbn:9780135863336</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 17: Definición de URL ================= -->
+    <section class="slide contenido" id="d17">
+      <h2 class="titulo">Definición de URL</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 22.501cm; height: 13.018cm">
+        <ul class="n1" style="font-size: 20pt">
+          <li style="margin-bottom: 0.5cm">El término <strong class="naranja">Localizador Uniforme de Recurso URL (Uniform Resource Locator)</strong> se refiere a un conjunto de <strong class="naranja">URIs</strong> que, además de identificar un nombre,  también provee medios para localizar el recurso describiendo su  mecanismo de acceso, por ejemplo su dirección de red.</li>
+          <li style="margin-bottom: 0.5cm">A través de la <strong class="naranja">URL</strong> los clientes puedan solicitar recursos específicos al servidor.
+            <ul class="n2" style="margin-top: 0.5cm; font-size: 16pt">
+              <li>Un <span class="naranja-claro">URL</span> consta de dos componentes obligatorios: el <span class="naranja-claro">protocolo de conexión</span> y el <span class="naranja-claro">dominio</span> (o dirección IP).</li>
+              <li>Los componentes opcionales de la <span class="naranja-claro">URL</span> son la <span class="naranja-claro">ruta</span> (que identifica el archivo o directorio al que se accede en ese servidor), el <span class="naranja-claro">puerto</span>, una <span class="naranja-claro">cadena de consulta</span> y un <span class="naranja-claro">identificador de fragmento</span>.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d17-imagen1.png" alt="" style="left: 22.877cm; top: 9.807cm; width: 5.185cm; height: 5.185cm">
+    </section>
+
+    <!-- ================= Diapositiva 18: Anatomía de una URL ================= -->
+    <section class="slide contenido" id="d18">
+      <h2 class="titulo">Anatomía de una URL</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 20pt">
+          <li style="margin-bottom: 0.5cm">Los <strong class="naranja">URL</strong>, deben seguir una sintaxis general, esto les permite representar la dirección de un recurso, independientemente de la forma original de los componentes de la dirección.</li>
+          <li style="margin-bottom: 0.5cm">Una <strong class="naranja">URL</strong> tiene la siguiente sintaxis</li>
+        </ul>
+        <p class="verde-claro" style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 20pt; text-align: center; margin-bottom: 0.5cm"><span style="color: #0084d1">esquema</span><span class="negro">://</span>autoridad<span class="negro">/</span><span class="rojo">ruta</span><span class="negro">?</span><span style="color: #ff950e">consulta</span><span class="negro">#</span><span style="color: #9966cc">fragmento</span></p>
+        <ul class="n1">
+          <li class="sin-vineta">
+            <ul class="n2" style="font-size: 18pt">
+              <li>El <strong style="color: #0084d1"><code>esquema</code></strong><strong><code>/</code></strong><strong style="color: #0084d1"><code>protocolo: </code></strong>es el nombre del protocolo de la capa de aplicación TCP/IP utilizado para transportar los datos entre cliente y servidor. Por ejemplo: <strong><code>ftp, http, https</code></strong>.</li>
+              <li>La <strong class="verde-claro"><code>autoridad</code></strong> consiste usualmente en el <strong>nombre</strong> o <strong>dirección IP</strong> de un servidor o (host), seguido a veces de <strong>“:”</strong> y un número de <strong>Puerto TCP</strong>. Puede incluir <strong>nombre de usuario </strong>y <strong>password</strong>.</li>
+              <li>La <strong class="rojo"><code>ruta</code></strong> es la especificación de una ubicación en alguna estructura jerárquica, usando <strong>“/”</strong> como delimitador entre componentes.</li>
+              <li>La <strong style="color: #ff950e"><code>consulta</code></strong> habitualmente indica parámetros de una consulta dinámica. Comienza con <strong>?</strong></li>
+              <li>El <strong style="color: #9966cc"><code>fragmento</code></strong> identifica a una porción de un recurso, habitualmente una ubicación en un documento.</li>
+            </ul>
+          </li>
+          <li style="font-size: 20pt; margin-bottom: 0.5cm">Ejemplos<span style="font-family: &#x27;Bitstream Vera Sans&#x27;, var(--fuente-texto)">:</span>
+            <ul class="n2 azul-puro" style="margin-top: 0.5cm; font-weight: bold; font-family: var(--fuente-codigo); font-size: 16pt">
+              <li><a href="https://www.fcad.uner.edu.ar/" target="_blank" rel="noopener">https://www.fcad.uner.edu.ar</a></li>
+              <li><a href="https://www.fcad.uner.edu.ar/academica/horario-de-clase/" target="_blank" rel="noopener">https://www.fcad.uner.edu.ar/academica/horario-de-clase/</a></li>
+              <li><a href="https://www.digesto.uner.edu.ar/boletin.detalle.php?mes=&amp;anio=&amp;cod_emisor=AJ" target="_blank" rel="noopener">https://www.digesto.uner.edu.ar/boletin.detalle.php?mes=&amp;anio=&amp;cod_emisor=AJ</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 19: El protocolo HTTP (1) ================= -->
+    <section class="slide contenido" id="d19">
+      <img class="imagen" src="img/d19-imagen1.png" alt="" style="left: 8.22cm; top: 7.054cm; width: 11.563cm; height: 6.772cm">
+      <div class="cuerpo">
+        <ul class="n1">
+          <li style="margin-bottom: 0.5cm"><strong class="naranja">HTTP (Hypertext Transfer Protocol)</strong> es el protocolo de red para la Web.</li>
+          <li style="margin-bottom: 0.5cm">Establece como se realiza la entrega de archivos de diverso tipo (texto, imágenes, etc.), usualmente denominados recursos que son ubicables por medio del <strong class="naranja">URL</strong>.</li>
+          <li style="margin-bottom: 0.5cm">Se basa en el <strong class="naranja">modelo cliente-servidor</strong>. Un navegador o browser es un <strong class="naranja">cliente HTTP</strong> pues envía peticiones al <strong class="naranja">servidor HTTP</strong> o <strong class="naranja">servidor web</strong>. El puerto estándar para este servicio es el <strong class="naranja">80</strong>.</li>
+          <li style="margin-bottom: 0.5cm">Como protocolo de comunicación, define el tipo y estructura de los mensajes que se envían y las reglas del diálogo entre los dos participantes.
+            <p style="margin-bottom: 0.5cm"><br></p>
+            <p style="margin-bottom: 0.5cm"><br></p>
+            <p style="margin-bottom: 0.5cm"><br></p>
+            <p style="margin-bottom: 0.5cm"><br></p>
+            <p style="margin-bottom: 0.5cm"><br></p>
+          </li>
+          <li style="margin-bottom: 0.5cm"><strong class="naranja">HTTP</strong> es un <strong class="naranja">protocolo sin estado</strong> es decir que no mantiene información sobre la conexión entre transacciones.</li>
+        </ul>
+      </div>
+      <h2 class="titulo">El protocolo HTTP (1)</h2>
+    </section>
+
+    <!-- ================= Diapositiva 20: El protocolo HTTP (2) ================= -->
+    <section class="slide contenido" id="d20">
+      <h2 class="titulo">El protocolo HTTP (2)</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 16pt">
+          <li class="naranja" style="font-weight: bold; margin-bottom: 0.5cm">HTTP<span class="negro" style="font-weight: normal"> fue desarrollado por el </span>World Wide Web Consortium (W3C) <span class="negro" style="font-weight: normal">y la </span>Internet Engineering Task Force (IETF)<span style="font-weight: normal">.</span></li>
+          <li style="margin-bottom: 0.5cm">Esta colaboración culminó en 1999 con la publicación de una serie de <strong class="naranja">RFC</strong>, el más importante de ellos es el <strong class="naranja">RFC 2616</strong> que especifica la versión 1.1 de  HTTP</li>
+          <li style="margin-bottom: 0.5cm">Los <strong class="naranja">mensajes HTTP</strong> intercambiados entre clientes y servidores son en <strong class="naranja">formato de texto plano</strong>.
+            <ul class="n2" style="margin-top: 0.5cm; font-size: 14pt">
+              <li>Es por esto que <strong class="naranja">HTTP</strong> es un protocolo inseguro y está sujeto a ataques del tipo <strong class="naranja">man-in-the-middle</strong> y <strong class="naranja">eavesdropping</strong>.</li>
+              <li>Estos ataques pueden permitir a quienes lo perpetran obtener acceso a cuentas de un sitio web e información confidencial.</li>
+            </ul>
+          </li>
+          <li style="margin-bottom: 0.5cm"><strong class="naranja">HTTPS (Hypertext Transfer Protocol Secure)</strong> está diseñado para resistir esos ataques y ser más seguro.
+            <ul class="n2" style="margin-top: 0.5cm; font-size: 14pt">
+              <li><strong class="naranja">HTTPS</strong> es un protocolo de aplicación basado <strong class="naranja">HTTP</strong>, destinado a la transferencia segura de datos de hipertexto, es decir, es la <strong class="naranja">versión segura de HTTP</strong>.</li>
+              <li>En un principio utilizado entidades bancarias, comercio en línea. Hoy día por cualquier tipo de servicio que requiera el envío de datos personales y/o contraseñas.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 21: HTTP versiones ================= -->
+    <section class="slide contenido" id="d21">
+      <h2 class="titulo">HTTP versiones</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li><strong class="naranja">HTTP/0.9:</strong> Introducida por <strong class="naranja">Tim Berners-Lee</strong> en 1991. Era una versión muy básica que solo permitía la transferencia de datos de hipertexto sin encabezados de solicitud o respuesta.</li>
+          <li><strong class="naranja">HTTP/1.0:</strong> En 1996 introdujo varios nuevos métodos de solicitud, encabezados de solicitud y respuesta, y soporte para distintos tipos de contenido. Sin embargo, cada solicitud abría una nueva conexión <strong class="naranja">TCP</strong>, lo que resultaba en un rendimiento menos eficiente.</li>
+          <li><strong class="naranja">HTTP/1.1:</strong> En 1997 mejoró significativamente el rendimiento al permitir la reutilización de conexiones TCP para varias solicitudes, lo que reducía la sobrecarga de establecer y cerrar conexiones repetidamente. También introdujo pipelining y soporte para encabezados de compresión (gzip) y autenticación más avanzados.</li>
+          <li><strong class="naranja">HTTP/2:</strong> En 2015 ofrece una mayor eficiencia en la transferencia de datos. Introduce el multiplexado, la compresión de encabezados y otros mecanismos para reducir la latencia y mejorar el rendimiento de las aplicaciones web.</li>
+          <li><strong class="naranja">HTTP/3:</strong> Es la versión más reciente del protocolo <strong class="naranja">HTTP</strong> y se espera que reemplace a <strong class="naranja">HTTP/2</strong> en el futuro.
+            <ul class="n2">
+              <li style="margin-bottom: 0.374cm">Se basa en el protocolo desarrollado por <strong class="naranja">Google</strong> <strong class="naranja">QUIC (Quick UDP Internet Connections)</strong> y utiliza <strong class="naranja">UDP</strong> en lugar de <strong class="naranja">TCP</strong> para mejorar aún más el rendimiento y la seguridad de la transferencia de datos.</li>
+              <li style="margin-bottom: 0.374cm">Integración de TLS 1.3 por defecto (cifrado obligatorio).</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 22: El protocolo HTTP (1) ================= -->
+    <section class="slide contenido" id="d22">
+      <h2 class="titulo">El protocolo HTTP (1)</h2>
+      <img class="imagen" src="img/d22-imagen1.png" alt="" style="left: 8.529cm; top: 2.573cm; width: 10.943cm; height: 10.604cm">
+    </section>
+
+    <!-- ================= Diapositiva 23: El protocolo HTTP (2) ================= -->
+    <section class="slide contenido" id="d23">
+      <h2 class="titulo">El protocolo HTTP (2)</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li style="margin-bottom: 0.5cm">La estructura de los mensajes es la misma para request y response.</li>
+        </ul>
+        <p style="margin-bottom: 0.5cm"><br></p>
+        <p style="margin-bottom: 0.5cm"><br></p>
+        <p style="margin-bottom: 0.5cm"><br></p>
+        <p style="margin-bottom: 0.5cm"><br></p>
+        <p style="margin-bottom: 0.5cm"><br></p>
+        <ul class="n1">
+          <li style="margin-bottom: 0">Dos ejemplos de mensajes <span class="naranja">HTTP</span>. Los saltos de línea son importantes por lo que se muestran en rojo.</li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d23-imagen1.svg" alt="" style="left: 8.454cm; top: 2.664cm; width: 11.095cm; height: 5.15cm">
+      <img class="imagen" src="img/d23-imagen2.svg" alt="" style="left: 7.134cm; top: 9.4cm; width: 13.735cm; height: 5.151cm">
+    </section>
+
+    <!-- ================= Diapositiva 24: El protocolo HTTP - Requerimientos y respuestas ================= -->
+    <section class="slide contenido" id="d24">
+      <h2 class="titulo">El protocolo HTTP - Requerimientos y respuestas</h2>
+      <div class="cuerpo">
+        <ul class="n1">
+          <li style="margin-bottom: 0.5cm">Una línea inicial de <strong class="naranja">request (solicitud)</strong> tiene tres partes:
+            <ul class="n2" style="margin-top: 0.5cm">
+              <li>El nombre del método, en mayúsculas.</li>
+              <li>El path local del recurso solicitado.</li>
+              <li>La versión de <strong class="naranja">HTTP</strong> utilizada.</li>
+              <li style="font-weight: bold; font-family: var(--fuente-codigo)">GET path/to/file/index.html HTTP/1.0</li>
+            </ul>
+          </li>
+          <li style="margin-bottom: 0.5cm">Una línea inicial de <strong class="naranja">response (respuesta)</strong> tiene tres partes:
+            <ul class="n2" style="margin-top: 0.5cm">
+              <li>La versión <strong class="naranja">HTTP</strong>.</li>
+              <li>El código de status de la respuesta.</li>
+              <li>Descripción del status.</li>
+              <li style="font-family: var(--fuente-codigo)">HTTP/1.0 200 OK</li>
+              <li style="font-family: var(--fuente-codigo)">HTTP/1.0 404 Not Found</li>
+            </ul>
+          </li>
+          <li style="margin-bottom: 0.5cm">El primer dígito del código de status identifica la categoría:
+            <ul class="n2" style="margin-top: 0.5cm; font-size: 18pt">
+              <li>1xx indica un mensaje de información únicamente.</li>
+              <li>2xx indica éxito en general.</li>
+              <li>3xx redirecciona el cliente a otro URL.</li>
+              <li>4xx indica un error en la parte del cliente.</li>
+              <li>5xx indica un error en la parte del servidor.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d24-imagen1.jpg" alt="" style="left: 17.297cm; top: 7.283cm; width: 8.989cm; height: 7.483cm">
+    </section>
+
+    <!-- ================= Diapositiva 25: El protocolo HTTP – Códigos comunes ================= -->
+    <section class="slide contenido" id="d25">
+      <h2 class="titulo">El protocolo HTTP – Códigos comunes</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 20pt; text-align: left">
+          <li style="margin-bottom: 0.5cm">Algunos códigos comunes son:
+            <ul class="n2" style="margin-top: 0.5cm; font-size: 18pt; text-align: left">
+              <li><strong class="naranja"><code>200 OK:</code></strong><code class="violeta"> </code>El pedido tuvo éxito, y el recurso es retornado en el cuerpo del mensaje.</li>
+              <li class="naranja" style="font-weight: bold; font-family: var(--fuente-codigo)">404 Not Found:</li>
+              <li>El recurso solicitado no existe.</li>
+              <li class="naranja" style="font-weight: bold; font-family: var(--fuente-codigo)">301 Moved Permanently</li>
+              <li class="naranja" style="font-weight: bold; font-family: var(--fuente-codigo)">302 Moved Temporarily</li>
+              <li><strong class="naranja"><code>303 See another</code></strong> (Solo HTTP/1.1) :
+                <ul class="n3">
+                  <li style="font-size: 16pt">El recurso se movió a otro URL y debe ser pedido automáticamente por el cliente. Usualmente es utilizado por un script que redirecciona al visitante.</li>
+                </ul>
+              </li>
+              <li><strong class="naranja"><code>500 Server Error:</code></strong><strong class="violeta"><code> </code></strong>Error inesperado. Típicamente un error en algún script alojado en el servidor que impide que se ejecute correctamente.</li>
+            </ul>
+          </li>
+          <li style="margin-bottom: 0.5cm">El detalle completo de los códigos puede encontrase en las especificaciones de la <strong class="naranja">W3C</strong>. HTTP 1.0: RFC 1945 y HTTP 1.1: RFC 2616.</li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d25-imagen1.png" alt="" style="left: 15.24cm; top: 3.743cm; width: 11.938cm; height: 4.385cm">
+    </section>
+
+    <!-- ================= Diapositiva 26: El protocolo HTTP – Header lines ================= -->
+    <section class="slide contenido" id="d26">
+      <h2 class="titulo">El protocolo HTTP – Header lines</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 18pt">
+          <li style="margin-bottom: 0.5cm">Las líneas de encabezamiento proveen información sobre el pedido, la respuesta o el objeto que se está enviando en el cuerpo del mensaje.</li>
+          <li class="naranja" style="font-weight: bold; font-family: var(--fuente-codigo); margin-bottom: 0.5cm"><span class="negro" style="font-weight: normal; font-family: var(--fuente-texto)">La estructura es </span>Header-Name: value
+            <ul class="n2" style="margin-top: 0.5cm; font-size: 18pt">
+              <li>HTTP 1.0 define 46 headers pero ninguno es requerido.</li>
+              <li>HTTP 1.1 define 46 headers y requiere uno, el denominado <strong class="naranja-claro"><code>Host</code></strong>, en los pedidos realizados.</li>
+            </ul>
+          </li>
+          <li style="margin-bottom: 0.5cm">Algunos headers importantes del cliente:
+            <ul class="n2" style="margin-top: 0.5cm; font-size: 18pt">
+              <li><strong class="naranja"><code>User-agent:</code></strong><code> </code>es el programa que realiza el pedido, de la forma <em>"Nombre/x.xx"</em></li>
+              <li class="naranja" style="font-weight: bold; font-family: var(--fuente-codigo)"><span class="negro" style="font-weight: normal; font-family: var(--fuente-texto)">Ejemplo: </span>User-agent: Chrome/44.0.2403.157</li>
+            </ul>
+          </li>
+          <li style="margin-bottom: 0.5cm">Algunos headers importantes del servidor:
+            <ul class="n2" style="margin-top: 0.5cm; font-size: 18pt">
+              <li><strong class="naranja"><code>Server:</code></strong><code> </code>identifica el software del servidor, en el mismo formato <em>"Nombre/x.xx"</em></li>
+              <li class="naranja" style="font-weight: bold; font-family: var(--fuente-codigo)"><span class="negro" style="font-weight: normal; font-family: var(--fuente-texto)">Ejemplo: </span>Server: Apache/2.4.2 (Win32)</li>
+              <li><strong class="naranja"><code>Last modified</code></strong><code class="naranja">:</code><code> </code>es la fecha de modificación del recurso otorgado.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 27: El protocolo HTTP - Métodos ================= -->
+    <section class="slide contenido" id="d27">
+      <h2 class="titulo">El protocolo HTTP - Métodos</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.145cm">
+        <ul class="n1">
+          <li>Además de <strong><code>GET</code></strong>, <strong class="naranja">HTTP</strong> define los siguientes métodos:
+            <ul class="n2" style="font-size: 14pt">
+              <li style="margin-bottom: 0.374cm"><strong><code>HEAD</code></strong>: solicita una respuesta idéntica a la que correspondería a una petición <strong><code>GET</code></strong>, pero sin el cuerpo de la respuesta.</li>
+              <li style="margin-bottom: 0.374cm"><strong><code>QUERY</code></strong>: A diferencia de <strong><code>GET</code></strong>, permite incluir los parámetros de la consulta en el cuerpo de la petición, lo que resulta útil para consultas complejas que no pueden expresarse fácilmente mediante la URL.</li>
+              <li style="margin-bottom: 0.374cm"><strong><code>POST</code></strong>: Envía los datos para que sean procesados por el recurso identificado. Los datos se incluirán en el cuerpo de la petición. Esto puede resultar en la creación de un nuevo recurso o de las actualizaciones de los recursos existentes o ambas cosas.</li>
+              <li style="margin-bottom: 0.374cm"><strong><code>PUT</code></strong>: realiza un upload de un recurso especificado (archivo). Es la alternativa más eficiente para subir archivos a un servidor, esto es porque en <strong><code>POST</code></strong> utiliza un mensaje multiparte y el mensaje es decodificado por el servidor.</li>
+              <li style="margin-bottom: 0.374cm"><strong><code>PATCH</code></strong><code>:</code> Sirve para aplicarle modificaciones parciales a un recurso.</li>
+              <li style="margin-bottom: 0.374cm"><strong><code>DELETE</code></strong>: Borra el recurso especificado.</li>
+              <li style="margin-bottom: 0.374cm"><strong><code>TRACE</code></strong>: solicita al servidor que envíe de vuelta en un mensaje de respuesta, en la sección del cuerpo de entidad, toda la información que reciba del mensaje de solicitud. Se utiliza con fines de comprobación y diagnóstico.</li>
+              <li style="margin-bottom: 0.374cm"><strong><code>OPTIONS</code></strong>: Devuelve los métodos <strong class="naranja">HTTP</strong> que el servidor soporta para un URL específico. Esto puede ser utilizado para comprobar la funcionalidad de un servidor Web mediante petición en lugar de un recurso específico.</li>
+              <li style="margin-bottom: 0.374cm"><strong><code>CONNECT</code></strong>: Se utiliza para saber si se tiene acceso a un host.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 28: Navegadores web ================= -->
+    <section class="slide contenido" id="d28">
+      <h2 class="titulo">Navegadores web</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 15.518cm; height: 13.018cm">
+        <ul class="n1" style="font-size: 28pt">
+          <li>Se puede creer que cada <span class="naranja">página web</span> es devuelta en una <strong class="rojo">única</strong> <strong class="naranja">respuesta HTTP</strong> desde el servidor web hacia nuestro <span class="naranja">navegador</span> esto no es en realidad lo que sucede.</li>
+          <li>El <span class="naranja">navegador cliente</span>, que solicita la página HTML y una vez devuelta <strong class="rojo">analiza</strong> el código para encontrar todos los recursos a los que se hace referencia desde dentro, como imágenes, hojas de estilo y scripts.
+            <ul class="n2">
+              <li style="font-size: 28pt">Solo cuando se han recuperado todos los archivos, la página está completamente cargada para el usuario.</li>
+              <li style="font-weight: bold; font-size: 28pt"><span style="font-weight: normal">Una sola página web puede hacer referencia a </span>cientos  de archivos<span style="font-weight: normal"> y </span>requiere muchas solicitudes y respuestas HTTP<span style="font-weight: normal">.</span></li>
+              <li><br></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d28-imagen1.png" alt="" style="left: 18.047cm; top: 1.496cm; width: 9.824cm; height: 7.296cm">
+      <div class="forma" style="left: 17.88cm; top: 9.06cm; width: 9.567cm; height: 4.57cm; background: #ffffff; border: 1px solid #ffffff"></div>
+      <div class="texto" style="left: 18.254cm; top: 9.327cm; width: 9.299cm; font-family: &#x27;Liberation Serif&#x27;, &#x27;Times New Roman&#x27;, serif; min-height: 3.608cm">
+        <p class="naranja" style="font-family: var(--fuente-texto); font-size: 15pt">Podemos ver el tráfico HTTP que requiere una web a través de las <strong>herramientas para desarrolladores</strong> con las que cuentan los navegadores web.</p>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 29: HTTP – Request y parsing del navegador ================= -->
+    <section class="slide contenido" id="d29">
+      <h2 class="titulo">HTTP – Request y parsing del navegador</h2>
+      <img class="imagen" src="img/d29-imagen1.png" alt="" style="left: 2.57cm; top: 1.561cm; width: 22.86cm; height: 13.229cm">
+    </section>
+
+    <!-- ================= Diapositiva 30: Navegadores web ================= -->
+    <section class="slide contenido" id="d30">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">Navegadores web</h2>
+      <div class="cuerpo">
+        <ul class="n1 naranja" style="font-weight: bold; font-size: 18pt">
+          <li>Renderizado:
+            <ul class="n2" style="font-size: 18pt">
+              <li>La acción  de interpretar todo el <span class="naranja-claro">documento HTML</span> junto con las imágenes y otros recursos para mostrarlos dentro de la ventana del navegador se denomina <strong class="rojo"><em>renderizado de la página web</em></strong>.</li>
+              <li>Este proceso increíblemente complejo se implementa de manera diferente para cada navegador (Firefox, Chrome, Safari, Explorer y Opera) y es la causa de que los sitios se vean diferentes en diferentes navegadores.</li>
+            </ul>
+          </li>
+          <li>Caché de navegación:
+            <ul class="n2" style="font-size: 18pt">
+              <li>Una vez descargada una página web del servidor, es posible que el usuario, poco tiempo después, desee ver la misma página web y actualice el navegador o vuelva a solicitar la URL.</li>
+              <li>Si bien parte del contenido puede haber cambiado (por ejemplo, una nueva publicación de blog),<strong> es probable que la mayoría de los archivos a los que se hace referencia no hayan cambiado</strong>, por lo que <strong class="rojo">no es necesario volver a descargarlos</strong>.</li>
+              <li>El <strong class="rojo"><em>almacenamiento en caché</em></strong> del navegador tiene un impacto significativo en la  <strong>reducción del tráfico de red</strong>.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Diapositiva 31: Navegadores de escritorio – Market Share ================= -->
+    <section class="slide contenido" id="d31">
+      <h2 class="titulo">Navegadores de escritorio – Market Share</h2>
+      <img class="imagen" src="img/d31-imagen1.png" alt="" style="left: 2.427cm; top: 1.714cm; width: 23.144cm; height: 13.018cm">
+    </section>
+
+    <!-- ================= Diapositiva 32: Navegadores para dispositivos móviles ================= -->
+    <section class="slide contenido" id="d32">
+      <h2 class="titulo">Navegadores para dispositivos móviles</h2>
+      <img class="imagen" src="img/d32-imagen1.png" alt="" style="left: 2.428cm; top: 1.714cm; width: 23.144cm; height: 13.018cm">
+    </section>
+
+    <!-- ================= Diapositiva 33: El lado del servidor ================= -->
+    <section class="slide contenido" id="d33">
+      <h2 class="titulo">El lado del servidor</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 18.867cm; height: 13.018cm">
+        <ul class="n1" style="font-size: 20pt">
+          <li>Un <strong class="naranja">servidor web</strong> no es más que una computadora que responde a solicitudes HTTP. Puede incluso ser nuestra PC de uso cotidiano.</li>
+          <li>Los <strong class="naranja">servidores web</strong> reales suelen ser más potentes que una PC y, por lo general, incluyen funciones adicionales de software y hardware que los hacen más fiables y reemplazables.</li>
+          <li>Independientemente de las características físicas del servidor, es necesario elegir una <strong>pila de aplicaciones</strong> para ejecutar un sitio web.
+            <ul class="n2" style="font-size: 20pt">
+              <li>La pila incluye sistema operativo, software de servidor web, base de datos y lenguaje de programación para procesar solicitudes dinámicas.</li>
+              <li>Los profesionales del desarrollo web suelen desarrollar una preferencia por una pila de aplicaciones en particular.</li>
+            </ul>
+          </li>
+          <li>Ejemplos: LAMP, MERN, MEAN, WISA, JAM, DPR, FARM y SPRING stack.</li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d33-imagen1.jpg" alt="" style="left: 20.691cm; top: 1.423cm; width: 7.269cm; height: 5.457cm">
+    </section>
+
+    <!-- ================= Diapositiva 34: El lado del servidor - Tecnologías ================= -->
+    <section class="slide contenido" id="d34">
+      <h2 class="titulo" style="left: 1.27cm; top: 0; width: 26.73cm; height: 1.334cm">El lado del servidor - Tecnologías</h2>
+      <div class="cuerpo" style="left: 5.08cm; top: 1.714cm; width: 21.519cm; height: 13.145cm">
+        <ul class="n1">
+          <li style="font-size: 24pt">Las tecnologías que se encargan de trabajar del lado del servidor devolverán al cliente un resultado que pueda ser comprendido por el navegador. Algunos servidores Web (HTTP) son:
+            <ul class="n2" style="font-size: 24pt">
+              <li><strong class="naranja">Apache HTTP Server Project</strong><span class="naranja">:</span> proyecto colaborativo que tiene por finalidad el desarrollo de un servidor web libre, robusto con capacidades de uso comercial. Tiene su origen en NCSA HTTPd desarrollado originalmente por Rob McCool. Puede ejecutar scripts de lenguajes como PHP, Perl, Python y Ruby.
+                <ul class="n3">
+                  <li style="font-size: 22pt">A un año de su salida se trataba del servidor web más utilizado en el mundo.</li>
+                </ul>
+              </li>
+              <li><strong class="naranja">Nginx</strong><span class="naranja">:</span> Es un servidor web/proxy inverso, mail proxy y proxy TCP genérico programado originalmente por Igor Sysoev. Es software libre y de código abierto, licenciado bajo BSD simplificada. Es multiplataforma.
+                <ul class="n3">
+                  <li style="font-size: 22pt">El sistema es usado por una larga lista de sitios web conocidos como: Yandex, VK, WordPress, Netflix, GitHub, SourceForge, TorrentReactor y partes de Facebook (como el servidor de descarga de archivos pesados).</li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <img class="imagen" src="img/d34-imagen1.jpg" alt="" style="left: 0.254cm; top: 2.826cm; width: 5.291cm; height: 3.968cm">
+      <img class="imagen" src="img/d34-imagen2.png" alt="" style="left: 0.619cm; top: 9.732cm; width: 4.969cm; height: 1.016cm">
+    </section>
+
+    <!-- ================= Diapositiva 35: El lado del servidor (3) ================= -->
+    <section class="slide contenido" id="d35">
+      <h2 class="titulo">El lado del servidor (3)</h2>
+      <div class="cuerpo" style="left: 1.4cm; top: 1.714cm; width: 25.199cm; height: 13.335cm">
+        <ul class="n1">
+          <li class="sin-vineta">
+            <ul class="n2">
+              <li style="font-size: 18pt"><strong class="naranja">Node.JS</strong>: si bien es un entorno de ejecución basado en el lenguaje de programación <span class="naranja">ECMAScript</span> y por tanto, no se trata de un servidor Web se destaca la facilidad de crear uno utilizando el módulo <strong><code>http</code></strong>.</li>
+            </ul>
+          </li>
+        </ul>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 18pt"><span class="azul-puro"><span class="tab">	</span>const</span> http = require(<span style="color: #f58220">'http'</span>);</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 18pt; color: #00a800"><span class="tab">	</span>//Crea el objeto servidor:</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 18pt"><span class="tab">	</span>http.createServer(<span class="azul-puro">function</span> (req, res) {</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 18pt; color: #00a800"><span class="negro"><span class="tab">		</span>res.write(</span><span style="color: #f58220">'Hello World!'</span><span class="negro">); </span>//Escribe la respuesta al cliente.</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 18pt; color: #00a800"><span class="negro"><span class="tab">		</span>res.end();</span> //Se cierra la respuesta.</p>
+        <p style="font-weight: bold; font-family: var(--fuente-codigo); font-size: 18pt; color: #00a800"><span class="negro"><span class="tab">	</span>}).listen(3000); </span>//Indica que el servidor atiende en el puerto 3000</p>
+      </div>
+      <img class="imagen" src="img/d35-imagen1.png" alt="" style="left: 16.72cm; top: 10.465cm; width: 10.56cm; height: 3.869cm">
+    </section>
+
+    <!-- ================= Diapositiva 36: Bibliografía ================= -->
+    <section class="slide contenido" id="d36">
+      <h2 class="titulo">Bibliografía</h2>
+      <div class="cuerpo">
+        <ul class="n1" style="font-size: 18pt">
+          <li class="azul-puro" style="text-align: left; margin-bottom: 0.5cm"><strong class="naranja">Web:</strong> <span class="negro">James Marshall. URL: </span><strong class="negro"><em>“HTTP Made Really Easy”</em></strong><span class="negro">. Año: 1997</span> <u><a href="http://www.jmarshall.com/easy/http/" target="_blank" rel="noopener">http://www.jmarshall.com/easy/http/</a></u></li>
+          <li class="azul-puro" style="text-align: left; margin-bottom: 0.5cm"><strong class="naranja">Web:</strong> <span class="negro">Desarrollo de aplicaciones Web, 2013</span> <span class="azul"><br></span><u><a href="http://inciart.com/teach/ucr/appweb/2011b/libro/" target="_blank" rel="noopener">http://inciart.com/teach/ucr/appweb/2011b/libro/</a></u></li>
+          <li style="text-align: left; margin-bottom: 0.5cm"><strong class="naranja">Libro:</strong> Philip Crowder, David A. Crowder. <strong><em>“Creating Web Sites Bible”</em></strong>. 3rd Ed. Wiley Publishing Inc. Año: 2008.</li>
+          <li style="margin-bottom: 0.5cm"><strong class="naranja">Libro:</strong> Randy Connolly, Ricardo Hoar: <strong><em>“Fundamentals of Web Development”</em></strong>. 3ra Edición. Ed. Pearson. 2022.</li>
+          <li class="azul-puro" style="text-align: left; margin-bottom: 0.5cm"><strong class="naranja">Web:</strong> <span class="negro">wikiHow - </span><strong class="negro"><em>“¿Cómo activar telnet en Windows 7?” . </em></strong><span class="negro">URL: </span><u><a href="http://es.wikihow.com/activar-Telnet-en-Windows-7" target="_blank" rel="noopener">http://es.wikihow.com/activar-Telnet-en-Windows-7</a></u></li>
+          <li style="text-align: left; margin-bottom: 0.5cm"><strong class="naranja">Web: </strong>StatCounter.<strong> “Desktop<em> Browser Market Share”</em>. </strong> URL: https://gs.statcounter.com/browser-market-share/desktop/worldwide</li>
+          <li style="text-align: left; margin-bottom: 0.5cm"><strong class="naranja">Web:</strong> StatCounter. “<strong><em>Mobile Browser Market Share”</em></strong>.  URL: https://gs.statcounter.com/browser-market-share/mobile/worldwide</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
